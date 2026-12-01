@@ -1698,6 +1698,13 @@ export const slides: Slide[] = [
         chapterId: chapter.id,
         embedUrl: '/induction-synchronous-speed.html',
       });
+      chapterSlides.push({
+        id: 'induction-machines-multipole-field',
+        kind: 'embed',
+        title: '多极旋转磁场',
+        chapterId: chapter.id,
+        embedUrl: '/induction-multipole-field.html',
+      });
     }
 
     return chapterSlides;

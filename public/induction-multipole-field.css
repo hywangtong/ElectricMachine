@@ -1,0 +1,85 @@
+.multipole-field .sync-controls {
+  grid-template-columns: auto 152px auto minmax(0, 1fr) 110px 122px;
+}
+
+.multipole-field select {
+  height: 43px;
+  padding: 0 10px;
+  border: 1px solid #729e90;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #20554c;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.multipole-field .sync-calculation {
+  grid-template-rows: 30px 24px minmax(0, 1fr) 24px auto auto;
+}
+
+.multipole-caption,
+#period {
+  color: #4f6861;
+  font-size: 16px;
+}
+
+.multipole-diagrams {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+
+.multipole-diagrams figure {
+  display: grid;
+  grid-template-rows: 24px minmax(0, 1fr);
+  min-height: 0;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid #d8e3db;
+}
+
+#period {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.multipole-field .sync-formula {
+  display: flex;
+  align-items: center;
+}
+
+.multipole-field .sync-formula sub {
+  font-size: 65%;
+}
+
+.multipole-field .sync-formula > sub {
+  align-self: center;
+  margin: 12px 0.28em 0 0;
+}
+
+.fraction {
+  display: inline-grid;
+  min-width: 2ch;
+  margin: 0 0.28em;
+  text-align: center;
+  line-height: 1.02;
+}
+
+.fraction > :first-child {
+  padding: 0 4px 2px;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.multipole-examples {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid #d8e3db;
+  border-radius: 8px;
+  color: #38554e;
+  font-size: 16px;
+}
