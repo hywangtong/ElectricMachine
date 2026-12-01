@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>练习 6-1：异步电动机的额定数据计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page induction-rating-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 额定数据 · 课堂练习</div>
+        <h1>练习 6-1 · 异步电动机的额定数据计算</h1>
+        <p>先独立列式，再点击按钮核对计算过程。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 练习 6-1</span><small>INDUCTION MOTOR</small>
+          </header>
+          <h2 id="question-title">某三相感应电动机的额定数据如下：</h2>
+          <dl class="given-grid" aria-label="题目已知额定数据">
+            <div>
+              <dt>额定输出功率</dt>
+              <dd>P<sub>N</sub> = 30 kW</dd>
+            </div>
+            <div>
+              <dt>额定线电压</dt>
+              <dd>U<sub>N</sub> = 380 V</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd>n<sub>N</sub> = 1 450 r/min</dd>
+            </div>
+            <div>
+              <dt>额定功率因数</dt>
+              <dd>cos φ<sub>N</sub> = 0.80</dd>
+            </div>
+            <div>
+              <dt>额定效率</dt>
+              <dd>η<sub>N</sub> = 88%</dd>
+            </div>
+            <div>
+              <dt>额定频率</dt>
+              <dd>f<sub>N</sub> = 50 Hz</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>极对数 p。</li>
+              <li>额定转差率 s<sub>N</sub>。</li>
+              <li>额定线电流 I<sub>N</sub>。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="rated-current-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="rated-current-solution"
+          aria-label="练习 6-1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span><small>转速关系 · 三相功率</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>由额定转速判断同步转速与极对数</h2>
+                <p>n<sub>0</sub> = 60f<sub>N</sub> / p = 3 000 / p</p>
+                <p class="substitution">
+                  1 450 r/min 略低于同步转速，取
+                  <b>n<sub>0</sub> = 1 500 r/min</b>。
+                </p>
+                <p class="substitution">p = 3 000 / 1 500 = <b>2（4 极）</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>求额定转差率</h2>
+                <p>
+                  s<sub>N</sub> = (n<sub>0</sub> − n<sub>N</sub>) / n<sub
+                    >0</sub
+                  >
+                </p>
+                <p class="substitution">
+                  = (1 500 − 1 450) / 1 500 ≈ 0.0333 = <b>3.33%</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>由三相输入功率与效率求额定线电流</h2>
+                <p>
+                  P<sub>N</sub> = η<sub>N</sub> √3 U<sub>N</sub> I<sub>N</sub>
+                  cos φ<sub>N</sub>
+                </p>
+                <p>
+                  I<sub>N</sub> = P<sub>N</sub> / (√3 U<sub>N</sub> cos φ<sub
+                    >N</sub
+                  >
+                  η<sub>N</sub>)
+                </p>
+                <p class="substitution">
+                  = 30 000 / (√3 × 380 × 0.80 × 0.88) ≈ <b>64.74 A</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            P<sub>N</sub> 为轴上输出功率，输入功率为 P<sub>N</sub> /
+            η<sub>N</sub>； U<sub>N</sub>、I<sub>N</sub> 均为线量，效率代入
+            0.88。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

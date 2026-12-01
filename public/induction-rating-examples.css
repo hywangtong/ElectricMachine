@@ -1,0 +1,22 @@
+.induction-rating-example .given-grid,
+.induction-rating-example.is-revealed .given-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.induction-rating-example.is-revealed .question-card {
+  padding: 22px 24px;
+  grid-template-rows: 28px auto auto 1fr 54px;
+  gap: 12px;
+}
+
+.induction-rating-example.is-revealed .given-grid div {
+  padding: 10px 8px;
+}
+
+.induction-rating-example.is-revealed .given-grid dd {
+  font-size: 17px;
+}
+
+.induction-rating-example sub {
+  line-height: 0;
+}

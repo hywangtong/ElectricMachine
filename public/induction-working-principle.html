@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>感应电机怎样旋转起来？</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-working-principle.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-working-principle.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson working-principle">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 从电能到机械能</div>
+        <h1>感应电机怎样旋转起来？</h1>
+        <p>先有旋转磁场，再有感应电流；电流在磁场中受力，转子便跟着转起来。</p>
+      </header>
+
+      <div class="principle-layout">
+        <section class="flow-panel" aria-labelledby="flow-title">
+          <div class="panel-heading">
+            <h2 id="flow-title">工作原理 · 六步因果链</h2>
+            <span>点击任一步骤可回看</span>
+          </div>
+          <div class="flow-map">
+            <svg class="flow-links" viewBox="0 0 720 442" aria-hidden="true">
+              <defs>
+                <marker
+                  id="flow-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0 10 5 0 10Z" fill="currentColor" />
+                </marker>
+              </defs>
+              <path data-link="2" d="M151 92V171" />
+              <path data-link="3" d="M151 259V315" />
+              <path data-link="4" d="M284 370H344V54H414" />
+              <path data-link="5" d="M558 104V171" />
+              <path data-link="6" d="M558 259V337" />
+              <text x="167" y="133">三相交流电能</text>
+              <text x="167" y="293">相对运动</text>
+              <text x="354" y="251" class="action-label">电磁力</text>
+              <text x="588" y="143">T</text>
+            </svg>
+            <button class="flow-step supply" type="button" data-step="1">
+              <span class="step-number">01</span>
+              <strong>对称三相绕组<br />通入对称三相电流</strong>
+            </button>
+            <button class="flow-step field" type="button" data-step="2">
+              <span class="step-number">02</span>
+              <strong>产生旋转磁场</strong><small>电能 → 磁场能量</small>
+            </button>
+            <button class="flow-step cutting" type="button" data-step="3">
+              <span class="step-number">03</span>
+              <strong>磁感线切割转子导体<br />感应产生 e 和 i</strong>
+              <small>转子回路闭合，才有感应电流</small>
+            </button>
+            <button class="flow-step force" type="button" data-step="4">
+              <span class="step-number">04</span>
+              <strong>载流转子导体受电磁力</strong><small>形成电磁转矩 T</small>
+            </button>
+            <button class="flow-step rotation" type="button" data-step="5">
+              <span class="step-number">05</span>
+              <strong>转子旋转起来</strong><small>与旋转磁场同向</small>
+            </button>
+            <button class="flow-step load" type="button" data-step="6">
+              <span class="step-number">06</span>
+              <strong>带动机械负载旋转</strong>
+            </button>
+          </div>
+        </section>
+
+        <section class="motor-panel" aria-labelledby="motor-title">
+          <div class="panel-heading">
+            <h2 id="motor-title">把因果链放进电机里</h2>
+            <span>两极剖面 · 慢速示意</span>
+          </div>
+          <svg
+            id="motor-diagram"
+            viewBox="0 0 620 382"
+            role="img"
+            aria-label="定子三相绕组产生逆时针旋转磁场，闭合转子导体感应电流并受力，转子加速带动风机负载"
+          >
+            <defs>
+              <radialGradient id="rotor-metal">
+                <stop stop-color="#f9faf5" />
+                <stop offset=".8" stop-color="#d8dfd6" />
+                <stop offset="1" stop-color="#aabcb2" />
+              </radialGradient>
+              <marker
+                id="field-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path d="M0 0 10 5 0 10Z" fill="#a6233d" />
+              </marker>
+              <marker
+                id="force-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="4"
+                markerHeight="4"
+                orient="auto"
+              >
+                <path d="M0 0 10 5 0 10Z" fill="#ba6b20" />
+              </marker>
+            </defs>
+            <circle
+              cx="266"
+              cy="187"
+              r="157"
+              fill="#e2e9df"
+              stroke="#91a99b"
+              stroke-width="2"
+            />
+            <circle
+              cx="266"
+              cy="187"
+              r="125"
+              fill="#fffef8"
+              stroke="#91a99b"
+              stroke-width="2"
+            />
+            <g id="stator-slots"></g>
+            <g id="rotor" transform="translate(266 187)">
+              <circle
+                r="97"
+                fill="url(#rotor-metal)"
+                stroke="#748f84"
+                stroke-width="2"
+              />
+              <g id="rotor-ribs"></g>
+              <g id="rotor-bars"></g>
+              <path d="M-20-8H51V8H-20Z" fill="#829c90" />
+            </g>
+            <g id="field-visual" class="stage-visual" data-visible="2">
+              <g id="field-vector" transform="translate(266 187)">
+                <g id="field-loops"></g>
+                <text x="-115" y="-49" class="pole">N</text>
+                <text x="115" y="-49" class="pole">S</text>
+              </g>
+              <path
+                d="M386 85A157 157 0 0 0 266 30"
+                fill="none"
+                stroke="#a6233d"
+                stroke-width="3"
+                marker-end="url(#field-arrow)"
+              />
+              <text x="492" y="45" class="field-label">磁场 n₀ ↶</text>
+            </g>
+            <g id="windings"></g>
+            <g id="current-markers" class="stage-visual" data-visible="3"></g>
+            <g id="force-vectors" class="stage-visual" data-visible="4"></g>
+            <circle
+              cx="266"
+              cy="187"
+              r="23"
+              fill="#eff2e9"
+              stroke="#748f84"
+              stroke-width="3"
+            />
+            <circle cx="266" cy="187" r="10" fill="#849c90" />
+            <g class="stage-visual" data-visible="5">
+              <path
+                d="M224 256A79 79 0 0 0 331 223"
+                fill="none"
+                stroke="#176e5d"
+                stroke-width="3"
+                marker-end="url(#force-arrow)"
+              />
+              <text x="266" y="350" class="rotor-label">转子 n ↶</text>
+            </g>
+            <g class="stage-visual" data-visible="6">
+              <path
+                d="M291 187H510V264"
+                fill="none"
+                stroke="#839b90"
+                stroke-width="8"
+              />
+              <path
+                d="M291 187H510V264"
+                fill="none"
+                stroke="#e0e7dd"
+                stroke-width="3"
+              />
+              <circle
+                cx="510"
+                cy="282"
+                r="54"
+                fill="#f0f3e9"
+                stroke="#9aad9e"
+                stroke-width="2"
+              />
+              <g id="fan" transform="translate(510 282)"></g>
+              <circle cx="510" cy="282" r="9" fill="#607e70" />
+              <text x="510" y="361" class="load-label">机械负载（风机）</text>
+            </g>
+            <text x="266" y="375" class="diagram-note">
+              虚线：闭合磁通回路　⊙ 出纸面　⊗ 入纸面　橙色：电磁力
+            </text>
+          </svg>
+          <div class="stage-caption" aria-live="polite" aria-atomic="true">
+            <span id="stage-tag">01 / 06</span>
+            <div>
+              <h3 id="stage-title">给定子通入三相交流电</h3>
+              <p id="stage-description"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="principle-footer">
+        <p id="principle-takeaway">
+          能量路径：三相交流电能 → 磁场 → 转子机械能 → 负载
+        </p>
+        <div class="principle-controls">
+          <button type="button" id="principle-motion" aria-pressed="false">
+            暂停动画
+          </button>
+          <button type="button" id="principle-reset">重置</button>
+          <button type="button" id="principle-back">上一步</button>
+          <button type="button" id="principle-play" aria-pressed="false">
+            自动演示
+          </button>
+          <button type="button" id="principle-next">下一步 →</button>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相序与旋转磁场的转向</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-phase-sequence.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-phase-sequence.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson phase-sequence">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 三相旋转磁场</div>
+        <h1>相序与旋转磁场的转向</h1>
+        <p>
+          绕组位置固定时，电流的相序决定磁场的转向。磁场由电流超前相的绕组转向滞后相的绕组。
+        </p>
+      </header>
+
+      <div class="sequence-layout">
+        <section
+          class="sequence-card sequence-field"
+          aria-labelledby="field-title"
+        >
+          <div class="sequence-card-head">
+            <h2 id="field-title">两极定子横截面</h2>
+            <p id="sequence-direction" role="status">逆时针</p>
+          </div>
+          <canvas
+            id="sequence-stator"
+            width="484"
+            height="362"
+            role="img"
+            aria-label="两极定子的绕组接线、槽内电流方向和旋转磁通回路"
+          ></canvas>
+          <p class="sequence-caption">
+            带箭头的虚线为磁通回路　⊙ 出纸面　⊗ 入纸面<br />
+            动画按实际速度的 1/200 播放。
+          </p>
+          <div class="sequence-controls">
+            <button type="button" id="sequence-swap" aria-pressed="false">
+              交换 U、V 两相
+            </button>
+            <button type="button" id="sequence-play">暂停动画</button>
+          </div>
+        </section>
+
+        <div class="sequence-data">
+          <section
+            class="sequence-card sequence-currents"
+            aria-labelledby="currents-title"
+          >
+            <div class="sequence-card-head">
+              <h2 id="currents-title">各绕组电流的正峰值顺序</h2>
+              <p id="sequence-order" aria-live="polite">
+                <span class="phase-u">U(i₁)</span
+                ><span aria-hidden="true"> → </span>
+                <span class="phase-v">V(i₂)</span
+                ><span aria-hidden="true"> → </span>
+                <span class="phase-w">W(i₃)</span>
+              </p>
+            </div>
+            <canvas
+              id="sequence-waves"
+              width="802"
+              height="165"
+              role="img"
+              aria-label="三相绕组电流在一个 20 ms 电周期内的波形，正峰值上方标出供电相和所接绕组，竖线与圆点标出当前瞬时值"
+            ></canvas>
+            <p class="sequence-caption">
+              A、B、C 相电流依次为 i₁、i₂、i₃。两图中同色表示同一绕组。
+            </p>
+          </section>
+
+          <section
+            class="sequence-card sequence-speeds"
+            aria-labelledby="speeds-title"
+          >
+            <div class="sequence-card-head">
+              <h2 id="speeds-title">50 Hz 工频下的常见同步转速</h2>
+              <p class="sequence-formula">
+                <i>n</i><sub>0</sub> = 60<i>f</i> / <i>p</i>
+              </p>
+            </div>
+            <table aria-labelledby="speeds-title">
+              <thead>
+                <tr>
+                  <th scope="col">极对数 <i>p</i></th>
+                  <th scope="col">1</th>
+                  <th scope="col">2</th>
+                  <th scope="col">3</th>
+                  <th scope="col">4</th>
+                  <th scope="col">5</th>
+                  <th scope="col">6</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><i>n</i><sub>0</sub>（r/min）</th>
+                  <td>3 000</td>
+                  <td>1 500</td>
+                  <td>1 000</td>
+                  <td>750</td>
+                  <td>600</td>
+                  <td>500</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="sequence-takeaway">
+              <strong>交换任意两相，磁场反转。</strong>
+              频率 <i>f</i> 与极对数 <i>p</i> 固定时，同步转速的大小保持不变。
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

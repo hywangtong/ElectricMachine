@@ -1,0 +1,291 @@
+.working-principle {
+  grid-template-rows: 93px minmax(0, 1fr) 66px;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 95% 0, #e1ebdf, transparent 48%), #faf9f2;
+}
+
+.working-principle .page-head h1 {
+  font-size: 36px;
+}
+.working-principle .page-head p {
+  font-size: 20px;
+}
+.principle-layout {
+  display: grid;
+  grid-template-columns: 752px 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+.flow-panel,
+.motor-panel {
+  border: 1px solid #cbd8d0;
+  border-radius: 14px;
+  background: #fffefa;
+  min-height: 0;
+  overflow: hidden;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 8px;
+  gap: 12px;
+}
+.panel-heading h2 {
+  font-size: 22px;
+}
+.panel-heading > span {
+  color: #61796e;
+  font-size: 15px;
+}
+.flow-map {
+  position: relative;
+  width: 720px;
+  height: 442px;
+  margin: 0 auto;
+}
+.flow-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #b8c7bf;
+}
+.flow-links > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  marker-end: url(#flow-arrow);
+  transition: color 0.4s;
+}
+.flow-links > path.reached {
+  color: #39796f;
+}
+.flow-links text {
+  font-size: 16px;
+  fill: #61796e;
+}
+.flow-links .action-label {
+  font-size: 20px;
+  font-weight: 700;
+  fill: #a6233d;
+}
+.flow-step {
+  position: absolute;
+  width: 266px;
+  height: 88px;
+  padding: 10px 10px 10px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px solid #b9c9bf;
+  border-radius: 12px;
+  color: #173b3b;
+  background: #f1f3ed;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.32;
+  transition:
+    opacity 0.4s,
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s,
+    transform 0.4s;
+}
+.flow-step strong {
+  font-size: 23px;
+  line-height: 1.35;
+}
+.flow-step small {
+  margin-top: 5px;
+  font-size: 15px;
+}
+.step-number {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  font:
+    600 15px/1.3 'Segoe UI',
+    sans-serif;
+  color: #61796e;
+}
+.flow-step.reached {
+  opacity: 1;
+}
+.flow-step[aria-current='step'] {
+  border-color: #176e5d;
+  box-shadow: 0 0 0 3px #176e5d20;
+  transform: translateY(-2px);
+}
+.flow-step.reached.supply,
+.flow-step.reached.load {
+  background: #f9e6df;
+}
+.flow-step.reached.field,
+.flow-step.reached.rotation {
+  background: #f6f1c9;
+}
+.flow-step.reached.cutting {
+  background: #e0eafb;
+}
+.flow-step.reached.force {
+  background: #f9e4c8;
+}
+.supply {
+  left: 18px;
+  top: 4px;
+}
+.field {
+  left: 18px;
+  top: 171px;
+}
+.cutting {
+  left: 18px;
+  top: 315px;
+  height: 110px;
+}
+.force {
+  left: 414px;
+  top: 4px;
+  width: 288px;
+  height: 100px;
+}
+.rotation {
+  left: 414px;
+  top: 171px;
+  width: 288px;
+}
+.load {
+  left: 414px;
+  top: 337px;
+  width: 288px;
+}
+.motor-panel {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 108px;
+  background: #f0f4ec;
+}
+#motor-diagram {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+#motor-diagram text {
+  text-anchor: middle;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+.pole {
+  fill: #a6233d;
+  font-size: 23px;
+  font-weight: 700;
+}
+.field-label {
+  fill: #a6233d;
+  font-size: 20px;
+  font-weight: 650;
+}
+.rotor-label {
+  fill: #176e5d;
+  font-size: 21px;
+  font-weight: 650;
+}
+.load-label {
+  fill: #48695c;
+  font-size: 18px;
+}
+.diagram-note {
+  fill: #61796e;
+  font-size: 13px;
+}
+.field-loop {
+  fill: none;
+  stroke: #a6233d;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  opacity: 0.8;
+}
+.stage-visual {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.stage-visual.reached {
+  opacity: 1;
+}
+.stage-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 18px 14px;
+  padding: 13px 0 0;
+  border-top: 1px solid #cbd8d0;
+}
+#stage-tag {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #dce9df;
+  color: #176e5d;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stage-caption h3 {
+  margin: 0 0 5px;
+  font-size: 22px;
+}
+.stage-caption p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #48695c;
+}
+.principle-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #cbd8d0;
+}
+.principle-footer > p {
+  max-width: 780px;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.principle-controls {
+  display: flex;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.principle-controls button {
+  height: 46px;
+  padding: 0 17px;
+  border: 1px solid #8aa99b;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #20554c;
+  font:
+    600 18px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  cursor: pointer;
+}
+#principle-next {
+  background: #20554c;
+  border-color: #20554c;
+  color: #fffefa;
+}
+.principle-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.working-principle button:focus-visible {
+  outline: 3px solid #b86b2c;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .working-principle * {
+    transition: none;
+  }
+}

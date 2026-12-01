@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>转差率与五种运行状态</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-slip-states.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-slip-states.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson slip-states">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 用相对转速判断运行状态</div>
+        <h1>转差率与五种运行状态</h1>
+      </header>
+      <section class="formula-band" aria-label="转差率与转子转速">
+        <div class="slip-formula">
+          <h2>转差率</h2>
+          <div class="equation">
+            s = <span class="fraction"><span>n₀ − n</span><span>n₀</span></span>
+          </div>
+          <p>
+            百分数表达：s × 100% =
+            <span class="small-fraction">(n₀ − n) / n₀ × 100%</span>
+          </p>
+        </div>
+        <div class="speed-formula">
+          <h2>转子转速 <span>n = (1 − s) n₀</span></h2>
+          <p>
+            n₀：同步转速　n：转子转速<br />以下 s
+            均取无量纲小数；以磁场转向为正，n₀ &gt; 0。
+          </p>
+        </div>
+        <div class="conditions">
+          <p><b>起动时</b><span>n = 0，s = 1</span></p>
+          <p><b>理想空载时</b><span>n = n₀，s = 0</span></p>
+          <p><b>正常运行时</b><span>0 &lt; n &lt; n₀，1 &gt; s &gt; 0</span></p>
+          <p>
+            <b>额定运行时</b><span>s<sub>N</sub> = 0.01～0.09（1%～9%）</span>
+          </p>
+        </div>
+      </section>
+      <section class="controls" aria-label="动画控制">
+        <h2>异步电机的各种运行状态</h2>
+        <span>红：磁场 n₀ ↶　绿：转子 n　力箭头：电磁力</span>
+        <button type="button" id="states-motion" aria-pressed="false">
+          暂停动画
+        </button>
+        <button type="button" id="states-reset">复位</button>
+      </section>
+      <table aria-label="五种运行状态的转速、转差率、动画与能量关系对照">
+        <thead>
+          <tr>
+            <th scope="col">状态</th>
+            <th scope="col">制动状态</th>
+            <th scope="col">堵转状态</th>
+            <th scope="col">电动机状态</th>
+            <th scope="col">理想空载状态</th>
+            <th scope="col">发电机状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="speed-row">
+            <th scope="row">转子转速</th>
+            <td>n &lt; 0</td>
+            <td>n = 0</td>
+            <td>0 &lt; n &lt; n₀</td>
+            <td>n = n₀</td>
+            <td>n &gt; n₀</td>
+          </tr>
+          <tr class="slip-row">
+            <th scope="row">转差率</th>
+            <td>s &gt; 1</td>
+            <td>s = 1</td>
+            <td>1 &gt; s &gt; 0</td>
+            <td>s = 0</td>
+            <td>s &lt; 0</td>
+          </tr>
+          <tr class="animation-row">
+            <th scope="row">
+              剖面动画<br /><small>同一 n₀<br />慢速示意</small>
+            </th>
+            <td>
+              <div
+                class="motor-mount"
+                data-state="braking"
+                data-title="制动状态"
+              ></div>
+            </td>
+            <td>
+              <div
+                class="motor-mount"
+                data-state="locked"
+                data-title="堵转状态"
+              ></div>
+            </td>
+            <td>
+              <div
+                class="motor-mount"
+                data-state="motor"
+                data-title="电动机状态"
+              ></div>
+            </td>
+            <td>
+              <div
+                class="motor-mount"
+                data-state="idle"
+                data-title="理想空载状态"
+              ></div>
+            </td>
+            <td>
+              <div
+                class="motor-mount"
+                data-state="generator"
+                data-title="发电机状态"
+              ></div>
+            </td>
+          </tr>
+          <tr class="notes-row">
+            <th scope="row">状态要点</th>
+            <td>反向旋转<br />转矩阻碍运动</td>
+            <td>转子静止<br />仍有起动转矩</td>
+            <td>同向慢于磁场<br />转矩驱动</td>
+            <td>同步旋转<br />无转子感应电流</td>
+            <td>同向快于磁场<br />转矩制动</td>
+          </tr>
+          <tr class="energy-row">
+            <th scope="row">能量关系</th>
+            <td>电能与机械能<br />转变为内能</td>
+            <td>电能转变为内能<br /><span>机械输出功率为零</span></td>
+            <td>电能转变为机械能</td>
+            <td
+              title="s = 0 时转子无感应电流，无机电能量转换；忽略机械损耗。若保留定子铜耗和铁耗，有功输入仅补偿这些损耗；若全部损耗也忽略，有功输入为零。"
+            >
+              无机电能量转换<br /><span>有功输入仅补偿定子损耗</span>
+            </td>
+            <td>机械能转变为电能</td>
+          </tr>
+        </tbody>
+      </table>
+      <footer>
+        ⊙ 电流出纸面，⊗
+        电流入纸面；绿色力箭头为正向力矩，橙色为反向力矩。各图为维持给定转速的定性对照，非起停过程；理想空载忽略机械损耗。
+      </footer>
+    </main>
+  </body>
+</html>

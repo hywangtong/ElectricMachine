@@ -1705,6 +1705,50 @@ export const slides: Slide[] = [
         chapterId: chapter.id,
         embedUrl: '/induction-multipole-field.html',
       });
+      chapterSlides.push({
+        id: 'induction-machines-phase-sequence',
+        kind: 'embed',
+        title: '相序与旋转磁场的转向',
+        chapterId: chapter.id,
+        embedUrl: '/induction-phase-sequence.html',
+      });
+      chapterSlides.push({
+        id: 'induction-machines-working-principle',
+        kind: 'embed',
+        title: '感应电机怎样旋转起来？',
+        chapterId: chapter.id,
+        embedUrl: '/induction-working-principle.html',
+      });
+      chapterSlides.push({
+        id: 'induction-machines-current-components',
+        kind: 'embed',
+        title: '转子电流的有功与无功分量',
+        chapterId: chapter.id,
+        embedUrl: '/induction-current-components.html',
+      });
+      chapterSlides.push({
+        id: 'induction-machines-slip-states',
+        kind: 'embed',
+        title: '转差率与五种运行状态',
+        chapterId: chapter.id,
+        embedUrl: '/induction-slip-states.html',
+      });
+      chapterSlides.push(
+        {
+          id: 'induction-machines-speed-example',
+          kind: 'embed',
+          title: '例 6-1：异步电动机的转速与转差率',
+          chapterId: chapter.id,
+          embedUrl: '/induction-speed-example.html',
+        },
+        {
+          id: 'induction-machines-rated-current-example',
+          kind: 'embed',
+          title: '练习 6-1：异步电动机的额定数据计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rated-current-example.html',
+        },
+      );
     }
 
     return chapterSlides;

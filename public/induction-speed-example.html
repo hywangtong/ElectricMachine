@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 6-1：异步电动机的转速与转差率</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page induction-rating-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 转速与转差率 · 课堂例题</div>
+        <h1>例 6-1 · 异步电动机的转速与转差率</h1>
+        <p>先独立列式，再点击按钮核对计算过程。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 6-1</span><small>INDUCTION MOTOR</small>
+          </header>
+          <h2 id="question-title">一台 50 Hz 的三相异步电动机运行，已知：</h2>
+          <dl class="given-grid" aria-label="题目已知数据">
+            <div>
+              <dt>电源频率</dt>
+              <dd>f<sub>1</sub> = 50 Hz</dd>
+            </div>
+            <div>
+              <dt>空载转差率</dt>
+              <dd>s<sub>空</sub> = 0.267%</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd>n<sub>N</sub> = 730 r/min</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>极对数 p 与同步转速 n<sub>0</sub>。</li>
+              <li>空载转速 n<sub>空</sub>。</li>
+              <li>额定负载时的转差率 s<sub>N</sub>。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="speed-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="speed-solution"
+          aria-label="例 6-1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span><small>同步转速 → 实际转速</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>由额定转速判断同步转速与极对数</h2>
+                <p>n<sub>0</sub> = 60f<sub>1</sub> / p = 3 000 / p</p>
+                <p class="substitution">
+                  正常电动运行时，730 r/min 略低于同步转速，取
+                  <b>n<sub>0</sub> = 750 r/min</b>。
+                </p>
+                <p class="substitution">p = 3 000 / 750 = <b>4（8 极）</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>由空载转差率求空载转速</h2>
+                <p>n<sub>空</sub> = n<sub>0</sub>(1 − s<sub>空</sub>)</p>
+                <p class="substitution">
+                  = 750 × (1 − 0.00267) ≈ <b>748 r/min</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>由额定转速求额定转差率</h2>
+                <p>
+                  s<sub>N</sub> = (n<sub>0</sub> − n<sub>N</sub>) / n<sub
+                    >0</sub
+                  >
+                </p>
+                <p class="substitution">
+                  = (750 − 730) / 750 ≈ 0.0267 = <b>2.67%</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            n<sub>0</sub> 为同步转速；转差率的分母始终为 n<sub>0</sub>。 代入 n
+            = (1 − s)n<sub>0</sub> 时，0.267% 应写为 0.00267。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

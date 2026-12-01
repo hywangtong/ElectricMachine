@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>转子电流：谁产生转矩，谁产生去磁？</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-current-components.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-current-components.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson current-components">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 从同相示意走向真实滞后</div>
+        <h1>转子电流：谁产生转矩，谁产生去磁？</h1>
+        <p>
+          转子有电阻，也有漏感：i₂ 滞后
+          e₂。以转子感应电势为参考，把同一电流分成两个分量。
+        </p>
+      </header>
+
+      <section class="controls" aria-label="电流滞后角控制">
+        <label for="current-lag"
+          >滞后角 φ₂ <output id="lag-value">45°</output></label
+        >
+        <input
+          id="current-lag"
+          type="range"
+          min="0"
+          max="80"
+          step="1"
+          value="45"
+        />
+        <button type="button" data-lag="0">0° 同相对照</button>
+        <button type="button" data-lag="45">45°</button>
+        <button type="button" data-lag="75">75°</button>
+        <span class="control-note"
+          >固定 Φ<sub>m</sub>、I₂ 比较相角 · 慢速示意</span
+        >
+        <button type="button" id="current-motion" aria-pressed="false">
+          暂停动画
+        </button>
+        <button type="button" id="current-reset">复位</button>
+      </section>
+
+      <div class="comparison">
+        <section
+          class="motor-card actual"
+          data-component="total"
+          aria-labelledby="total-title"
+        >
+          <header>
+            <h2 id="total-title">实际电流 i₂</h2>
+            <span>i₂ = i₂P + i₂Q</span>
+          </header>
+          <p class="phase-note">
+            滞后 e₂ <span id="total-lag">45°</span> · 两分量共同存在
+          </p>
+          <div class="motor-mount"></div>
+          <div class="torque-readout">
+            <span>合成驱动转矩 T / T₀</span><strong data-torque>0.707</strong>
+          </div>
+          <div class="torque-track"><span data-meter></span></div>
+          <p class="role">
+            部分导条可能出现反向力矩，<br /><b>全体合成仍为同向驱动转矩。</b>
+          </p>
+        </section>
+        <section
+          class="motor-card active"
+          data-component="active"
+          aria-labelledby="active-title"
+        >
+          <header>
+            <h2 id="active-title">有功分量 i₂P</h2>
+            <span>I₂P = I₂ cos φ₂</span>
+          </header>
+          <p class="phase-note">与 e₂ 同相 · 转矩来自这一分量</p>
+          <div class="motor-mount"></div>
+          <div class="torque-readout">
+            <span>同向转矩 T<sub>P</sub> / T₀</span
+            ><strong data-torque>0.707</strong>
+          </div>
+          <div class="torque-track"><span data-meter></span></div>
+          <p class="role">
+            各导条的切向力矩同向相加，<br /><b>形成转矩，传递有功功率。</b>
+          </p>
+        </section>
+        <section
+          class="motor-card reactive"
+          data-component="reactive"
+          aria-labelledby="reactive-title"
+        >
+          <header>
+            <h2 id="reactive-title">无功分量 i₂Q</h2>
+            <span>I₂Q = I₂ sin φ₂</span>
+          </header>
+          <p class="phase-note">滞后 e₂ 90° · I₂Q 表示分量的有效值</p>
+          <div class="motor-mount"></div>
+          <div class="torque-readout">
+            <span>正、反力矩抵消 T<sub>Q</sub> / T₀</span
+            ><strong data-torque>0.000</strong>
+          </div>
+          <div class="torque-track"><span data-meter></span></div>
+          <p class="role">
+            有局部受力，合成转矩为零；<br /><b
+              >其磁动势反向于主磁场，起去磁作用。</b
+            >
+          </p>
+        </section>
+      </div>
+
+      <footer class="explanation">
+        <svg
+          id="phasor"
+          viewBox="0 0 180 90"
+          role="img"
+          aria-label="以转子感应电势为水平参考，转子电流滞后，并分解为同相与滞后九十度的分量"
+        >
+          <defs>
+            <marker
+              id="phasor-arrow"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto"
+            >
+              <path d="M0 0 10 5 0 10Z" fill="context-stroke" />
+            </marker>
+          </defs>
+          <path
+            d="M24 21H155"
+            stroke="#9daea5"
+            marker-end="url(#phasor-arrow)"
+          />
+          <text x="159" y="19">E₂</text>
+          <path
+            id="phasor-active"
+            stroke="#176e5d"
+            marker-end="url(#phasor-arrow)"
+          />
+          <path
+            id="phasor-reactive"
+            stroke="#9a5924"
+            marker-end="url(#phasor-arrow)"
+          />
+          <path
+            id="phasor-total"
+            stroke="#245d90"
+            marker-end="url(#phasor-arrow)"
+          />
+          <text id="phasor-p-label" fill="#176e5d">I₂P</text>
+          <text id="phasor-q-label" fill="#9a5924">I₂Q</text>
+          <text id="phasor-i-label" fill="#245d90">I₂</text>
+          <text x="7" y="85" class="phasor-note">时间相量 · 以 E₂ 为参考</text>
+        </svg>
+        <div class="takeaway">
+          <div class="formula-row">
+            <b class="torque-formula"
+              >T = C<sub>T</sub>Φ<sub>m</sub>I<sub>2</sub>
+              <span class="operator">cos</span> φ<sub>2</sub></b
+            >
+            <div class="formula-details">
+              <p>
+                T = C<sub>T</sub>Φ<sub>m</sub>I₂P；T₀ =
+                C<sub>T</sub>Φ<sub>m</sub>I₂
+              </p>
+              <p id="component-values">I₂P / I₂ = 0.707；I₂Q / I₂ = 0.707</p>
+            </div>
+          </div>
+          <p>
+            无功分量使磁场储能往复交换；定子需增加相应励磁分量来补偿去磁。无功不等于无损耗，实际总电流仍产生铜耗。
+          </p>
+          <p class="model-note">
+            三图为同一状态的分解，后两图不表示单独运行。正弦基波示意；绿／橙力箭头：正／反力矩；紫箭头：去磁磁动势
+            F₂Q；⊙ 出纸面，⊗ 入纸面。
+          </p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
