@@ -1,0 +1,175 @@
+.rotating-field {
+  grid-template-rows: 84px 49px minmax(0, 1fr) 52px 20px;
+  gap: 10px;
+  background:
+    radial-gradient(ellipse at 96% 0, #e1ebdf, transparent 48%), #faf9f2;
+}
+
+.rotating-field .page-head h1 {
+  font-size: 36px;
+}
+
+.field-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-stages button,
+.field-transport button {
+  border: 1px solid #c7d7cf;
+  border-radius: 9px;
+  background: #fffdf7;
+  color: #254740;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.field-stages button {
+  font-size: 18px;
+}
+
+.field-stages button[aria-pressed='true'],
+#field-play {
+  border-color: #20554c;
+  background: #20554c;
+  color: #fffdf7;
+}
+
+.rotating-field :focus-visible {
+  outline: 3px solid #b86b2c;
+  outline-offset: 2px;
+}
+
+.field-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 14px;
+}
+
+.field-card {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+  border: 1px solid #cbd8d0;
+  border-radius: 14px;
+  padding: 13px 17px;
+  background: #fffefa;
+}
+
+.field-card h2 {
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.field-explanation {
+  grid-template-rows: 30px 48px minmax(0, 1fr) 84px;
+}
+
+#stage-detail {
+  color: #4f6861;
+  font-size: 17px;
+  line-height: 1.38;
+}
+
+.field-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.field-equation {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-left: 4px solid var(--equation-accent, #20554c);
+  border-radius: 5px;
+  background: #ecf2ec;
+  font:
+    23px/1.15 Cambria,
+    'Times New Roman',
+    serif;
+  color: #172f2c;
+}
+
+.field-equation small {
+  color: #38554e;
+  font:
+    15px/1.3 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.field-section {
+  grid-template-rows: 30px minmax(0, 1fr) 22px;
+  background: #eff4ee;
+}
+
+.field-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-mode {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #dbe9df;
+  color: #254740;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.field-legend {
+  color: #38554e;
+  text-align: center;
+  font-size: 16px;
+}
+
+.field-transport {
+  display: grid;
+  grid-template-columns: 92px 113px auto minmax(0, 1fr) 105px;
+  align-items: center;
+  gap: 14px;
+  color: #38554e;
+  font-size: 16px;
+}
+
+.field-transport button {
+  height: 42px;
+  font-size: 17px;
+}
+
+#field-progress {
+  width: 100%;
+  margin: 0;
+  accent-color: #20554c;
+  cursor: pointer;
+}
+
+#field-time {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-sources,
+.field-sources span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.field-sources {
+  justify-content: space-between;
+  color: #506961;
+  font-size: 13px;
+}
+
+.field-sources a {
+  color: #265f53;
+  text-underline-offset: 3px;
+}

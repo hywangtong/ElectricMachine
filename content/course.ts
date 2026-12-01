@@ -313,7 +313,9 @@ export type Slide =
       kind: 'video';
       title: string;
       chapterId: string;
+      eyebrow: { label: string; topic: string };
       lead: string;
+      videoTitle: string;
       videoUrl: string;
       externalUrl: string;
     }
@@ -455,7 +457,9 @@ export const slides: Slide[] = [
           kind: 'video',
           title: '电机无处不在',
           chapterId: chapter.id,
+          eyebrow: { label: 'INTRODUCTION', topic: '为什么要学习电机？' },
           lead: '电机在当今生产、生活等经济活动中极其重要、不可或缺，并仍在以非常快的速度取代其他原动机。',
+          videoTitle: '如果这个世界上没有电，所有东西都烧油',
           videoUrl:
             'https://player.bilibili.com/player.html?isOutside=true&bvid=BV1GN4y1Q75T&p=1&high_quality=1&danmaku=0',
           externalUrl: 'https://www.bilibili.com/video/BV1GN4y1Q75T/',
@@ -1657,6 +1661,29 @@ export const slides: Slide[] = [
           embedUrl: '/transformer-yy0-exercise.html?group=Yd1',
         },
       );
+    }
+
+    if (chapter.id === 'induction-machines') {
+      chapterSlides.push({
+        id: 'induction-machines-war-of-currents',
+        kind: 'video',
+        title: '交直流之争：爱迪生与特斯拉',
+        chapterId: chapter.id,
+        eyebrow: { label: 'HISTORY', topic: '电机发展史' },
+        lead: '19 世纪末，爱迪生推广直流供电，特斯拉与威斯汀豪斯推动多相交流。变压器升压利于远距离输电，旋转磁场驱动异步电机。',
+        videoTitle:
+          '爱迪生vs特斯拉：童年偶像作为反派的故事，两个天才的世纪对决',
+        videoUrl:
+          'https://player.bilibili.com/player.html?isOutside=true&bvid=BV1b84y1W7fb&p=1&high_quality=1&danmaku=0&autoplay=0',
+        externalUrl: 'https://www.bilibili.com/video/BV1b84y1W7fb/',
+      });
+      chapterSlides.push({
+        id: 'induction-machines-rotating-field',
+        kind: 'embed',
+        title: '圆形旋转磁场',
+        chapterId: chapter.id,
+        embedUrl: '/induction-rotating-field.html',
+      });
     }
 
     return chapterSlides;

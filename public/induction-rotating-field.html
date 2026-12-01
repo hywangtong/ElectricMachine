@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>圆形旋转磁场</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotating-field.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-rotating-field.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson rotating-field">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 三相定子绕组</div>
+        <h1>圆形旋转磁场</h1>
+        <p>三个方向固定的脉振磁场，为什么能合成一个匀速旋转的磁场？</p>
+      </header>
+
+      <nav class="field-stages" aria-label="演示阶段">
+        <button type="button" aria-pressed="true">单相空间分布</button>
+        <button type="button" aria-pressed="false">三相绕组相移</button>
+        <button type="button" aria-pressed="false">各相磁场脉振</button>
+        <button type="button" aria-pressed="false">合成圆形旋转</button>
+      </nav>
+
+      <div class="field-layout">
+        <section
+          class="field-card field-explanation"
+          aria-labelledby="plot-title"
+        >
+          <h2 id="plot-title">沿气隙圆周测量磁密</h2>
+          <p id="stage-detail"></p>
+          <canvas
+            id="field-plot"
+            width="624"
+            height="243"
+            role="img"
+            aria-label="气隙磁密随空间电角度变化的曲线"
+          ></canvas>
+          <div id="field-equation" class="field-equation"></div>
+        </section>
+
+        <section
+          class="field-card field-section"
+          aria-labelledby="stator-title"
+        >
+          <div class="field-card-head">
+            <h2 id="stator-title">两极定子横截面</h2>
+            <span id="excitation-mode" class="field-mode">直流励磁</span>
+          </div>
+          <canvas
+            id="field-stator"
+            width="688"
+            height="374"
+            role="img"
+            aria-label="定子槽内的电流方向与气隙径向磁密"
+          ></canvas>
+          <p class="field-legend">
+            ⊙ 电流出纸面　⊗ 电流入纸面　外围箭头表示气隙径向磁密
+          </p>
+        </section>
+      </div>
+
+      <div class="field-transport">
+        <button type="button" id="field-play">暂停</button>
+        <button type="button" id="field-restart">从头播放</button>
+        <label for="field-progress">演示进度</label>
+        <input
+          type="range"
+          id="field-progress"
+          min="0"
+          max="45"
+          step="0.1"
+          value="0"
+        />
+        <span id="field-time">0:00 / 0:45</span>
+      </div>
+
+      <footer class="field-sources">
+        <span>模型取气隙磁密基波，三相绕组对称、电流平衡。</span>
+        <span
+          >动画参考 ·
+          <a
+            href="https://www.youtube.com/watch?v=k9USRokjm-c"
+            target="_blank"
+            rel="noreferrer"
+            >The Rookie Nerds 原版 ↗</a
+          >
+          <a
+            href="https://www.bilibili.com/video/BV1qj411E7Xk/"
+            target="_blank"
+            rel="noreferrer"
+            >B 站转载 ↗</a
+          ></span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
