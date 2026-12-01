@@ -1684,6 +1684,20 @@ export const slides: Slide[] = [
         chapterId: chapter.id,
         embedUrl: '/induction-rotating-field.html',
       });
+      chapterSlides.push({
+        id: 'induction-machines-winding-fields',
+        kind: 'embed',
+        title: '从两相到多相：旋转磁场与直线行波',
+        chapterId: chapter.id,
+        embedUrl: '/induction-winding-fields.html',
+      });
+      chapterSlides.push({
+        id: 'induction-machines-synchronous-speed',
+        kind: 'embed',
+        title: '旋转磁场的同步转速',
+        chapterId: chapter.id,
+        embedUrl: '/induction-synchronous-speed.html',
+      });
     }
 
     return chapterSlides;

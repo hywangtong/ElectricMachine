@@ -1,0 +1,217 @@
+.synchronous-speed {
+  grid-template-rows: 82px 84px minmax(0, 1fr) 24px;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 96% 0, #e1ebdf, transparent 48%), #faf9f2;
+}
+
+.synchronous-speed .page-head h1 {
+  font-size: 36px;
+}
+
+.synchronous-speed .page-head p {
+  font-size: 20px;
+}
+
+.sync-controls,
+.sync-card {
+  border: 1px solid #cbd8d0;
+  border-radius: 14px;
+  background: #fffefa;
+}
+
+.sync-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 110px 122px;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.sync-range {
+  display: grid;
+  gap: 2px;
+}
+
+.sync-range input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: #176e5d;
+  cursor: pointer;
+}
+
+.sync-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: #4f6861;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sync-controls output {
+  color: #176e5d;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-controls button {
+  height: 43px;
+  border: 1px solid #20554c;
+  border-radius: 8px;
+  background: #20554c;
+  color: #fffdf7;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.synchronous-speed :focus-visible {
+  outline: 3px solid #b86b2c;
+  outline-offset: 2px;
+}
+
+.sync-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.sync-card {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+.sync-card h2 {
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.sync-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.sync-field {
+  grid-template-rows: 30px minmax(0, 1fr) 24px;
+  background: #eff4ee;
+}
+
+.sync-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sync-field-head button {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #729e90;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #20554c;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sync-field-head button:hover {
+  background: #dcece3;
+}
+
+.sync-field p {
+  text-align: center;
+}
+
+.sync-calculation {
+  grid-template-rows: 30px 22px minmax(0, 1fr) 24px auto;
+}
+
+.sync-phases {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 650;
+}
+
+.sync-phases span:nth-child(1) {
+  color: #bd404b;
+}
+
+.sync-phases span:nth-child(2) {
+  color: #936000;
+}
+
+.sync-phases span:nth-child(3) {
+  color: #24779f;
+}
+
+.sync-phases p {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.sync-field p,
+.sync-phases p,
+#sync-period,
+.synchronous-speed footer {
+  color: #4f6861;
+  font-size: 16px;
+}
+
+.synchronous-speed footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+#sync-period {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-result {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px 16px;
+  border-left: 4px solid #176e5d;
+  border-radius: 8px;
+  background: #eaf2eb;
+}
+
+.sync-result h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.sync-formula {
+  font:
+    28px/1.15 Cambria,
+    'Times New Roman',
+    serif;
+}
+
+.sync-result output {
+  color: #176e5d;
+  font-size: 42px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#sync-conversion {
+  grid-column: 1 / -1;
+  color: #38554e;
+  font-size: 17px;
+}

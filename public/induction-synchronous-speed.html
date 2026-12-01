@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>旋转磁场的同步转速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-synchronous-speed.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-synchronous-speed.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson synchronous-speed">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 两极三相定子</div>
+        <h1>旋转磁场的同步转速</h1>
+        <p>对于两极电机，定子电流每变化一周，合成磁场就旋转一圈。</p>
+      </header>
+
+      <div class="sync-controls">
+        <label for="frequency">定子电流频率 <i>f</i><sub>1</sub></label>
+        <div class="sync-range">
+          <input type="range" id="frequency" min="0" max="100" value="50" />
+          <div class="sync-ticks" aria-hidden="true">
+            <span>0 Hz</span><span>50 Hz</span><span>100 Hz</span>
+          </div>
+        </div>
+        <output id="frequency-value" for="frequency">50 Hz</output>
+        <button id="sync-play" type="button">暂停动画</button>
+      </div>
+
+      <div class="sync-layout">
+        <section
+          class="sync-card sync-field"
+          aria-labelledby="sync-field-title"
+        >
+          <div class="sync-field-head">
+            <h2 id="sync-field-title">两极定子横截面</h2>
+            <button id="sync-magnet" type="button" aria-controls="sync-stator">
+              放入磁铁
+            </button>
+          </div>
+          <canvas
+            id="sync-stator"
+            width="580"
+            height="350"
+            role="img"
+            aria-label="固定的三相定子绕组和 A、B、C 相轴、旋转的虚线磁通回路及可放入的转子磁铁"
+          ></canvas>
+          <p>带箭头的虚线表示磁通回路　⊙ 电流出纸面　⊗ 电流入纸面</p>
+        </section>
+
+        <section
+          class="sync-card sync-calculation"
+          aria-labelledby="sync-current-title"
+        >
+          <h2 id="sync-current-title">三相定子电流</h2>
+          <div class="sync-phases">
+            <span>A 相</span><span>B 相</span><span>C 相</span>
+            <p>圆点标出当前瞬时值</p>
+          </div>
+          <canvas
+            id="sync-currents"
+            width="704"
+            height="158"
+            role="img"
+            aria-label="三相电流在一个电周期内的波形及当前瞬时值"
+          ></canvas>
+          <p id="sync-period">一个电周期 T₁ = 20 ms</p>
+
+          <div class="sync-result">
+            <div>
+              <h3>磁场同步转速</h3>
+              <p class="sync-formula">
+                <i>n</i><sub>0</sub> = 60<i>f</i><sub>1</sub> = 60 ×
+                <span id="sync-factor">50</span>
+              </p>
+            </div>
+            <output id="sync-speed" for="frequency">3000 r/min</output>
+            <p id="sync-conversion">
+              每秒转 50 圈 × 每分钟 60 秒 = 每分钟转 3000 圈
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>电流与磁场动画均以实际速度的 1/100 播放。</span>
+        <span id="sync-magnet-note" hidden>
+          异极相吸。转子磁铁进入同步后，与磁场同速旋转。
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>

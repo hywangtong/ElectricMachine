@@ -1,0 +1,193 @@
+.winding-fields {
+  grid-template-rows: 78px 46px minmax(0, 1fr) 46px 20px;
+  gap: 10px;
+  background:
+    radial-gradient(ellipse at 96% 0, #e1ebdf, transparent 48%), #faf9f2;
+}
+
+.winding-fields .page-head h1 {
+  font-size: 36px;
+}
+
+.winding-fields button,
+.winding-fields select {
+  border: 1px solid #c7d7cf;
+  border-radius: 9px;
+  padding: 6px 14px;
+  background: #fffdf7;
+  color: #254740;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.winding-fields button[aria-pressed='true'],
+#winding-play,
+#winding-unfold-play {
+  border-color: #20554c;
+  background: #20554c;
+  color: #fffdf7;
+}
+
+.winding-fields :focus-visible {
+  outline: 3px solid #b86b2c;
+  outline-offset: 2px;
+}
+
+.winding-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 18px;
+}
+
+.winding-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 14px;
+}
+
+.winding-card {
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px;
+  border: 1px solid #cbd8d0;
+  border-radius: 14px;
+  background: #fffefa;
+}
+
+.winding-card h2 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.winding-figure {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  background: #eff4ee;
+}
+
+.winding-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+#winding-legend,
+.winding-fields footer {
+  color: #3c5952;
+  font-size: 16px;
+}
+
+#winding-legend {
+  text-align: center;
+}
+
+.winding-details {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  line-height: 1.38;
+}
+
+.winding-details[hidden] {
+  display: none;
+}
+
+#winding-many {
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+}
+
+#winding-linear {
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+}
+
+.winding-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.winding-detail-head select {
+  margin-left: 6px;
+  padding: 4px 10px;
+}
+
+.winding-equation,
+.winding-note {
+  padding: 8px 12px;
+  border-left: 4px solid #39796f;
+  border-radius: 5px;
+  background: #eaf1e9;
+}
+
+.winding-equation {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 14px;
+  font:
+    23px/1.2 Cambria,
+    'Microsoft YaHei',
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.winding-linear-equation {
+  display: grid;
+}
+
+.winding-note,
+.winding-chart-caption {
+  font-size: 17px;
+}
+
+.winding-note {
+  border-color: #ad7439;
+  background: #f8eed9;
+}
+
+.winding-unfold {
+  display: grid;
+  grid-template-columns: 93px minmax(0, 1fr) 53px;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.winding-unfold-labels {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #4f6861;
+  font-size: 15px;
+}
+
+#winding-unfold-play {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.winding-transport {
+  display: grid;
+  grid-template-columns: 108px 108px auto minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+}
+
+.winding-fields input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: #20554c;
+}
+
+.winding-transport output,
+#winding-opening-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

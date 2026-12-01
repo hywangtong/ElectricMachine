@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>从两相到多相：旋转磁场与直线行波</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-winding-fields.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-winding-fields.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson winding-fields">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 多相绕组与直线电机</div>
+        <h1>从两相到多相：旋转磁场与直线行波</h1>
+        <p>改变相数，或把定子沿圆周切开摊平，观察合成磁场怎样运动。</p>
+      </header>
+
+      <div class="winding-modes" role="group" aria-label="选择演示">
+        <button type="button" data-mode="two" aria-pressed="true">
+          正交两相与回流
+        </button>
+        <button type="button" data-mode="many" aria-pressed="false">
+          多相旋转磁场
+        </button>
+        <button type="button" data-mode="linear" aria-pressed="false">
+          三相绕组展开
+        </button>
+      </div>
+
+      <div class="winding-layout">
+        <section
+          class="winding-card winding-figure"
+          aria-labelledby="winding-title"
+        >
+          <h2 id="winding-title">两根正交相轴上的磁场合成</h2>
+          <canvas
+            id="winding-diagram"
+            width="788"
+            height="414"
+            role="img"
+            aria-label="相绕组槽边、各相磁场矢量及旋转的合成磁场"
+          ></canvas>
+          <p id="winding-legend">
+            ⊙ 电流出纸面　⊗ 电流入纸面　绿色箭头：合成磁场
+          </p>
+        </section>
+
+        <section class="winding-card winding-details" id="winding-two">
+          <h2>为什么供电常用三相？</h2>
+          <p>
+            两相绕组在空间相差 90°，通入等幅、相差 90°
+            的交流，就能合成恒幅旋转磁场。
+          </p>
+          <div class="winding-equation">
+            <span>i<sub>A</sub> = I<sub>m</sub> cos ωt</span>
+            <span>i<sub>B</sub> = I<sub>m</sub> sin ωt</span>
+          </div>
+          <canvas
+            id="winding-circuit"
+            width="518"
+            height="222"
+            role="img"
+            aria-label="两根相线供电，两相绕组另一端相接，第三根线流回电源"
+          ></canvas>
+          <p class="winding-note">
+            正交两相的瞬时电流和并非始终为零，共端接法需要第三根回流线。平衡三相的瞬时电流和恒为零，三根线就能各供一相。
+          </p>
+        </section>
+
+        <section class="winding-card winding-details" id="winding-many" hidden>
+          <div class="winding-detail-head">
+            <h2>相间等间隔</h2>
+            <label for="winding-phase-count"
+              >相数
+              <select id="winding-phase-count">
+                <option value="5">5 相</option>
+                <option value="6">6 相</option>
+                <option value="7">7 相</option>
+                <option value="8">8 相</option>
+                <option value="9">9 相</option>
+              </select>
+            </label>
+          </div>
+          <p>对称 <i>m</i> 相的绕组轴与电流相位采用相同的间隔。</p>
+          <div class="winding-equation">
+            <span
+              >Δα = 360°/<i>m</i> =
+              <output id="winding-spacing">72°</output></span
+            >
+            <span
+              >|B<sub>Σ</sub>| =
+              <output id="winding-amplitude">2.5</output> B<sub>m</sub></span
+            >
+          </div>
+          <p class="winding-chart-caption">各相电流波形 · 虚线标出当前相位</p>
+          <canvas
+            id="winding-currents"
+            width="518"
+            height="256"
+            role="img"
+            aria-label="多相归一化正弦电流波形，移动的相位标线与彩色采样点显示各相瞬时电流"
+          ></canvas>
+          <p class="winding-note">
+            每相单独产生脉振磁场，叠加后仍是恒幅、匀速旋转的磁场。
+          </p>
+        </section>
+
+        <section
+          class="winding-card winding-details"
+          id="winding-linear"
+          hidden
+        >
+          <h2>把圆周展开为直线</h2>
+          <p>
+            沿虚线切口摊开定子。A、B、C
+            三相线圈边随铁芯展开，仍通入原来的平衡三相电流。
+          </p>
+          <div class="winding-equation winding-linear-equation">
+            <span>圆周　B<sub>Σ</sub> = 1.5 B<sub>m</sub> cos(θ − ωt)</span>
+            <span>直线　B<sub>Σ</sub> = 1.5 B<sub>m</sub> cos(πx/τ − ωt)</span>
+          </div>
+          <p>
+            τ 为极距。磁密峰值每个电周期前进两个极距，行波同步速度 v<sub>s</sub>
+            = 2τf。
+          </p>
+          <div class="winding-unfold">
+            <label for="winding-opening">展开程度</label>
+            <input
+              type="range"
+              id="winding-opening"
+              min="0"
+              max="100"
+              value="0"
+            />
+            <output id="winding-opening-value" for="winding-opening">0%</output>
+            <div class="winding-unfold-labels" aria-hidden="true">
+              <span>圆形</span><span>直线</span>
+            </div>
+            <button type="button" id="winding-unfold-play">播放展开</button>
+          </div>
+          <p class="winding-note">
+            沿着绿色峰值标记观察：圆形时沿圆周运动，展开后沿直线前进。
+          </p>
+        </section>
+      </div>
+
+      <div class="winding-transport" aria-label="电流和磁场动画控制">
+        <button type="button" id="winding-play">暂停磁场</button>
+        <button type="button" id="winding-reset">重置演示</button>
+        <label for="winding-angle">电流相位 ωt</label>
+        <input
+          type="range"
+          id="winding-angle"
+          min="0"
+          max="360"
+          step="1"
+          value="0"
+        />
+        <output id="winding-angle-value" for="winding-angle">0°</output>
+      </div>
+      <footer>示意采用两极电机的气隙磁密基波，各相绕组相同，电流等幅。</footer>
+    </main>
+  </body>
+</html>
