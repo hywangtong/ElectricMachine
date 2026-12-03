@@ -295,8 +295,41 @@ for (let i = 0; i < 8; i++) {
 }
 ring('fan', 'fan.cover', -262, -257, 0, 62, 'housing', true);
 ring('fan', 'fan.rim', -257, -250, 57, 62, 'housing');
-ring('fan', 'independent.motor', -296, -269, 0, 23, 'steel', true);
-ring('fan', 'independent.coupling', -269, -262, 0, 6, 'steel');
+// Forced ventilation is one self-contained fan motor assembly. Its own
+// terminal box supplies the small motor; there is no external mechanical drive.
+ring('fan', 'independent.motor', -321, -269, 0, 30, 'steel', true);
+ring('fan', 'independent.motor-rear-cover', -325, -321, 0, 31, 'housing');
+for (const [from, to] of [
+  [-269, -262],
+  [-262, -257],
+  [-257, -247],
+  [-247, -235],
+]) {
+  ring('fan', `independent.motor-shaft.${from}`, from, to, 0, 6, 'steel');
+}
+// Dedicated terminal box on the small motor, with a lid and cable gland.
+box('fan', 'independent.terminal-box', -313, -13, 30, 34, 26, 17, 'housing');
+box('fan', 'independent.terminal-lid', -314, -14, 47, 36, 28, 3, 'housing');
+for (const x of [-310, -282])
+  for (const y of [-10, 10]) {
+    put(
+      'fan',
+      `independent.terminal-screw.${x}.${y}`,
+      [x, y, 51],
+      k.cylinder(x, y, 1.5, 50, 2, P),
+      A.cylinder(x, y, 1.5, 50, 2),
+      'steel',
+    );
+  }
+const fanGland = G.frameAlong([-295, 13, 39], [0, 1, 0]);
+put(
+  'fan',
+  'independent.terminal-gland',
+  [-295, 17, 39],
+  G.disc(0, 8, 4, fanGland, P),
+  A.disc(fanGland, 0, 8, 4),
+  'insulator',
+);
 for (const x of [-112, -20]) {
   box(
     'housing',

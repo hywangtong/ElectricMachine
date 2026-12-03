@@ -66,13 +66,18 @@ function updateConfiguration() {
   for (const drive of stage.querySelectorAll('[data-independent]')) {
     drive.style.display = fan === 'independent' ? '' : 'none';
   }
+  labels.fan =
+    fan === 'independent'
+      ? '独立风机 · 自带小电机与独立接线盒'
+      : '同轴自扇 · 随主轴转动';
+  if (selected === 'fan') readout.textContent = labels.fan;
   document.querySelector('#configuration-note').textContent =
     (mount === 'feet'
       ? 'B3：底脚用螺栓固定在底座上。'
       : 'B5：前端大法兰与设备连接，无底脚。') +
     (fan === 'shaft'
       ? '自扇装在主轴上；主机转速降低时，风量通常减小。'
-      : '独立风扇用单独电机驱动，不受主机转速直接限制。');
+      : '独立风机自带小电机和独立接线盒，可单独接电，在主机低速时继续送风。');
 }
 for (const button of document.querySelectorAll('[data-mount]'))
   button.addEventListener('click', () => {
