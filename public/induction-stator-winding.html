@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机的定子铁芯与绕组</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-motor-anatomy-kit.css" />
+    <link rel="stylesheet" href="/induction-stator-winding.css" />
+    <script type="module" src="/induction-stator-winding.js"></script>
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson stator-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 定子结构</div>
+        <h1>异步电机的定子铁芯与绕组</h1>
+        <p>沿轴向叠压硅钢片形成铁芯，线圈边嵌入内圆槽，两端伸出铁芯并回弯。</p>
+      </header>
+      <div class="stator-layout">
+        <figure class="stator-figure stator-panel">
+          <div class="figure-head">
+            <h2 id="stator-title">24 槽定子 · 轴测示意</h2>
+            <div class="stator-controls" role="group" aria-label="定子观察方式">
+              <button type="button" data-view="winding" aria-pressed="true">
+                观察嵌线
+              </button>
+              <button type="button" data-view="face" aria-pressed="false">
+                整圈端视
+              </button>
+              <button type="button" data-view="steel" aria-pressed="false">
+                展开叠片
+              </button>
+            </div>
+          </div>
+          <div
+            id="stator-stage"
+            class="iso"
+            data-theme="light"
+            data-view="winding"
+            data-pitch="short"
+            data-layer="double"
+          >
+            <p class="stage-status" role="status">正在载入定子示意图…</p>
+          </div>
+          <figcaption>
+            <div class="figure-key">
+              <span><i class="key-steel"></i>硅钢叠片</span>
+              <span><i class="key-coil"></i>槽内线圈边</span>
+            </div>
+            <output id="stator-readout" aria-live="polite">
+              双层分布式短距 · 每槽 2 条线圈边，端部示例跨 1–6 槽、2–7 槽。
+            </output>
+            <p>片间绝缘限制涡流，降低铁芯损耗。片厚与展开间距已放大。</p>
+          </figcaption>
+        </figure>
+
+        <div class="winding-types">
+          <section
+            class="stator-panel layer-panel"
+            aria-labelledby="layers-title"
+          >
+            <div class="stator-section-head">
+              <h2 id="layers-title">槽截面 <span>每槽有几条线圈边？</span></h2>
+              <select id="stator-layer" aria-label="槽内层数">
+                <option value="single">单层</option>
+                <option value="double" selected>双层</option>
+              </select>
+            </div>
+            <div class="layer-examples">
+              <div class="layer-example" data-layer-card="single">
+                <svg
+                  viewBox="0 0 88 102"
+                  role="img"
+                  aria-label="单层槽截面，从上至下为槽口、槽楔和一条线圈边"
+                >
+                  <path
+                    class="slot-iron"
+                    d="M4 6H36V15L24 26V84L31 91H57L64 84V26L52 15V6H84V98H4Z"
+                  />
+                  <path class="slot-liner" d="M24 28V84L31 91H57L64 84V28" />
+                  <path class="slot-wedge" d="M26 23H62L66 30H22Z" />
+                  <rect
+                    class="coil-one"
+                    x="29"
+                    y="37"
+                    width="30"
+                    height="47"
+                    rx="5"
+                  />
+                  <path class="wire-strands" d="M35 51H53M35 61H53M35 71H53" />
+                </svg>
+                <div>
+                  <h3>单层</h3>
+                  <p>每槽放 1 条线圈边。</p>
+                </div>
+              </div>
+              <div class="layer-example is-selected" data-layer-card="double">
+                <svg
+                  viewBox="0 0 88 102"
+                  role="img"
+                  aria-label="双层槽截面，两条线圈边在径向分层，中间有层间绝缘"
+                >
+                  <path
+                    class="slot-iron"
+                    d="M4 6H36V15L24 26V84L31 91H57L64 84V26L52 15V6H84V98H4Z"
+                  />
+                  <path class="slot-liner" d="M24 28V84L31 91H57L64 84V28" />
+                  <path class="slot-wedge" d="M26 23H62L66 30H22Z" />
+                  <rect
+                    class="coil-one"
+                    x="29"
+                    y="37"
+                    width="30"
+                    height="19"
+                    rx="4"
+                  />
+                  <path class="slot-divider" d="M25 60H63" />
+                  <rect
+                    class="coil-two"
+                    x="29"
+                    y="64"
+                    width="30"
+                    height="20"
+                    rx="4"
+                  />
+                  <path class="wire-strands" d="M35 46H53M35 73H53" />
+                </svg>
+                <div>
+                  <h3>双层</h3>
+                  <p>每槽放 2 条线圈边。<br />上层靠近气隙，下层靠近槽底。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="stator-panel pitch-panel"
+            aria-labelledby="pitch-title"
+          >
+            <div class="stator-section-head">
+              <h2 id="pitch-title">
+                槽展开 <span>线圈边占几槽、跨多远？</span>
+              </h2>
+              <select id="stator-pitch" aria-label="线圈节距示例">
+                <option value="short" selected>分布式短距</option>
+                <option value="full">集中整距</option>
+              </select>
+            </div>
+            <div class="pitch-example">
+              <div class="pitch-label">
+                <h3 id="pitch-example-title">分布式短距</h3>
+                <span id="pitch-machine"></span>
+              </div>
+              <p id="pitch-summary"></p>
+              <svg id="pitch-diagram" viewBox="0 0 608 196" role="img"></svg>
+              <p id="pitch-coils"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="stator-footer">
+        <span>层数、分布与节距可组合描述，例如“双层分布式短距绕组”。</span>
+        <span>端部连线和槽展开图示出同一相的部分线圈。</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1755,6 +1755,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-motor-anatomy.html',
         },
+        {
+          id: 'induction-machines-stator-winding',
+          kind: 'embed',
+          title: '异步电机的定子铁芯与绕组',
+          chapterId: chapter.id,
+          embedUrl: '/induction-stator-winding.html',
+        },
       );
     }
 
