@@ -1748,6 +1748,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-rated-current-example.html',
         },
+        {
+          id: 'induction-machines-anatomy',
+          kind: 'embed',
+          title: '异步电动机的组成',
+          chapterId: chapter.id,
+          embedUrl: '/induction-motor-anatomy.html',
+        },
       );
     }
 

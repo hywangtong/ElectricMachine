@@ -1,0 +1,240 @@
+.anatomy-lesson {
+  grid-template-rows: 83px minmax(0, 1fr) 28px;
+  gap: 12px;
+}
+.anatomy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 22px;
+  min-height: 0;
+}
+.machine-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 23px 38px 27px 133px;
+  gap: 5px;
+  min-height: 0;
+}
+.figure-card {
+  border: 1px solid #cad8ce;
+  border-radius: 14px;
+  background: #fffefa;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 25px minmax(0, 1fr) 23px;
+  padding: 12px 16px 8px;
+  overflow: hidden;
+}
+.figure-top,
+.figure-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6b7d74;
+  font-size: 13px;
+}
+.figure-top span {
+  letter-spacing: 0.12em;
+}
+.figure-top b {
+  font-size: 15px;
+  color: #344f43;
+  font-weight: 600;
+}
+.figure-bottom output {
+  color: #176d58;
+  font-size: 14px;
+  font-weight: 600;
+}
+#motor-stage {
+  min-height: 0;
+  position: relative;
+}
+#motor-stage svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.motor-piece {
+  cursor: pointer;
+  transition: opacity 250ms;
+  --anatomy-paper: #fffefa;
+  --anatomy-shade-0: #82958e;
+  --anatomy-shade-1: #a3b1a9;
+  --anatomy-shade-2: #c1cdc3;
+  --anatomy-shade-3: #d6dfd3;
+  --anatomy-top: #e4e9de;
+  --anatomy-mid: #5f766b;
+  --anatomy-lo: #7c9285;
+  --anatomy-faint: #a6b5a9;
+}
+.motor-piece.steel,
+.motor-piece.aluminium {
+  --anatomy-shade-0: #6b7b7e;
+  --anatomy-shade-1: #9aa7a7;
+  --anatomy-shade-2: #b9c4c3;
+  --anatomy-shade-3: #d2d9d7;
+  --anatomy-top: #e1e6e2;
+}
+.motor-piece.copper {
+  --anatomy-shade-0: #977342;
+  --anatomy-shade-1: #b18e59;
+  --anatomy-shade-2: #c6aa77;
+  --anatomy-shade-3: #d5bd8f;
+  --anatomy-top: #e5d2ab;
+}
+.motor-piece.insulator {
+  --anatomy-shade-0: #414e4b;
+  --anatomy-shade-1: #61706a;
+  --anatomy-shade-2: #7f8d81;
+  --anatomy-shade-3: #9ba99b;
+  --anatomy-top: #b2beb0;
+}
+.motor-piece.is-selected {
+  --anatomy-mid: #096c55;
+  --anatomy-hi: #096c55;
+  --anatomy-lo: #2a8f70;
+  --anatomy-shade-0: #2b7b65;
+  --anatomy-shade-1: #50a88a;
+  --anatomy-shade-2: #7bc4a3;
+  --anatomy-shade-3: #a8dcc0;
+  --anatomy-top: #d1eed7;
+}
+.figure-caption {
+  color: #76867b;
+  font-size: 13px;
+  text-align: center;
+  padding-top: 2px;
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.option-row > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.option-row > span:nth-of-type(2) {
+  margin-left: auto;
+}
+.segmented {
+  display: inline-flex;
+  gap: 3px;
+  border-radius: 8px;
+  padding: 3px;
+  background: #e8eee5;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  color: #587265;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font:
+    600 14px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.segmented button[aria-pressed='true'] {
+  background: #fff;
+  color: #14654e;
+  box-shadow: 0 1px 3px #173b3b18;
+}
+button:focus-visible {
+  outline: 2px solid #26856c;
+  outline-offset: 2px;
+}
+#configuration-note {
+  font-size: 14px;
+  color: #527364;
+  line-height: 25px;
+}
+.terminal-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 15px;
+  border: 1px solid #d7dece;
+  border-radius: 12px;
+  background: #f6f6ed;
+}
+.terminal-copy h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.terminal-copy p {
+  font-size: 14px;
+  color: #657567;
+  line-height: 1.5;
+  min-height: 24px;
+  margin-bottom: 6px;
+}
+#terminal-board {
+  width: 100%;
+  height: 119px;
+}
+.parts-list {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  min-height: 0;
+}
+.parts-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 13px;
+  color: #254e42;
+  background: #fffef8;
+  border: 1px solid #d8e1d5;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.part-number {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #849789;
+  padding-bottom: 26px;
+}
+.parts-list b {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 3px;
+  line-height: 1.05;
+}
+.parts-list small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #687f6e;
+}
+.parts-list button[aria-pressed='true'] {
+  background: #e6f0e4;
+  border-color: #609879;
+  box-shadow: inset 3px 0 #398268;
+}
+.parts-list button[aria-pressed='true'] .part-number {
+  color: #267f62;
+}
+.anatomy-lesson footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #d9e1d2;
+  padding-top: 8px;
+  color: #63796a;
+  font-size: 13px;
+}
+.anatomy-lesson footer b {
+  color: #3e6852;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motor-piece {
+    transition: none;
+  }
+}

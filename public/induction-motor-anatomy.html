@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的组成</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-motor-anatomy-kit.css" />
+    <link rel="stylesheet" href="/induction-motor-anatomy.css" />
+    <script src="/induction-motor-anatomy.js" type="module"></script>
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson anatomy-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 从电磁作用到真实部件</div>
+        <h1>异步电动机的组成</h1>
+        <p>定子建立磁场，转子输出转矩；机壳、端盖与轴承把它们支承起来。</p>
+      </header>
+      <div class="anatomy-layout">
+        <section class="machine-column" aria-label="交互结构示意">
+          <div class="figure-card iso" data-theme="light">
+            <div class="figure-top">
+              <span>FIG 06.14</span><b>三相笼型异步电动机</b>
+            </div>
+            <div id="motor-stage" aria-label="点选电机部件，查看右侧说明"></div>
+            <div class="figure-bottom">
+              <span>点选部件或右侧条目</span
+              ><output id="part-readout">定子 · 铁芯与三相绕组</output>
+            </div>
+          </div>
+          <div class="figure-caption">
+            展开剖切示意 ·
+            部件沿轴向分开，机壳与定子局部切去；间距、气隙不按比例。
+          </div>
+          <div class="option-row">
+            <span>机座安装</span>
+            <div class="segmented" aria-label="机座安装方式">
+              <button type="button" data-mount="feet" aria-pressed="true">
+                底脚 B3
+              </button>
+              <button type="button" data-mount="flange" aria-pressed="false">
+                法兰 B5
+              </button>
+            </div>
+            <span>散热风扇</span>
+            <div class="segmented" aria-label="风扇驱动方式">
+              <button type="button" data-fan="shaft" aria-pressed="true">
+                同轴自扇
+              </button>
+              <button type="button" data-fan="independent" aria-pressed="false">
+                独立驱动
+              </button>
+            </div>
+          </div>
+          <p id="configuration-note">
+            B3：底脚用螺栓固定在底座上。自扇装在主轴上，随转子一起转动。
+          </p>
+          <div class="terminal-detail">
+            <div class="terminal-copy">
+              <h2>打开接线盒：三相绕组，六个引出端</h2>
+              <p id="terminal-note">
+                U1–U2、V1–V2、W1–W2 分别是一相绕组的首尾端。
+              </p>
+              <div class="segmented" aria-label="端子桥接示意">
+                <button type="button" data-wiring="open" aria-pressed="true">
+                  六端子</button
+                ><button type="button" data-wiring="star" aria-pressed="false">
+                  Y 接</button
+                ><button type="button" data-wiring="delta" aria-pressed="false">
+                  Δ 接
+                </button>
+              </div>
+            </div>
+            <svg
+              id="terminal-board"
+              viewBox="0 0 330 145"
+              role="img"
+              aria-label="六端子排列：上排 U1 V1 W1，下排 W2 U2 V2"
+            >
+              <rect
+                x="14"
+                y="10"
+                width="302"
+                height="125"
+                rx="12"
+                fill="#eee9dc"
+                stroke="#c6beaa"
+              />
+              <g
+                id="terminal-links"
+                stroke="#b48943"
+                stroke-width="12"
+                stroke-linecap="round"
+              ></g>
+              <g fill="#c19b54" stroke="#795e2d" stroke-width="2">
+                <circle cx="65" cy="50" r="9" />
+                <circle cx="165" cy="50" r="9" />
+                <circle cx="265" cy="50" r="9" />
+                <circle cx="65" cy="105" r="9" />
+                <circle cx="165" cy="105" r="9" />
+                <circle cx="265" cy="105" r="9" />
+              </g>
+              <g
+                fill="#314b44"
+                font-size="17"
+                text-anchor="middle"
+                font-family="Segoe UI, sans-serif"
+              >
+                <text x="65" y="31">U1</text>
+                <text x="165" y="31">V1</text>
+                <text x="265" y="31">W1</text>
+                <text x="65" y="130">W2</text>
+                <text x="165" y="130">U2</text>
+                <text x="265" y="130">V2</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+        <aside class="parts-list" aria-label="七类部件及功能">
+          <button type="button" data-select="stator" aria-pressed="true">
+            <span class="part-number">01</span
+            ><span
+              ><b>定子</b
+              ><small
+                >固定的叠片铁芯与三相绕组；通入交流电，建立旋转磁场。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="rotor" aria-pressed="false">
+            <span class="part-number">02</span
+            ><span
+              ><b>转子</b
+              ><small
+                >铁芯、笼条与端环构成笼型转子；感应电流产生转矩，经轴输出。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="housing" aria-pressed="false">
+            <span class="part-number">03</span
+            ><span
+              ><b>机壳（机座）</b
+              ><small
+                >固定定子、保护内部并散热；底脚或法兰将整机固定到设备上。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="end-caps" aria-pressed="false">
+            <span class="part-number">04</span
+            ><span
+              ><b>端盖</b
+              ><small
+                >封闭机壳两端，安装轴承，使转轴与定子保持同轴。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="terminals" aria-pressed="false">
+            <span class="part-number">05</span
+            ><span
+              ><b>接线盒</b
+              ><small
+                >常见三相单速电机引出 6 个接线柱，供使用者按铭牌选择 Y／Δ
+                接法。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="bearings" aria-pressed="false">
+            <span class="part-number">06</span
+            ><span
+              ><b>轴承</b
+              ><small
+                >外圈装在端盖，内圈配合转轴；支承转子，减小摩擦并保持气隙。</small
+              ></span
+            >
+          </button>
+          <button type="button" data-select="fan" aria-pressed="false">
+            <span class="part-number">07</span
+            ><span
+              ><b>散热风扇</b
+              ><small
+                >同轴自扇随主轴转动；独立风扇由单独电机驱动，可在主机低速时继续送风。</small
+              ></span
+            >
+          </button>
+        </aside>
+      </div>
+      <footer>
+        <span
+          ><b>接线依据：</b
+          >按电机铭牌与电源电压选择；六端子不代表任意电压下都能互换 Y／Δ。</span
+        ><span>结构示意 · 不替代具体型号接线图</span>
+      </footer>
+    </main>
+  </body>
+</html>
