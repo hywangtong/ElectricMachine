@@ -1,0 +1,274 @@
+.rotor-lesson {
+  grid-template-rows: 76px minmax(0, 1fr) 28px;
+}
+
+.rotor-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.rotor-panel {
+  border: 1px solid #cbdad4;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.rotor-panel h2 {
+  font-size: 21px;
+}
+
+.rotor-figure {
+  display: grid;
+  grid-template-rows: 57px minmax(0, 1fr) 110px;
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 54% 30%, #fff, #f1f5f1);
+}
+
+.figure-head,
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.figure-head {
+  padding: 10px 19px 0;
+}
+
+#toggle-core,
+#rotor-type {
+  border: 1px solid #8aa9a0;
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: #214e46;
+  background: #edf5ef;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#toggle-core[aria-pressed='true'] {
+  color: #fff;
+  background: #256258;
+}
+
+#toggle-core:focus-visible,
+#rotor-type:focus-visible {
+  outline: 3px solid #b76a26;
+  outline-offset: 3px;
+}
+
+#rotor-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0 10px;
+}
+
+.rotor-drawing {
+  width: 100%;
+  height: 100%;
+  --anatomy-top: #cbdad9;
+  --anatomy-shade-0: #647c80;
+  --anatomy-shade-1: #81989a;
+  --anatomy-shade-2: #a5b8b9;
+  --anatomy-shade-3: #bbcaca;
+}
+
+.rotor-copper {
+  --anatomy-top: #f1bb83;
+  --anatomy-shade-0: #82411f;
+  --anatomy-shade-1: #a75d31;
+  --anatomy-shade-2: #c98548;
+  --anatomy-shade-3: #e7a96b;
+}
+
+.rotor-insulation {
+  --anatomy-top: #b1c2a3;
+  --anatomy-shade-0: #465d45;
+  --anatomy-shade-1: #617e58;
+  --anatomy-shade-2: #819b72;
+  --anatomy-shade-3: #9cb28d;
+}
+
+.phase-u {
+  --anatomy-shade-0: #884025;
+  --anatomy-shade-1: #9f5d32;
+  --anatomy-shade-2: #c37443;
+  --anatomy-shade-3: #dda36e;
+  --anatomy-top: #f4b881;
+}
+.phase-v {
+  --anatomy-shade-0: #276860;
+  --anatomy-shade-1: #397b6c;
+  --anatomy-shade-2: #428e7d;
+  --anatomy-shade-3: #74b79b;
+  --anatomy-top: #91c9aa;
+}
+.phase-w {
+  --anatomy-shade-0: #3e507f;
+  --anatomy-shade-1: #596b99;
+  --anatomy-shade-2: #697db2;
+  --anatomy-shade-3: #91a5cd;
+  --anatomy-top: #b3c2e5;
+}
+
+.rotor-core,
+.rotor-shaft {
+  transition: opacity 320ms var(--anatomy-ease);
+}
+
+.rotor-lesson[data-core='hidden'] :is(.rotor-core, .rotor-shaft) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rotor-lesson[data-type='cage'] [data-wound],
+.rotor-lesson[data-type='wound'] [data-cage],
+.rotor-lesson[data-type='cage'] [data-rotor='wound'],
+.rotor-lesson[data-type='wound'] [data-rotor='cage'] {
+  display: none;
+}
+
+.rotor-figure figcaption {
+  padding: 12px 19px;
+  border-top: 1px solid #d6e1dc;
+  background: #ffffffb8;
+  font-size: 16px;
+}
+
+.figure-key {
+  display: flex;
+  gap: 19px;
+  margin-bottom: 8px;
+  color: #4c6862;
+  font-size: 14px;
+}
+.figure-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.figure-key i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #3f5d58;
+  border-radius: 3px;
+}
+.key-steel {
+  background: #a5b8b9;
+}
+.key-cage,
+.key-u {
+  background: #c37443;
+}
+.key-v {
+  background: #428e7d;
+}
+.key-w {
+  background: #697db2;
+}
+
+#rotor-readout {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 650;
+}
+
+#rotor-hint {
+  color: #55736d;
+  font-size: 15px;
+}
+
+.rotor-notes {
+  display: grid;
+  grid-template-rows: 143px minmax(0, 1fr) 55px;
+  gap: 12px;
+  min-height: 0;
+}
+
+.type-panel,
+.structure-panel {
+  padding: 15px 19px;
+}
+
+.type-panel h3 {
+  margin: 13px 0 6px;
+  font-size: 23px;
+}
+
+.type-panel p {
+  color: #4c6862;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+#connection-diagram {
+  display: block;
+  width: 100%;
+  height: 182px;
+  margin: 6px 0 9px;
+  border-bottom: 1px solid #e0e8e2;
+}
+
+.connection-wire {
+  fill: none;
+  stroke: #af6433;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.connection-label {
+  fill: #456860;
+  font:
+    16px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  text-anchor: middle;
+}
+
+.structure-list {
+  display: grid;
+  gap: 12px;
+}
+.structure-list p {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 9px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.structure-list span {
+  color: #4c6862;
+}
+
+.rotor-takeaway {
+  display: flex;
+  align-items: center;
+  padding: 10px 17px;
+  border: 1px solid #c6d9c8;
+  border-radius: 11px;
+  background: #eaf2e7;
+  color: #315d4b;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.rotor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #456860;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotor-core,
+  .rotor-shaft {
+    transition: none;
+  }
+}

@@ -1762,6 +1762,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-stator-winding.html',
         },
+        {
+          id: 'induction-machines-rotor',
+          kind: 'embed',
+          title: '异步电机的转子铁芯与绕组',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor.html',
+        },
       );
     }
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机的转子铁芯与绕组</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-motor-anatomy-kit.css" />
+    <link rel="stylesheet" href="/induction-rotor.css" />
+    <script type="module" src="/induction-rotor.js"></script>
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson rotor-lesson" data-type="cage" data-core="visible">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 转子结构</div>
+        <h1>异步电机的转子铁芯与绕组</h1>
+        <p>铁芯外圆开槽、绕组嵌入槽内；按绕组结构，分为鼠笼式和绕线式。</p>
+      </header>
+      <div class="rotor-layout">
+        <figure class="rotor-figure rotor-panel">
+          <div class="figure-head">
+            <h2 id="rotor-title">鼠笼式转子 · 轴测示意</h2>
+            <button
+              id="toggle-core"
+              type="button"
+              aria-pressed="false"
+              aria-controls="rotor-stage"
+            >
+              隐藏铁芯
+            </button>
+          </div>
+          <div id="rotor-stage" class="iso" data-theme="light">
+            <p class="stage-status" role="status">正在载入转子示意图…</p>
+          </div>
+          <figcaption>
+            <div class="figure-key">
+              <span><i class="key-steel"></i>硅钢叠片</span>
+              <span data-cage><i class="key-cage"></i>导条与短路环</span>
+              <span data-wound><i class="key-u"></i>U 相</span>
+              <span data-wound><i class="key-v"></i>V 相</span>
+              <span data-wound><i class="key-w"></i>W 相</span>
+            </div>
+            <output id="rotor-readout" aria-live="polite"></output>
+            <p id="rotor-hint"></p>
+          </figcaption>
+        </figure>
+        <div class="rotor-notes">
+          <section class="rotor-panel type-panel">
+            <div class="section-head">
+              <h2>转子类型</h2>
+              <select id="rotor-type" aria-label="转子类型">
+                <option value="cage" selected>鼠笼式转子</option>
+                <option value="wound">绕线式转子</option>
+              </select>
+            </div>
+            <h3 id="type-title"></h3>
+            <p id="type-summary"></p>
+          </section>
+          <section class="rotor-panel structure-panel">
+            <h2 id="connection-title"></h2>
+            <svg id="connection-diagram" viewBox="0 0 480 190" role="img"></svg>
+            <div class="structure-list" id="structure-list"></div>
+          </section>
+          <aside class="rotor-takeaway" id="rotor-takeaway"></aside>
+        </div>
+      </div>
+      <footer class="rotor-footer">
+        <span
+          >共同点：转子电流由感应产生，铁芯沿轴向叠压，转轴传递机械转矩。</span
+        >
+        <span>教学示意 · 槽数、片厚及端部间距简化</span>
+      </footer>
+    </main>
+  </body>
+</html>
