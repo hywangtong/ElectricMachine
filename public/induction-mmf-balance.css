@@ -1,0 +1,252 @@
+.mmf-lesson {
+  /* Match the three-phase rotating-field lesson. */
+  --mmf-stator: #bd404b;
+  --mmf-rotor: #24779f;
+  --mmf-resultant: #14705f;
+  --mmf-lag: #695781;
+  grid-template-rows: 72px minmax(0, 1fr) 24px 18px;
+  gap: 10px;
+}
+.mmf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  min-height: 0;
+}
+.visual-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 142px;
+  gap: 10px;
+  min-height: 0;
+}
+.mmf-lesson .flux-figure {
+  grid-template-rows: 40px minmax(0, 1fr) 24px 22px;
+}
+.mmf-lesson figcaption {
+  font-size: 15px;
+}
+.vector-strip {
+  display: flex;
+  align-items: center;
+  border: 1px solid #c5d5ce;
+  border-radius: 14px;
+  background: #edf5ee;
+  padding: 0 12px;
+}
+.vector-strip > svg {
+  width: 165px;
+  height: 140px;
+  flex-shrink: 0;
+}
+.vector-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 7px;
+}
+.vector-heading h2 {
+  font-size: 20px;
+}
+#mmf-lag-readout {
+  color: var(--mmf-lag);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vector-strip p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+.vector-strip .speed-equation {
+  font-size: 18px;
+  font-family: Georgia, 'Microsoft YaHei', serif;
+}
+.vector-strip small {
+  font-size: 12px;
+  color: #63786d;
+}
+.equation-column {
+  display: grid;
+  grid-template-rows: 63px minmax(0, 1.16fr) minmax(0, 0.87fr) minmax(0, 1.1fr);
+  gap: 9px;
+  min-height: 0;
+}
+.load-controls {
+  display: grid;
+  grid-template-rows: auto 22px auto;
+  gap: 2px;
+  padding: 0 2px;
+}
+.load-readout,
+.load-endpoints {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.load-readout label {
+  font-size: 17px;
+  font-weight: 650;
+}
+.load-readout output {
+  font-variant-numeric: tabular-nums;
+  color: #245f50;
+  font-weight: 650;
+}
+.load-endpoints {
+  color: #587164;
+  font-size: 12px;
+}
+#mmf-load {
+  width: 100%;
+  margin: 0;
+  accent-color: #245f50;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.equation-column article {
+  border: 1px solid #c5d5ce;
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: #ffffffb8;
+}
+.equation-column h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.equation-column p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.equation-column small {
+  display: block;
+  font-size: 12px;
+  color: #60796c;
+  line-height: 1.45;
+}
+.mmf-lesson[data-load='loaded'] [data-case='loaded'],
+.mmf-lesson[data-load='no-load'] [data-case='no-load'] {
+  border-color: #36886c;
+  background: #edf5ee;
+  box-shadow: inset 4px 0 #36886c;
+}
+.equation-column .balance-equation {
+  font:
+    31px Georgia,
+    serif;
+  text-align: center;
+  padding: 3px 0 7px;
+}
+.phasor {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+}
+.phasor::before {
+  content: '·';
+  position: absolute;
+  top: -0.56em;
+  left: 0.26em;
+  font-style: normal;
+}
+.stator {
+  color: var(--mmf-stator);
+}
+.rotor {
+  color: var(--mmf-rotor);
+}
+.resultant {
+  color: var(--mmf-resultant);
+}
+.equation-column .expanded-equation {
+  font:
+    20px Georgia,
+    serif;
+  margin: 7px 0 6px;
+  white-space: nowrap;
+}
+.equation-column .no-load-equation {
+  font:
+    italic 24px Georgia,
+    serif;
+  margin: 6px 0;
+  text-align: center;
+}
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.1;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.fraction > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 4px 3px;
+}
+.fraction > span:last-child {
+  padding-top: 2px;
+}
+.amplitude-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font:
+    18px Georgia,
+    serif;
+  margin: 3px 0;
+}
+.amplitude-row b {
+  font:
+    600 15px 'Microsoft YaHei',
+    sans-serif;
+}
+.amplitude-row > span:last-child {
+  font-size: 16px;
+}
+.mmf-lesson footer {
+  gap: 18px;
+  font-size: 11px;
+}
+.mmf-footnote {
+  font-size: 11px;
+  color: #6c8175;
+}
+
+.mmf-lesson #flux-path,
+.mmf-lesson #flux-effect {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+}
+
+#mmf-fields {
+  pointer-events: none;
+}
+.mmf-vector-label {
+  paint-order: stroke;
+  stroke: #fbfaf5;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.mmf-lag-sector {
+  fill: var(--mmf-lag);
+  fill-opacity: 0.13;
+}
+.mmf-lag-arc {
+  fill: none;
+  stroke: var(--mmf-lag);
+  stroke-width: 1.7;
+}
+.mmf-lag-guide {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+.mmf-lag-label {
+  fill: var(--mmf-lag);
+  font-weight: 650;
+}

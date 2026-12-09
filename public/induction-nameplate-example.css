@@ -1,0 +1,27 @@
+.nameplate-example .solution-steps {
+  grid-template-rows: 1.1fr 0.9fr 1.1fr 0.9fr;
+  gap: 8px;
+}
+
+.nameplate-example .solution-panel {
+  padding: 18px 22px;
+  gap: 10px;
+}
+
+.nameplate-example .solution-steps li {
+  padding: 6px 14px;
+  gap: 10px;
+}
+
+.nameplate-example .solution-steps p {
+  font-size: 22px;
+}
+
+.nameplate-example .solution-steps .substitution {
+  font-size: 18px;
+}
+
+.nameplate-example .solution-steps h2 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}

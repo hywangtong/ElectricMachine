@@ -1,0 +1,100 @@
+.induction-formulas-page .formula-columns {
+  grid-template-columns: 1.08fr 1fr;
+}
+
+.induction-formulas-page .power-column {
+  grid-template-rows: 218px minmax(0, 1fr);
+}
+
+.induction-formulas-page .torque-column {
+  grid-template-rows: minmax(0, 1fr) 142px;
+}
+
+.induction-main-equation {
+  margin: 5px 0 8px;
+  font-size: 26px;
+}
+
+.induction-formulas-page .input-card .formula-row {
+  padding: 7px 0;
+}
+
+.induction-formulas-page .input-card .formula-row .equation {
+  font-size: 25px;
+}
+
+.induction-formulas-page .conversion-card .formula-row {
+  padding: 5px 0;
+}
+
+.induction-formulas-page .conversion-card .equation {
+  font-size: 25px;
+}
+
+.induction-formulas-page .total-loss-equation {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.induction-formulas-page .total-loss-equation .continuation {
+  padding-left: 42px;
+}
+
+.induction-formulas-page .efficiency-formula .equation {
+  color: #26786b;
+}
+
+.induction-formulas-page .torque-card {
+  padding-top: 10px;
+}
+
+.induction-formulas-page .torque-balance {
+  position: relative;
+  padding: 0 0 7px 112px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.divide-label {
+  display: inline-block;
+  margin-left: 28px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  color: #39796f;
+  background: #e5f2ed;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.induction-formulas-page .torque-card .formula-row {
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.induction-formulas-page .torque-card .formula-row h3 {
+  font-size: 17px;
+}
+
+.induction-formulas-page .torque-card .equation {
+  font-size: 24px;
+}
+
+.induction-formulas-page .electromagnetic-torque-row .equation {
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.induction-formulas-page .fraction {
+  font-size: 23px;
+}
+
+.induction-formulas-page .steady-card .formula-row {
+  padding: 3px 0;
+}
+
+.induction-formula-note {
+  font-size: 14px;
+}

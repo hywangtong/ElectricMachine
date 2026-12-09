@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T 型等效电路与实际工况</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-circuit-operating-states.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-circuit-operating-states.js"></script>
+  </head>
+  <body>
+    <main class="lesson states-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 等效电路 · ④ 电路对应运动</div>
+        <h1>T 型等效电路与实际工况</h1>
+        <p>
+          负载改变转速与滑差，电路用机械功率等效电阻 Rₘ = (1 − s)R₂′/s
+          表示能量转换。
+        </p>
+      </header>
+      <section class="controls" aria-label="工况控制">
+        <div class="slider-row">
+          <label for="slip"
+            >拖动滑差 s <output id="slip-value" for="slip">0.040</output></label
+          >
+          <div class="slider-track">
+            <input
+              id="slip"
+              type="range"
+              min="-0.5"
+              max="2"
+              step="0.005"
+              value="0.04"
+            />
+            <div class="ticks">
+              <span>−0.5 · 超同步</span><span>0 · 同步</span
+              ><span>1 · 堵转</span><span>2 · 反转</span>
+            </div>
+          </div>
+          <button id="motion" type="button" aria-pressed="false">
+            暂停动画
+          </button>
+        </div>
+        <div class="presets" aria-label="典型工况">
+          <button type="button" data-slip="1">堵转 s = 1</button>
+          <button type="button" data-slip="0.04">正常电动 s = 0.04</button>
+          <button type="button" data-slip="0.005">接近空载 s ≈ 0</button>
+          <button type="button" data-slip="0">同步极限 s = 0</button>
+          <button type="button" data-slip="-0.2">发电 s &lt; 0</button>
+          <button type="button" data-slip="1.5">反接制动 s &gt; 1</button>
+        </div>
+      </section>
+      <div class="states-layout">
+        <section class="circuit-card">
+          <h2>
+            01 <span>每相 T 型电路</span
+            ><small>折算到定子侧 · 电源频率 f₁</small>
+          </h2>
+          <svg
+            viewBox="0 0 760 290"
+            role="img"
+            aria-label="定子阻抗后分出励磁支路，右侧转子支路串联 R₂′ 和机械功率等效电阻 Rm"
+          >
+            <defs>
+              <marker
+                id="current-arrow"
+                markerWidth="7"
+                markerHeight="7"
+                refX="6"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0 0L6 3L0 6Z" fill="#b54845" />
+              </marker>
+            </defs>
+            <g class="wire">
+              <path
+                d="M55 65H145 M193 65H225 M297 65H415 M487 65H525 M573 65H650V142 M650 206V258H55 M330 65V112 M330 150V172 M330 244V258"
+              />
+              <rect x="145" y="57" width="48" height="16" />
+              <path
+                d="M225 65a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+              />
+              <path
+                d="M415 65a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+              />
+              <rect x="525" y="57" width="48" height="16" />
+              <rect x="322" y="112" width="16" height="38" />
+              <g transform="translate(330 172) rotate(90)">
+                <path
+                  d="M0 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+                />
+              </g>
+              <circle cx="55" cy="65" r="4" />
+              <circle cx="55" cy="258" r="4" />
+              <circle cx="330" cy="65" r="3" fill="#294e49" />
+            </g>
+            <g class="symbols">
+              <text x="169" y="103">R₁</text>
+              <text x="261" y="103">jX₁</text>
+              <text x="451" y="103">jX₂′</text>
+              <text x="549" y="103">R₂′</text>
+              <text x="295" y="140">R₀</text>
+              <text x="295" y="215">jX₀</text>
+              <text x="30" y="174">U̇₁</text>
+              <text x="55" y="93">+</text>
+              <text x="55" y="245">−</text>
+            </g>
+            <g class="currents">
+              <path d="M72 65H117" />
+              <path d="M330 76V103" />
+              <path id="rotor-current-arrow" d="M638 65H592" />
+              <text x="92" y="43">İ₁</text>
+              <text x="351" y="98">İ₀</text>
+              <text x="614" y="43">İ₂′</text>
+            </g>
+            <g id="load-resistor">
+              <rect x="639" y="142" width="22" height="64" rx="2" />
+            </g>
+            <path id="load-short" d="M650 142V206" hidden />
+            <g id="load-open" hidden>
+              <circle cx="650" cy="142" r="4" />
+              <circle cx="650" cy="206" r="4" />
+              <path d="M650 142L675 187" />
+            </g>
+            <text class="rm-label" x="695" y="180">Rₘ</text>
+            <text class="circuit-caption" x="166" y="286">定子铜耗与漏抗</text>
+            <text class="circuit-caption" x="411" y="286">
+              励磁支路始终保留
+            </text>
+            <text class="circuit-caption" x="639" y="286">机械功率等效</text>
+          </svg>
+          <div class="resistance-readout">
+            <span>R₂′/s = R₂′ + Rₘ</span
+            ><strong id="resistance-value">Rₘ = 24 R₂′</strong>
+          </div>
+          <div class="state-explanation" aria-live="polite">
+            <h3 id="state-title">正常电动</h3>
+            <p id="state-description"></p>
+            <div id="energy-flow"></div>
+          </div>
+          <p class="reference-note">
+            İ₂′ 沿用前页参考方向，相量箭头不代表瞬时电流或功率方向。
+          </p>
+        </section>
+        <section class="motor-card">
+          <h2>
+            02 <span>磁场与转子</span><small>定子坐标系 · 正向为逆时针</small>
+          </h2>
+          <div class="motor-body">
+            <svg
+              viewBox="0 0 360 330"
+              role="img"
+              aria-label="异步电机端面剖面：绿色旋转磁场保持同步速，铜色标记跟随鼠笼转子旋转"
+            >
+              <defs>
+                <radialGradient id="steel">
+                  <stop stop-color="#f0f2ec" />
+                  <stop offset=".8" stop-color="#b8c6bc" />
+                  <stop offset="1" stop-color="#788f84" />
+                </radialGradient>
+                <linearGradient id="housing" x2=".7" y2="1">
+                  <stop stop-color="#e3ebe2" />
+                  <stop offset=".5" stop-color="#c4d4c7" />
+                  <stop offset="1" stop-color="#849f8d" />
+                </linearGradient>
+                <marker
+                  id="field-arrow"
+                  markerWidth="7"
+                  markerHeight="7"
+                  refX="6"
+                  refY="3"
+                  orient="auto"
+                >
+                  <path d="M0 0L6 3L0 6Z" fill="#287e70" />
+                </marker>
+              </defs>
+              <ellipse
+                cx="180"
+                cy="303"
+                rx="130"
+                ry="12"
+                fill="#244d3e"
+                opacity=".08"
+              />
+              <path
+                d="M69 264H113V298H57V288Z M247 264H291L303 288V298H247Z"
+                fill="#8ca897"
+                stroke="#658477"
+              />
+              <g transform="translate(180 155)">
+                <circle
+                  r="144"
+                  fill="url(#housing)"
+                  stroke="#759381"
+                  stroke-width="3"
+                />
+                <g id="stator-details"></g>
+                <circle r="123" fill="#7e9688" />
+                <circle
+                  r="118"
+                  fill="#f8faf2"
+                  stroke="#607e6c"
+                  stroke-width="2"
+                />
+                <g id="rotor">
+                  <circle
+                    r="99"
+                    fill="url(#steel)"
+                    stroke="#718c7e"
+                    stroke-width="3"
+                  />
+                  <g id="rotor-bars"></g>
+                  <circle r="82" fill="none" stroke="#a3b4a8" />
+                  <path d="M0 -84V-39" stroke="#b7672c" stroke-width="9" />
+                  <circle
+                    cy="-84"
+                    r="8"
+                    fill="#b7672c"
+                    stroke="#fff9e9"
+                    stroke-width="2"
+                  />
+                </g>
+                <g
+                  id="field"
+                  fill="none"
+                  stroke="#287e70"
+                  stroke-width="3"
+                  marker-end="url(#field-arrow)"
+                >
+                  <path class="field-line" d="M-74 0H74" />
+                  <path class="field-line" d="M-64 -33Q0 -50 64 -33" />
+                  <path class="field-line" d="M-64 33Q0 50 64 33" />
+                  <path
+                    class="rotation-arrow"
+                    d="M62 -107A124 124 0 0 0 -107 -62"
+                  />
+                  <text
+                    x="-105"
+                    y="7"
+                    fill="#287e70"
+                    stroke="none"
+                    font-size="19"
+                    text-anchor="middle"
+                  >
+                    N
+                  </text>
+                  <text
+                    x="105"
+                    y="7"
+                    fill="#287e70"
+                    stroke="none"
+                    font-size="19"
+                    text-anchor="middle"
+                  >
+                    S
+                  </text>
+                </g>
+                <circle
+                  r="30"
+                  fill="#8ca395"
+                  stroke="#557363"
+                  stroke-width="2"
+                />
+                <circle
+                  r="20"
+                  fill="#dfe8dc"
+                  stroke="#fafbf5"
+                  stroke-width="3"
+                />
+                <circle r="8" fill="#6b8677" />
+              </g>
+            </svg>
+            <div class="speed-readouts">
+              <p class="field-key">
+                ● 旋转磁场<strong>n₀ = 3000 r/min</strong>
+              </p>
+              <p class="rotor-key">● 转子<strong id="rotor-speed"></strong></p>
+              <p>相对转速 / r/min<strong id="relative-speed"></strong></p>
+              <p class="rotation-note" id="rotation-note"></p>
+            </div>
+          </div>
+          <div class="motion-caption">
+            n = (1 − s)n₀ <span>50 Hz · p = 1 · 同比例慢放</span>
+          </div>
+          <div class="power-equations">
+            <strong>Pₘ = 3I₂′²Rₘ = (1 − s)Pδ</strong>
+            <p>Pδ = 3I₂′²R₂′/s；转子铜耗 pCu₂ = sPδ ≥ 0</p>
+            <p>Pₘ 为电磁转换机械功率，尚未扣除机械损耗。</p>
+          </div>
+        </section>
+      </div>
+      <section class="takeaways">
+        <p>
+          <b>堵转</b> Rₘ = 0，Pₘ = 0；转子支路呈短路试验状态，并非电源短接。
+        </p>
+        <p>
+          <b>理想空载极限</b> s → 0⁺，Rₘ → +∞，I₂′ → 0；实际空载仍有少量滑差。
+        </p>
+        <p>
+          <b>物理含义</b> Rₘ
+          表示有功转换，不能用电感／电容替代；普通电动运行功率因数滞后。
+        </p>
+      </section>
+      <footer>
+        Rₘ
+        是等效参数，并非转子外接的实体电阻；负值表示机械能输入。滑块指定稳态工况，动画不模拟加减速暂态。
+      </footer>
+    </main>
+  </body>
+</html>

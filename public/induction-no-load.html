@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>空载电流与空载磁动势</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-no-load.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson no-load-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 空载励磁关系</div>
+        <h1>空载电流与空载磁动势：和变压器一样看</h1>
+        <p>轴上不带负载时，定子仍需从电源吸取空载电流，以建立主磁通。</p>
+      </header>
+
+      <div class="no-load-layout">
+        <section class="current-panel">
+          <h2><span class="number">01</span> 空载电流，分成两部分</h2>
+          <div class="formula current-sum">İ₀ = İ₀ᵣ + İ₀ₐ</div>
+          <div class="component reactive">
+            <strong>İ₀ᵣ <span>无功分量 · 励磁</span></strong>
+            <p>产生主磁通，近似滞后电压 90°。</p>
+          </div>
+          <div class="component active">
+            <strong>İ₀ₐ <span>有功分量 · 损耗</span></strong>
+            <p>简化分析中，用来供给铁芯损耗。</p>
+          </div>
+          <div class="current-conclusion">
+            <span>通常 I₀ᵣ ≫ I₀ₐ</span>
+            <strong>İ₀ ≈ İ₀ᵣ</strong>
+            <p>空载电流以励磁分量为主，功率因数较低。上式是相量相加。</p>
+          </div>
+        </section>
+
+        <section class="field-panel">
+          <h2><span class="number">02</span> 从电流到磁动势，再到感应电动势</h2>
+          <div
+            class="main-chain"
+            aria-label="电压产生空载电流，三相电流合成空载旋转磁动势，建立主磁通并感应电动势"
+          >
+            <div class="node"><b>U₁</b><span>施加电压</span></div>
+            <span class="arrow">→</span>
+            <div class="node"><b>İ₀</b><span>三相空载电流</span></div>
+            <span class="arrow">→</span>
+            <div class="node focus">
+              <b>F₀</b><span>三相合成<br />旋转磁动势</span>
+            </div>
+            <span class="arrow">→</span>
+            <div class="node focus"><b>Φₘ</b><span>主磁通</span></div>
+            <span class="arrow">→</span>
+            <div class="node emf"><b>Ė₁</b><b>Ė₂ ≈ 0</b></div>
+          </div>
+          <div class="mmf-note">
+            <strong>F₀ ∝ N₁ k<sub>w1</sub> I₀ᵣ</strong>
+            <span
+              >励磁分量建立主磁动势；电机气隙使励磁电流通常比变压器更大。</span
+            >
+          </div>
+          <div class="secondary-paths">
+            <div>
+              <span class="path-label">漏磁支路</span><b>İ₀ → Φ₁σ → Ė₁σ</b
+              ><span>定子漏磁通产生漏感电动势</span>
+            </div>
+            <div>
+              <span class="path-label">电阻压降</span><b>İ₀ → İ₀R₁</b
+              ><span>定子绕组仍有电阻压降</span>
+            </div>
+          </div>
+          <p class="speed-chain">
+            空载高速运转：<strong
+              >n ≈ n₀ → s ≈ 0 → Ė₂ = sĖ₂₀ ≈ 0 → İ₂ ≈ 0</strong
+            >
+          </p>
+          <p class="field-note">
+            Φₘ 对定子绕组仍在变化，故 Ė₁
+            不为零；对接近同步旋转的转子，磁链变化很小。
+          </p>
+        </section>
+      </div>
+
+      <section class="comparison-strip" aria-label="空载状态对比">
+        <div>
+          <span>变压器 · 副边开路</span><strong>I₂ = 0，E₂ ≠ 0</strong>
+          <p>原边空载电流主要用于励磁。</p>
+        </div>
+        <div>
+          <span>异步电机 · 轴上空载</span><strong>I₂ ≈ 0，E₂ ≈ 0</strong>
+          <p>定子空载电流也主要用于励磁。</p>
+        </div>
+        <div class="takeaway">
+          <span>共同的电磁关系</span
+          ><strong>电流 → 磁动势 → 磁通 → 电动势</strong>
+          <p>都可从空载励磁支路理解。</p>
+        </div>
+      </section>
+      <footer class="model-note">
+        近似条件：忽略机械损耗及较小的空载压降，突出励磁与铁耗。实际电机还需供给摩擦、风阻等损耗，n
+        略小于 n₀，转子电流并非严格为零。Ė₂₀
+        为堵转时转子电动势；上方圆点表示相量。
+      </footer>
+    </main>
+  </body>
+</html>

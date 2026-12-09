@@ -1,0 +1,67 @@
+.rotor-equation-lesson {
+  grid-template-rows: 78px minmax(0, 1fr) 100px 24px;
+}
+.rotor-equation-lesson .balance-formula {
+  margin: 8px 0 4px;
+  font-size: 32px;
+  line-height: 1.3;
+}
+.rotor-equation-lesson .emf-box {
+  margin-top: 8px;
+  padding: 8px 14px;
+}
+.rotor-equation-lesson .circuit-panel svg {
+  height: 286px;
+}
+.rotor-equation-lesson .rotor-bg {
+  fill: #fbefda;
+  stroke: #d5ae6a;
+  stroke-width: 1.5;
+}
+.rotor-summary {
+  display: grid;
+  grid-template-columns: 0.8fr 0.9fr 1.5fr;
+  align-items: center;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #edf5ef;
+}
+.rotor-summary > div {
+  display: grid;
+  gap: 4px;
+  padding: 8px 24px;
+  font-size: 17px;
+}
+.rotor-summary strong {
+  font-size: 29px;
+}
+.rotor-summary p {
+  font-size: 15px;
+}
+.rotor-summary > div:last-child {
+  align-self: stretch;
+  align-content: center;
+  background: #286e61;
+  color: white;
+}
+
+.rotor-equation-lesson .equation-note {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.rotor-equation-lesson .emf-box h3 {
+  font-size: 18px;
+}
+.rotor-equation-lesson .emf-formula {
+  margin: 4px 0;
+  font-size: 30px;
+}
+.rotor-equation-lesson .emf-box p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.rotor-equation-lesson .balance-panel {
+  padding: 12px 22px;
+}

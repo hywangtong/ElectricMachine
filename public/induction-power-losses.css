@@ -1,0 +1,131 @@
+.induction-power-list {
+  grid-template-rows: 58px 56px 60px 86px 60px 76px 56px 77px;
+  gap: 5px;
+}
+
+.induction-power-list .power-item {
+  padding: 3px 12px;
+}
+
+.induction-power-list .power-item dt {
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.induction-power-list .power-item dt span {
+  font-size: 14px;
+  text-align: right;
+}
+
+.induction-power-list .power-item dd {
+  margin-top: 1px;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.induction-power-list .power-item .power-balance {
+  font-size: 19px;
+}
+
+.stator-copper-loss,
+.rotor-copper-loss {
+  --power-ink: #96451c;
+}
+
+.electromagnetic-power {
+  --power-ink: #2d6673;
+}
+
+.mechanical-power {
+  --power-ink: #99702d;
+}
+
+.no-load-loss {
+  --power-ink: #8a3147;
+}
+
+.power-wires use.mechanical-power {
+  fill: #fff8e9;
+}
+
+.power-fraction {
+  fill: none;
+  stroke: var(--power-ink);
+  stroke-width: 1.5;
+}
+
+.power-symbols .mechanical-power,
+.power-callout .shaft-formula {
+  fill: var(--power-ink);
+}
+
+.shaft-box rect,
+.shaft-box circle {
+  fill: color-mix(in srgb, var(--power-ink) 7%, white);
+  stroke: var(--power-ink);
+  stroke-width: 1.8;
+}
+
+.shaft-box .shaft-formula {
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.induction-power-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.induction-power-layout:has(.power-item:is(:hover, :focus-visible))
+  .power-diagrams
+  :is(.power-wires > *, .power-symbols > *, .power-callout, .power-fraction) {
+  filter: grayscale(1);
+  opacity: 0.27;
+}
+
+.induction-power-layout:is(
+    :has(.power-item.input-power:hover),
+    :not(:has(.power-item:hover)):has(.power-item.input-power:focus-visible)
+  )
+  [data-power~='input'],
+.induction-power-layout:is(
+    :has(.power-item.stator-copper-loss:hover),
+    :not(:has(.power-item:hover)):has(.power-item.stator-copper-loss:focus-visible)
+  )
+  [data-power~='stator-copper'],
+.induction-power-layout:is(
+    :has(.power-item.iron-loss:hover),
+    :not(:has(.power-item:hover)):has(.power-item.iron-loss:focus-visible)
+  )
+  [data-power~='iron'],
+.induction-power-layout:is(
+    :has(.power-item.electromagnetic-power:hover),
+    :not(:has(.power-item:hover)):has(.power-item.electromagnetic-power:focus-visible)
+  )
+  [data-power~='electromagnetic'],
+.induction-power-layout:is(
+    :has(.power-item.rotor-copper-loss:hover),
+    :not(:has(.power-item:hover)):has(.power-item.rotor-copper-loss:focus-visible)
+  )
+  [data-power~='rotor-copper'],
+.induction-power-layout:is(
+    :has(.power-item.mechanical-power:hover),
+    :not(:has(.power-item:hover)):has(.power-item.mechanical-power:focus-visible)
+  )
+  [data-power~='mechanical'],
+.induction-power-layout:is(
+    :has(.power-item.no-load-loss:hover),
+    :not(:has(.power-item:hover)):has(.power-item.no-load-loss:focus-visible)
+  )
+  [data-power~='no-load'],
+.induction-power-layout:is(
+    :has(.power-item.output-power:hover),
+    :not(:has(.power-item:hover)):has(.power-item.output-power:focus-visible)
+  )
+  [data-power~='output'] {
+  filter: none;
+  opacity: 1;
+}

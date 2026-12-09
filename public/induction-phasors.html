@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>三相异步电动机的相量图</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/transformer-inductive-load-phasors.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/dc-generator-emf-controls.js" defer></script>
+    <script src="/induction-phasors.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson phasor-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 运行分析与等效电路</div>
+        <h1>三相异步电动机的相量图</h1>
+        <p>保持定子相电压幅值不变，以 Ė₁ = Ė₂′ 为相位基准，逐步画出各相量。</p>
+      </header>
+      <div class="phasor-layout">
+        <section class="panel phasor-panel" aria-labelledby="phasor-heading">
+          <header class="panel-heading">
+            <h2 id="phasor-heading">相量图</h2>
+            <span>电压和电流各用一套比例尺</span>
+          </header>
+          <svg
+            class="phasor-plot"
+            viewBox="0 0 800 395"
+            role="img"
+            aria-labelledby="phasor-heading"
+            aria-describedby="step-explanation"
+          >
+            <path class="axes" d="M20 212H780 M400 18V377" />
+            <g id="vectors"></g>
+            <circle cx="400" cy="212" r="3.5" fill="#173b3b" />
+          </svg>
+          <div class="load-control">
+            <label for="load-angle">滑差（转差率） <i>s</i></label>
+            <output id="load-status" for="load-angle"></output>
+            <input
+              id="load-angle"
+              type="range"
+              min="0.02"
+              max="1"
+              step="0.01"
+              value="0.30"
+            />
+            <div class="load-scale" aria-hidden="true">
+              <span>0.02 · 接近同步</span>
+              <span>电动运行</span>
+              <span>1.00 · 堵转</span>
+            </div>
+          </div>
+        </section>
+        <section class="panel circuit-panel" aria-labelledby="circuit-heading">
+          <header class="panel-heading">
+            <h2 id="circuit-heading">T 型等效电路</h2>
+            <span>折算到定子侧 · 每相</span>
+          </header>
+          <svg
+            class="phasor-circuit"
+            viewBox="0 0 500 226"
+            role="img"
+            aria-labelledby="circuit-heading"
+          >
+            <defs>
+              <rect id="resistor" width="48" height="16" y="-8" rx="2" />
+              <path
+                id="reactor"
+                d="M0 0a8.67 8.67 0 0 1 17.33 0 8.67 8.67 0 0 1 17.34 0 8.67 8.67 0 0 1 17.33 0"
+              />
+            </defs>
+            <g class="wires">
+              <path
+                d="M33 78H80 M128 78H150 M202 78H300 M352 78H377 M425 78H470V106 M470 152V189H33 M242 78V100 M242 128V143 M242 179V189"
+              />
+              <circle cx="33" cy="78" r="3.2" />
+              <circle cx="33" cy="189" r="3.2" />
+              <circle cx="242" cy="78" r="3.2" />
+              <circle cx="242" cy="189" r="3.2" />
+            </g>
+            <g class="emf" data-step="0">
+              <text x="265" y="108">−</text>
+              <text x="304" y="144">Ė₁ = Ė₂′</text>
+              <text x="265" y="181">+</text>
+            </g>
+            <g class="secondary" data-step="1">
+              <path d="M460 43H426 M433 38l-7 5 7 5" />
+              <text x="451" y="29">İ₂′</text>
+            </g>
+            <g class="reference circuit-part" data-step="2">
+              <use href="#resistor" x="377" y="78" />
+              <use
+                href="#resistor"
+                transform="translate(470 106) rotate(90) scale(.958 1)"
+              />
+              <text x="401" y="59">R₂′</text>
+              <text x="412" y="123">1 − s</text>
+              <path d="M390 130H434" />
+              <text x="412" y="150">s</text>
+              <text x="447" y="136">R₂′</text>
+            </g>
+            <g class="primary circuit-part" data-step="2">
+              <use href="#reactor" x="300" y="78" />
+              <text x="326" y="59">jX₂′</text>
+            </g>
+            <g class="excitation circuit-part" data-step="3">
+              <use
+                href="#resistor"
+                transform="translate(242 100) rotate(90) scale(.583 1)"
+              />
+              <use
+                href="#reactor"
+                transform="translate(242 143) rotate(90) scale(.692 1)"
+              />
+              <text x="218" y="120">R₀</text>
+              <text x="211" y="165">jX₀</text>
+              <path d="M177 97V146 M172 139l5 7 5-7" />
+              <text x="157" y="124">İ₀</text>
+            </g>
+            <g class="reference" data-step="4">
+              <path d="M44 43H78 M71 38l7 5-7 5" />
+              <text x="54" y="29">İ₁</text>
+            </g>
+            <g class="emf" data-step="5">
+              <text x="242" y="218">励磁支路上端对下端：−Ė₁</text>
+            </g>
+            <g class="reference circuit-part" data-step="6">
+              <use href="#resistor" x="80" y="78" />
+              <text x="104" y="59">R₁</text>
+            </g>
+            <g class="primary circuit-part" data-step="6">
+              <use href="#reactor" x="150" y="78" />
+              <text x="176" y="59">jX₁</text>
+            </g>
+            <g class="input" data-step="7">
+              <text x="33" y="110">+</text>
+              <text x="33" y="142">U̇₁</text>
+              <text x="33" y="174">−</text>
+            </g>
+          </svg>
+          <div id="step-explanation" aria-live="polite" aria-atomic="true">
+            <h3 id="step-title"></h3>
+            <p id="step-formula"></p>
+            <p id="step-detail"></p>
+          </div>
+        </section>
+      </div>
+      <footer class="phasor-controls" aria-label="相量演示步骤">
+        <span id="step-count"></span>
+        <button id="previous-step" type="button" disabled>← 上一步</button>
+        <button id="next-step" type="button">下一步 →</button>
+      </footer>
+    </main>
+  </body>
+</html>

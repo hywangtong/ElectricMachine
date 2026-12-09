@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机的主磁通与漏磁通</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-flux.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-flux-field.js" defer></script>
+    <script src="/induction-main-flux.js" defer></script>
+    <script src="/induction-flux.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson flux-lesson" data-mode="main">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 磁通的路径与作用</div>
+        <h1>主磁通与漏磁通：磁力线走到哪里？</h1>
+        <p>
+          按磁通路径与交链关系分类。悬停、聚焦或点选左侧条目，观察对应的闭合磁路。
+        </p>
+      </header>
+      <div class="flux-layout">
+        <nav class="flux-menu" aria-label="磁通分类">
+          <button type="button" data-mode="main" aria-pressed="true">
+            <span class="menu-index">01</span
+            ><span
+              ><strong>主磁通 <i>Φₘ</i></strong
+              ><small>同时交链定子与转子绕组</small></span
+            >
+          </button>
+          <div class="leakage-heading">
+            <span class="menu-index">02</span>
+            <div>
+              <strong>漏磁通 <i>Φσ</i></strong
+              ><small>主要只交链自身绕组</small>
+            </div>
+          </div>
+          <div class="leakage-children">
+            <button type="button" data-mode="slot" aria-pressed="false">
+              <span
+                ><strong>槽漏磁通</strong
+                ><small>横穿槽内，经齿身与槽底闭合</small></span
+              ><span class="mode-tag">放大</span>
+            </button>
+            <button type="button" data-mode="end" aria-pressed="false">
+              <span
+                ><strong>端部漏磁通</strong
+                ><small>绕组伸出铁芯的部分</small></span
+              ><span class="mode-tag">3D</span>
+            </button>
+            <button type="button" data-mode="tip" aria-pressed="false">
+              <span
+                ><strong>齿顶漏磁通</strong
+                ><small>跨槽口，在相邻齿顶间闭合</small></span
+              ><span class="mode-tag">放大</span>
+            </button>
+          </div>
+          <p class="menu-note">
+            漏磁通还包括谐波漏磁通等。<br />这里突出展示三种局部路径。
+          </p>
+        </nav>
+        <figure class="flux-figure">
+          <div class="figure-heading">
+            <span id="view-label">横截面 · 定子与转子局部</span
+            ><button id="motion-toggle" type="button" aria-pressed="false">
+              暂停动画
+            </button>
+          </div>
+          <svg
+            id="flux-stage"
+            viewBox="0 0 920 470"
+            role="img"
+            aria-labelledby="flux-title flux-desc"
+          >
+            <title id="flux-title">异步电机局部磁路</title>
+            <desc id="flux-desc">
+              外侧是定子铁芯，内侧是转子铁芯，中间为气隙。主磁通穿过气隙两次形成闭合回路。
+            </desc>
+            <defs>
+              <linearGradient id="steel" x2="0.8" y2="1">
+                <stop stop-color="#edf1ef" />
+                <stop offset="1" stop-color="#abbfba" />
+              </linearGradient>
+              <linearGradient id="rotor" x2="0.6" y2="1">
+                <stop stop-color="#e4ebe7" />
+                <stop offset="1" stop-color="#8ea7a0" />
+              </linearGradient>
+              <filter
+                id="flux-glow"
+                x="-30%"
+                y="-30%"
+                width="160%"
+                height="160%"
+              >
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+            </defs>
+            <g id="scene">
+              <ellipse
+                cx="460"
+                cy="416"
+                rx="310"
+                ry="19"
+                fill="#1b4c3b"
+                opacity=".06"
+              />
+              <g id="machine"></g>
+              <g id="fields-back"></g>
+              <g id="end-winding"></g>
+              <g id="fields"></g>
+            </g>
+            <g id="annotations" aria-hidden="true"></g>
+          </svg>
+          <figcaption>
+            <span><b class="steel-key"></b>定子铁芯</span
+            ><span><b class="rotor-key"></b>转子铁芯</span
+            ><span><b class="copper-key"></b>绕组 / 导条</span
+            ><span><b class="flux-key"></b>当前磁通</span>
+          </figcaption>
+          <div class="figure-note">
+            <span id="geometry-note"
+              >气隙为两铁芯之间的窄缝；铜色截面为槽内导体。</span
+            ><span>固定瞬时电流方向 · 路径示意</span>
+          </div>
+        </figure>
+      </div>
+      <section class="flux-explanation" aria-live="polite" aria-atomic="true">
+        <div>
+          <span class="explanation-label">当前观察</span>
+          <h2 id="flux-name">主磁通 Φₘ</h2>
+        </div>
+        <div>
+          <p id="flux-path">定子铁芯 → 气隙 → 转子铁芯 → 气隙 → 定子铁芯</p>
+          <p id="flux-effect">
+            同时交链两侧绕组，是定、转子之间能量传递的媒介。
+          </p>
+        </div>
+      </section>
+      <footer>
+        <span
+          >主磁通参与机电能量转换；漏磁通形成漏感，在交流等效电路中体现为漏抗及相应压降。</span
+        ><span class="source-links"
+          >图解依据：<a
+            href="https://lutpub.lut.fi/handle/10024/104232"
+            target="_blank"
+            rel="noreferrer"
+            >槽口场线</a
+          >
+          ·
+          <a
+            href="https://doi.org/10.1109/TMAG.2014.2365355"
+            target="_blank"
+            rel="noreferrer"
+            >端部三维场</a
+          ></span
+        >
+      </footer>
+    </main>
+  </body>
+</html>

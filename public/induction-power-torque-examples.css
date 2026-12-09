@@ -1,0 +1,72 @@
+.power-torque-example .solution-panel {
+  padding: 16px 20px;
+  gap: 10px;
+}
+
+.power-torque-example .solution-steps,
+.power-torque-example.four-step-example.concise-solution .solution-steps {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.power-torque-example.four-step-example.concise-solution .solution-steps {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.power-torque-example .solution-steps li {
+  padding: 8px 12px;
+  gap: 11px;
+}
+
+.power-torque-example .step-index {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.power-torque-example .solution-steps h2,
+.power-torque-example.four-step-example .solution-steps h2 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.power-torque-example .solution-steps p,
+.power-torque-example.four-step-example.concise-solution .solution-steps p {
+  font-size: 18px;
+  line-height: 1.32;
+}
+
+.power-torque-example .solution-steps .substitution,
+.power-torque-example.four-step-example.concise-solution
+  .solution-steps
+  .substitution {
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.28;
+}
+
+.power-torque-example .solution-steps .long-formula {
+  font-size: 15px;
+}
+
+.power-torque-example .solution-steps p b,
+.power-torque-example.four-step-example .solution-steps p b {
+  color: #b25d3f;
+  font-size: 19px;
+}
+
+.power-torque-example.is-revealed .question-card h2 {
+  font-size: 22px;
+}
+
+.power-torque-example.is-revealed .question-tasks p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.power-torque-example .solution-note,
+.power-torque-example.four-step-example .solution-note {
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}

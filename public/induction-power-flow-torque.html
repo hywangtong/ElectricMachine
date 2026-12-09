@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机：功率流图与机械转矩</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-power-flow-torque.css" />
+    <link rel="stylesheet" href="/induction-power-flow-torque.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson flow-torque-page induction-flow-torque-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机 / 39 · 功率和转矩 · 对应关系</div>
+        <h1>异步电动机：功率流图与各部转矩</h1>
+        <p>同一电磁转矩 T：气隙电磁功率除以 Ω₀，总机械功率除以 Ω。</p>
+      </header>
+
+      <section
+        class="flow-diagram"
+        aria-label="异步电动机功率流图与转矩对应关系"
+      >
+        <svg
+          viewBox="0 0 1380 500"
+          role="img"
+          aria-labelledby="flow-title flow-desc"
+        >
+          <title id="flow-title">异步电动机功率流与各转矩的对应关系</title>
+          <desc id="flow-desc">
+            输入功率 P₁ 扣除定子铜耗与铁耗后得到电磁功率 Pₑ，再扣除转子铜耗
+            P_Cu2 得到总机械功率 Pₘ，最后扣除空载损耗 P₀ 得到输出功率 P₂。
+            电磁功率 Pₑ 等于电磁转矩 T 乘同步机械角速度 Ω₀；总机械功率 Pₘ 等于
+            同一个电磁转矩 T 乘转子机械角速度 Ω；空载损耗 P₀ 等于空载转矩 T₀ 乘
+            Ω； 输出功率 P₂ 等于输出转矩 T₂ 乘 Ω。Pₘ 等于 P₀ 加 P₂，对应 T 等于
+            T₀ 加 T₂。
+          </desc>
+          <defs>
+            <marker
+              id="induction-mechanical-arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="8"
+              markerHeight="8"
+              orient="auto"
+            >
+              <path d="M0 0L10 5L0 10Z" fill="#26786b" />
+            </marker>
+            <marker
+              id="induction-torque-loss-arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M0 0L10 5L0 10Z" fill="#b45309" />
+            </marker>
+          </defs>
+
+          <rect
+            class="mechanical-area"
+            x="660"
+            y="82"
+            width="680"
+            height="395"
+            rx="18"
+          />
+          <text class="region-label electrical-label" x="260" y="40">
+            电气与气隙功率传递
+          </text>
+          <text class="region-label" x="1000" y="36">
+            从 Pₘ 开始：转子轴上的机械功率分配
+          </text>
+          <path
+            class="mechanical-direction"
+            d="M660 64H1320"
+            marker-end="url(#induction-mechanical-arrow)"
+          />
+
+          <path class="power-area input-area" d="M40 135H330V345H40Z" />
+          <path
+            class="power-area conversion-area"
+            d="M330 135H660V305H370L330 345Z"
+          />
+          <path
+            class="power-area induction-mechanical-power-area"
+            d="M660 135H1010V265H700L660 305Z"
+          />
+          <path
+            class="power-area output-area"
+            d="M1010 135H1340V225H1050L1010 265Z"
+          />
+          <path
+            class="flow-rail"
+            d="M40 135H1340 M40 345H290L330 385 M370 305H620L660 345 M700 265H970L1010 305 M1050 225H1340"
+          />
+
+          <line
+            class="conversion-boundary"
+            x1="660"
+            y1="84"
+            x2="660"
+            y2="470"
+          />
+          <text class="conversion-label" x="660" y="116">机械功率</text>
+
+          <path
+            class="power-measure input-measure"
+            d="M110 135L134 159H123V321H134L110 345L86 321H97V159H86Z"
+          />
+          <text class="power-name" x="225" y="225">
+            P
+            <tspan class="subscript" dy="10">1</tspan>
+          </text>
+          <text class="power-caption" x="225" y="267">输入电功率</text>
+
+          <path
+            class="power-measure conversion-measure"
+            d="M405 135L429 159H418V281H429L405 305L381 281H392V159H381Z"
+          />
+          <text class="equation conversion-equation" x="535" y="211">
+            P
+            <tspan class="subscript" dy="10">e</tspan>
+            <tspan dy="-10">= T · Ω</tspan>
+            <tspan class="subscript" dy="10">0</tspan>
+          </text>
+          <text class="power-caption" x="535" y="254">
+            电磁功率 · 电磁转矩 T
+          </text>
+          <text class="power-subcaption" x="535" y="282">
+            同步机械角速度 Ω₀
+          </text>
+
+          <path
+            class="power-measure induction-mechanical-measure"
+            d="M735 135L759 159H748V241H759L735 265L711 241H722V159H711Z"
+          />
+          <text class="equation induction-mechanical-equation" x="875" y="198">
+            P
+            <tspan class="subscript" dy="10">m</tspan>
+            <tspan dy="-10">= T · Ω</tspan>
+          </text>
+          <text class="power-caption" x="875" y="237">
+            总机械功率 · 同一电磁转矩 T
+          </text>
+
+          <path
+            class="power-measure output-measure"
+            d="M1080 135L1104 159H1093V201H1104L1080 225L1056 201H1067V159H1056Z"
+          />
+          <text class="equation output-equation" x="1220" y="181">
+            P
+            <tspan class="subscript" dy="10">2</tspan>
+            <tspan dy="-10">= T</tspan>
+            <tspan class="subscript" dy="10">2</tspan>
+            <tspan dy="-10">· Ω</tspan>
+          </text>
+          <text class="power-caption" x="1220" y="216">
+            轴输出功率 · 输出转矩
+          </text>
+
+          <path
+            class="flow-loss"
+            d="M310 351Q330 365 330 408"
+            marker-end="url(#induction-torque-loss-arrow)"
+          />
+          <text class="loss-name" x="330" y="448">
+            P
+            <tspan class="subscript" dy="10">Cu1</tspan>
+            <tspan dy="-10">+ P</tspan>
+            <tspan class="subscript" dy="10">Fe</tspan>
+          </text>
+          <text class="power-caption" x="330" y="481">定子铜耗 + 铁耗</text>
+
+          <path
+            class="flow-loss"
+            d="M640 311Q660 325 660 408"
+            marker-end="url(#induction-torque-loss-arrow)"
+          />
+          <text class="equation loss-equation" x="660" y="448">
+            P
+            <tspan class="subscript" dy="10">Cu2</tspan>
+            <tspan dy="-10">= sP</tspan>
+            <tspan class="subscript" dy="10">e</tspan>
+          </text>
+          <text class="power-caption" x="660" y="481">转子铜耗</text>
+
+          <path
+            class="flow-loss"
+            d="M990 271Q1010 285 1010 408"
+            marker-end="url(#induction-torque-loss-arrow)"
+          />
+          <text class="equation loss-equation" x="1050" y="448">
+            P
+            <tspan class="subscript" dy="10">0</tspan>
+            <tspan dy="-10">= T</tspan>
+            <tspan class="subscript" dy="10">0</tspan>
+            <tspan dy="-10">· Ω</tspan>
+          </text>
+          <text class="power-caption" x="1050" y="481">
+            空载损耗 · 空载转矩
+          </text>
+        </svg>
+      </section>
+
+      <section class="balance-strip" aria-label="机械功率与转矩平衡">
+        <div>
+          <span>机械功率平衡</span>
+          <p>P<sub>m</sub> = P<sub>0</sub> + P<sub>2</sub></p>
+        </div>
+        <b class="balance-arrow" aria-hidden="true">÷ Ω →</b>
+        <div>
+          <span>同一转子角速度 Ω · 稳态运行</span>
+          <p>T = T<sub>0</sub> + T<sub>2</sub></p>
+        </div>
+      </section>
+
+      <footer class="flow-note">
+        Ω₀ = 2πn₀/60，Ω = 2πn/60，且 Ω = (1 − s)Ω₀；因此 Pₘ = (1 − s)Pₑ 与 T =
+        Pₑ/Ω₀ = Pₘ/Ω 相互一致。功率：W，转矩：N·m；图示不按功率比例绘制。
+      </footer>
+    </main>
+  </body>
+</html>

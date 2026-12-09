@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机：功率流与功率平衡</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-power-flow.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson induction-flow-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机 / 37 · 功率和转矩 · 功率传递</div>
+        <h1>沿功率流图，看懂异步电动机的能量转换</h1>
+        <p>
+          输入绿色 · 电磁功率青色 · 总机械功率金色 · 轴输出蓝色 · 损耗黄色。
+        </p>
+      </header>
+
+      <div class="induction-flow-layout">
+        <div class="flow-column">
+          <section class="flow-panel" aria-labelledby="induction-flow-title">
+            <h2 id="induction-flow-title">
+              三相异步电动机的功率流
+              <span
+                >P<sub>Cu2</sub> = sP<sub>e</sub> · P<sub>m</sub> = (1 − s)P<sub
+                  >e</sub
+                ></span
+              >
+            </h2>
+            <svg
+              viewBox="0 0 820 400"
+              role="img"
+              aria-labelledby="induction-flow-title induction-flow-desc"
+            >
+              <title>异步电动机各部分功率及损耗</title>
+              <desc id="induction-flow-desc">
+                输入功率 P₁ 扣除定子铜耗 P_Cu1 和铁耗 P_Fe，得到电磁功率 Pₑ；
+                再扣除转子铜耗 P_Cu2，得到总机械功率 Pₘ；最后扣除空载损耗 P₀，
+                得到轴端输出功率 P₂。转子铜耗等于转差率 s
+                乘电磁功率，总机械功率等于 一减转差率再乘电磁功率。
+              </desc>
+              <defs>
+                <marker
+                  id="induction-loss-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path d="M0 0L10 5L0 10Z" fill="#b45309" />
+                </marker>
+              </defs>
+
+              <path class="power-area input-area" d="M25 55H220V285H25Z" />
+              <path
+                class="power-area electromagnetic-area"
+                d="M220 55H450V245H260L220 285Z"
+              />
+              <path
+                class="power-area mechanical-area"
+                d="M450 55H655V215H490L450 245Z"
+              />
+              <path
+                class="power-area output-area"
+                d="M655 55H795V185H695L655 215Z"
+              />
+              <path
+                class="flow-rail"
+                d="M25 55H795 M25 285H180L220 325 M260 245H410L450 285 M490 215H615L655 255 M695 185H795"
+              />
+
+              <path
+                class="power-measure input-measure"
+                d="M82 55L103 76H94V264H103L82 285L61 264H70V76H61Z"
+              />
+              <text class="power-name" x="153" y="151">
+                P
+                <tspan class="subscript" dy="9">1</tspan>
+              </text>
+              <text class="power-caption" x="153" y="190">输入功率</text>
+              <text class="power-detail" x="153" y="220">三相定子输入</text>
+
+              <path
+                class="power-measure electromagnetic-measure"
+                d="M272 55L293 76H284V224H293L272 245L251 224H260V76H251Z"
+              />
+              <text class="power-name electromagnetic-ink" x="363" y="139">
+                P
+                <tspan class="subscript" dy="9">e</tspan>
+              </text>
+              <text class="power-caption" x="363" y="177">电磁功率</text>
+              <text class="power-detail" x="363" y="207">经气隙传递到转子</text>
+
+              <path
+                class="power-measure mechanical-measure"
+                d="M486 55L507 76H498V194H507L486 215L465 194H474V76H465Z"
+              />
+              <text class="power-name mechanical-ink" x="574" y="127">
+                P
+                <tspan class="subscript" dy="9">m</tspan>
+              </text>
+              <text class="power-caption" x="574" y="163">总机械功率</text>
+              <text class="power-detail" x="574" y="193">(1 − s)Pₑ</text>
+
+              <path
+                class="power-measure output-measure"
+                d="M684 55L705 76H696V164H705L684 185L663 164H672V76H663Z"
+              />
+              <text class="power-name output-ink" x="752" y="112">
+                P
+                <tspan class="subscript" dy="9">2</tspan>
+              </text>
+              <text class="power-caption" x="752" y="146">轴输出</text>
+
+              <path
+                class="flow-loss"
+                d="M198 291Q220 305 220 320"
+                marker-end="url(#induction-loss-arrow)"
+              />
+              <path
+                class="flow-loss"
+                d="M428 251Q450 265 450 320"
+                marker-end="url(#induction-loss-arrow)"
+              />
+              <path
+                class="flow-loss"
+                d="M633 221Q655 235 655 320"
+                marker-end="url(#induction-loss-arrow)"
+              />
+              <text class="loss-name" x="220" y="356">
+                P
+                <tspan class="subscript" dy="8">Cu1</tspan>
+                <tspan dy="-8">+ P</tspan>
+                <tspan class="subscript" dy="8">Fe</tspan>
+              </text>
+              <text class="loss-caption" x="220" y="384">定子铜耗 + 铁耗</text>
+              <text class="loss-name" x="450" y="356">
+                P
+                <tspan class="subscript" dy="8">Cu2</tspan>
+              </text>
+              <text class="loss-caption" x="450" y="384">转子铜耗 · sPₑ</text>
+              <text class="loss-name" x="655" y="356">
+                P
+                <tspan class="subscript" dy="8">0</tspan>
+              </text>
+              <text class="loss-caption" x="655" y="384">Pₘₑ + Pₐd</text>
+            </svg>
+          </section>
+
+          <div class="stage-equations" aria-label="各阶段功率平衡方程">
+            <section>
+              <h3><span>01</span> 定子 → 气隙</h3>
+              <p>
+                P<sub>e</sub> = P<sub>1</sub> − P<sub>Cu1</sub> − P<sub>Fe</sub>
+              </p>
+              <small>电磁功率经气隙传递给转子</small>
+            </section>
+            <section>
+              <h3><span>02</span> 气隙 → 转子机械功率</h3>
+              <p>P<sub>m</sub> = P<sub>e</sub> − P<sub>Cu2</sub></p>
+              <p>= (1 − s)P<sub>e</sub></p>
+            </section>
+            <section>
+              <h3><span>03</span> 总机械功率 → 轴输出</h3>
+              <p>P<sub>2</sub> = P<sub>m</sub> − P<sub>0</sub></p>
+              <small>P<sub>0</sub> = P<sub>me</sub> + P<sub>ad</sub></small>
+            </section>
+          </div>
+        </div>
+
+        <aside class="flow-side">
+          <section class="circuit-panel" aria-labelledby="circuit-title">
+            <h2 id="circuit-title">
+              T 形等效电路 <span>每相 · 转子侧已折算</span>
+            </h2>
+            <svg
+              viewBox="0 0 520 280"
+              role="img"
+              aria-labelledby="circuit-title circuit-desc"
+            >
+              <desc id="circuit-desc">
+                定子电阻 R₁ 对应定子铜耗，励磁支路电阻 R₀ 对应铁耗；
+                折算转子电阻 R₂′ 对应转子铜耗，附加电阻 (1−s)R₂′/s
+                对应总机械功率。大括号横跨这两个串联电阻，表示二者功率之和为电磁功率。
+              </desc>
+              <defs>
+                <path id="flow-resistor" d="M0 -9H48V9H0Z" />
+                <path
+                  id="flow-reactor"
+                  d="M0 0a6 9 0 0 1 12 0a6 9 0 0 1 12 0a6 9 0 0 1 12 0a6 9 0 0 1 12 0"
+                />
+              </defs>
+              <g class="circuit-wires">
+                <path
+                  d="M30 78H60m48 0h28m48 0h26M210 78H228m48 0h28m48 0h28m48 0h50M478 78V224H30M210 78V112M210 160V164M210 190V224"
+                />
+                <use
+                  href="#flow-resistor"
+                  x="60"
+                  y="78"
+                  class="stator-resistor"
+                />
+                <use href="#flow-reactor" x="136" y="78" />
+                <use href="#flow-reactor" x="228" y="78" />
+                <use
+                  href="#flow-resistor"
+                  x="304"
+                  y="78"
+                  class="rotor-resistor"
+                />
+                <use
+                  href="#flow-resistor"
+                  x="380"
+                  y="78"
+                  class="load-resistor"
+                />
+                <use
+                  href="#flow-resistor"
+                  transform="translate(210 112) rotate(90)"
+                  class="iron-resistor"
+                />
+                <use
+                  href="#flow-reactor"
+                  transform="translate(210 164) rotate(90) scale(.55 1)"
+                />
+                <circle cx="30" cy="78" r="4" />
+                <circle cx="30" cy="224" r="4" />
+                <circle cx="210" cy="78" r="4" />
+                <circle cx="210" cy="224" r="4" />
+              </g>
+              <g class="circuit-labels">
+                <text x="84" y="43">R₁</text>
+                <text x="160" y="43">jX₁</text>
+                <text x="252" y="43">jX₂′</text>
+                <text x="328" y="43">R₂′</text>
+                <text x="42" y="59">I₁</text>
+                <text x="25" y="151">U₁</text>
+                <text x="190" y="103">I₀</text>
+                <text x="187" y="140">R₀</text>
+                <text x="184" y="194">jX₀</text>
+                <text x="404" y="30" text-anchor="middle">(1 − s)R₂′</text>
+                <text x="404" y="56" text-anchor="middle">s</text>
+              </g>
+              <path class="circuit-fraction" d="M376 38H432" />
+              <g class="circuit-callouts">
+                <text x="84" y="108">P_Cu1</text>
+                <text x="241" y="140">P_Fe</text>
+                <text x="328" y="108">P_Cu2</text>
+                <text x="404" y="108">Pₘ</text>
+                <path
+                  class="electromagnetic-bracket"
+                  d="M296 121v10h136v-10m-68 10v10"
+                />
+                <text class="electromagnetic-total" x="364" y="165">
+                  Pₑ = P_Cu2 + Pₘ
+                </text>
+              </g>
+            </svg>
+          </section>
+
+          <section class="loss-ledger" aria-labelledby="loss-title">
+            <h2 id="loss-title"><span>04</span> 总损耗、功率平衡与效率</h2>
+            <div class="ledger-row">
+              <h3>总损耗 P<sub>al</sub></h3>
+              <p>
+                P<sub>al</sub> = P<sub>Fe</sub> + P<sub>Cu1</sub> + P<sub
+                  >Cu2</sub
+                >
+                + P<sub>me</sub> + P<sub>ad</sub>
+              </p>
+            </div>
+            <div class="efficiency-row">
+              <span>效率 η</span>
+              <p>
+                η =
+                <span class="fraction"
+                  ><span>P<sub>2</sub></span
+                  ><span>P<sub>1</sub></span></span
+                >
+                × 100%
+              </p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="flow-footer">
+        三相对称电动运行；转子铁耗忽略不计。P<sub>0</sub> = P<sub>me</sub> +
+        P<sub>ad</sub>；
+        流图宽度不表示功率数值，等效电路中的电阻功率均按三相合计。
+      </footer>
+    </main>
+  </body>
+</html>

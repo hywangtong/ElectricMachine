@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机铭牌：各额定值的定义</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-nameplate.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson nameplate-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 铭牌与额定值</div>
+        <h1>读懂铭牌：各额定值指什么？</h1>
+        <p>额定值是制造厂规定条件下的运行数据；各项应结合额定工况一起理解。</p>
+      </header>
+
+      <div class="nameplate-layout">
+        <section class="plate-panel" aria-labelledby="plate-title">
+          <div class="motor-nameplate">
+            <i class="plate-rivet top-left" aria-hidden="true"></i>
+            <i class="plate-rivet top-right" aria-hidden="true"></i>
+            <i class="plate-rivet bottom-left" aria-hidden="true"></i>
+            <i class="plate-rivet bottom-right" aria-hidden="true"></i>
+            <div class="panel-heading">
+              <h2 id="plate-title">三相异步电动机</h2>
+              <span>THREE-PHASE INDUCTION MOTOR</span>
+            </div>
+            <dl class="plate-grid">
+              <div>
+                <dt>型号</dt>
+                <dd>Y132S−6</dd>
+              </div>
+              <div class="power">
+                <dt>功率</dt>
+                <dd>3 <small>kW</small></dd>
+              </div>
+              <div>
+                <dt>频率</dt>
+                <dd>50 <small>Hz</small></dd>
+              </div>
+              <div class="voltage">
+                <dt>电压</dt>
+                <dd>380 <small>V</small></dd>
+              </div>
+              <div class="current">
+                <dt>电流</dt>
+                <dd>7.2 <small>A</small></dd>
+              </div>
+              <div>
+                <dt>联结</dt>
+                <dd>Y</dd>
+              </div>
+              <div>
+                <dt>转速</dt>
+                <dd>960 <small>r/min</small></dd>
+              </div>
+              <div>
+                <dt>功率因数</dt>
+                <dd>0.76</dd>
+              </div>
+              <div>
+                <dt>绝缘等级</dt>
+                <dd>B</dd>
+              </div>
+            </dl>
+            <p class="plate-inscription">铭牌示例 · 额定运行数据</p>
+          </div>
+          <div class="plate-notes">
+            <p><b>型号末尾“6” → 6 极</b>，即 2p = 6、p = 3。</p>
+            <p>
+              <b>Y 联结 → 星形接法</b>，本例 U<sub>相</sub> = 380 / √3 ≈ 220
+              V，I<sub>相</sub> = 7.2 A。
+            </p>
+            <p><b>B 级 → 绝缘耐热等级</b>，用于规定绝缘系统的耐热能力。</p>
+          </div>
+          <div class="speed-note">
+            <strong>额定转速 ≠ 同步转速</strong>
+            <p>n<sub>0</sub> = 60f<sub>N</sub> / p = 1 000 r/min</p>
+            <p>s<sub>N</sub> = (1 000 − 960) / 1 000 = <b>4%</b></p>
+          </div>
+        </section>
+
+        <section class="definitions" aria-label="六项额定值定义">
+          <article class="definition power">
+            <span class="symbol">P<sub>N</sub></span>
+            <div>
+              <h2>额定功率 · 3 kW</h2>
+              <p>额定运行时，<b>轴上输出的机械功率</b>。</p>
+            </div>
+          </article>
+          <article class="definition voltage">
+            <span class="symbol">U<sub>N</sub></span>
+            <div>
+              <h2>额定电压 · 380 V</h2>
+              <p>额定运行时，定子端的<b>线电压</b>有效值。</p>
+            </div>
+          </article>
+          <article class="definition current">
+            <span class="symbol">I<sub>N</sub></span>
+            <div>
+              <h2>额定电流 · 7.2 A</h2>
+              <p>额定运行时，定子绕组的<b>线电流</b>有效值。</p>
+            </div>
+          </article>
+          <article class="definition">
+            <span class="symbol">f<sub>N</sub></span>
+            <div>
+              <h2>额定频率 · 50 Hz</h2>
+              <p>额定运行时，所接交流电源的频率。</p>
+            </div>
+          </article>
+          <article class="definition">
+            <span class="symbol">n<sub>N</sub></span>
+            <div>
+              <h2>额定转速 · 960 r/min</h2>
+              <p>额定运行时，<b>转子（轴）的转速</b>。</p>
+            </div>
+          </article>
+          <article class="definition">
+            <span class="symbol cos">cos φ<sub>N</sub></span>
+            <div>
+              <h2>额定功率因数 · 0.76</h2>
+              <p>额定运行时，输入有功功率与视在功率之比。</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section
+        class="power-relations"
+        aria-label="额定输入功率、输出功率与效率的关系"
+      >
+        <div>
+          <span>三相对称、正弦供电 · 输入有功功率</span>
+          <p>
+            P<sub>1N</sub> = √3 U<sub>N</sub> I<sub>N</sub> cos φ<sub>N</sub>
+          </p>
+        </div>
+        <div>
+          <span>轴上输出机械功率</span>
+          <p>P<sub>N</sub> = η<sub>N</sub> P<sub>1N</sub></p>
+        </div>
+        <div class="efficiency">
+          <span>额定效率（由本例数据估算）</span>
+          <p>η<sub>N</sub> = P<sub>N</sub> / P<sub>1N</sub> ≈ <b>83.3%</b></p>
+          <small>P<sub>1N</sub> ≈ 3.60 kW；功率代入时统一单位。</small>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

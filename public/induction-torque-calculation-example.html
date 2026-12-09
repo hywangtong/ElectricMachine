@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.8.2：异步电动机的转矩计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-equivalent-circuit-example.css" />
+    <link rel="stylesheet" href="/induction-chapter-examples.css" />
+    <link rel="stylesheet" href="/induction-power-torque-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page induction-rating-example circuit-example induction-circuit-exercise concise-solution power-torque-example"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 功率和转矩 · 课堂例题</div>
+        <h1>例 3.8.2 · 异步电动机的转矩计算</h1>
+        <p>利用例 3.8.1 的功率与转速，求输出、空载和电磁转矩。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.8.2</span><small>TORQUE BALANCE</small>
+          </header>
+          <h2 id="question-title">求例 3.8.1 中电动机的转矩 T₂、T₀ 和 T。</h2>
+          <dl class="given-grid" aria-label="例 3.8.1 已求得的功率与转速">
+            <div>
+              <dt>输出功率</dt>
+              <dd>P₂ = 9.24 kW</dd>
+            </div>
+            <div>
+              <dt>机械功率</dt>
+              <dd>P<sub>m</sub> = 9.64 kW</dd>
+            </div>
+            <div>
+              <dt>电磁功率</dt>
+              <dd>P<sub>e</sub> = 10 kW</dd>
+            </div>
+            <div>
+              <dt>转子转速</dt>
+              <dd>n = 1 446 r/min</dd>
+            </div>
+            <div>
+              <dt>同步转速</dt>
+              <dd>n₀ = 1 500 r/min</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <p>输出转矩 T₂、空载转矩 T₀ 和电磁转矩 T，并用其他功率关系校验。</p>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="torque-calculation-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="torque-calculation-solution"
+          aria-label="例 3.8.2 转矩计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span><small>功率 ÷ 角速度 · 转矩平衡</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>输出转矩</h2>
+                <p>T₂ = (60/2π)(P₂/n)</p>
+                <p class="substitution">
+                  = [60/(2 × 3.14)] × [(9.24 × 10³)/1 446] N·m =
+                  <b>61.05 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>空载损耗与空载转矩</h2>
+                <p>
+                  P₀ = P<sub>m</sub> − P₂ = (9.64 − 9.24) kW = <b>0.4 kW</b>
+                </p>
+                <p class="substitution">
+                  T₀ = (60/2π)(P₀/n) = [60/(2 × 3.14)] × [(0.4 × 10³)/1 446] N·m
+                  = <b>2.64 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>电磁转矩：三种等价算法</h2>
+                <p>T = T₀ + T₂ = (2.64 + 61.05) N·m = <b>63.69 N·m</b></p>
+                <p class="substitution long-formula">
+                  或 T = (60/2π)(P<sub>e</sub>/n₀) = [60/(2 × 3.14)] × [(10 ×
+                  10³)/1 500] N·m = <b>63.69 N·m</b>
+                </p>
+                <p class="substitution long-formula">
+                  或 T = (60/2π)(P<sub>m</sub>/n) = [60/(2 × 3.14)] × [(9.64 ×
+                  10³)/1 446] N·m = <b>63.69 N·m</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            电磁功率 P<sub>e</sub> 对应同步转速 n₀；P<sub>m</sub>、P₀、P₂
+            均对应转子转速 n。本页按题图取 π = 3.14。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

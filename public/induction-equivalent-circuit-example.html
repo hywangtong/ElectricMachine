@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.7.1：异步电动机额定相电流计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-equivalent-circuit-example.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page induction-rating-example circuit-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 等效电路 · 课堂例题</div>
+        <h1>例 3.7.1 · 异步电动机额定相电流计算</h1>
+        <p>先求额定转差率与每相阻抗，再比较两种等效电路算得的电流相量。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.7.1</span><small>INDUCTION MOTOR</small>
+          </header>
+          <h2 id="question-title">
+            一台三相 4 极笼型异步电动机，定子三角形（Δ）联结。
+          </h2>
+          <dl class="given-grid" aria-label="题目已知数据">
+            <div>
+              <dt>额定线电压</dt>
+              <dd>U<sub>N</sub> = 380 V</dd>
+            </div>
+            <div>
+              <dt>额定频率</dt>
+              <dd>f<sub>N</sub> = 50 Hz</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd>n<sub>N</sub> = 1 452 r/min</dd>
+            </div>
+            <div>
+              <dt>定子参数</dt>
+              <dd>R₁ = 1.33 Ω<br />X₁ = 2.43 Ω</dd>
+            </div>
+            <div>
+              <dt>折算转子参数</dt>
+              <dd>R₂′ = 1.12 Ω<br />X₂′ = 4.4 Ω</dd>
+            </div>
+            <div>
+              <dt>励磁支路参数</dt>
+              <dd>R₀ = 7 Ω<br />X₀ = 90 Ω</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>
+                用 T 型等效电路计算额定运行时的定子相电流 İ₁、折算转子相电流 İ₂′
+                和励磁电流 İ₀。
+              </li>
+              <li>用简化等效电路计算同一工况下的三个电流相量。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="circuit-example-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="circuit-example-solution"
+          aria-label="例 3.7.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span
+            ><small>转差率 · T 型电路 · 简化电路</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>求转差率、相电压与每相阻抗</h2>
+                <div class="example-prep">
+                  <div>
+                    <p>n₀ = 60 × 50 / 2 = 1 500 r/min</p>
+                    <p>s<sub>N</sub> = (1 500 − 1 452) / 1 500 = 0.032</p>
+                    <p>Δ 联结：U̇₁ = 380∠0° V</p>
+                  </div>
+                  <div>
+                    <p>Z₁ = R₁ + jX₁ = (1.33 + j2.43) Ω</p>
+                    <p>Z₂′ = R₂′/s<sub>N</sub> + jX₂′ = (35 + j4.4) Ω</p>
+                    <p>Z₀ = R₀ + jX₀ = (7 + j90) Ω</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>用 T 型等效电路计算电流相量</h2>
+                <div class="example-method">
+                  <div class="current-results">
+                    <p>
+                      <span>İ₁ = U̇₁ / [Z₁ + Z₀Z₂′/(Z₀ + Z₂′)]</span
+                      ><b>≈ 11.47∠−29.42° A</b>
+                    </p>
+                    <p>
+                      <span>İ₂′ = −[Z₀/(Z₀ + Z₂′)]·İ₁</span
+                      ><b>≈ 10.02∠170.11° A</b>
+                    </p>
+                    <p>
+                      <span>İ₀ = İ₁ + İ₂′ = [Z₂′/(Z₀ + Z₂′)]·İ₁</span
+                      ><b>≈ 3.92∠−88.27° A</b>
+                    </p>
+                  </div>
+                  <svg
+                    viewBox="0 0 620 128"
+                    role="img"
+                    aria-label="T 型电路的励磁支路接在定子阻抗与转子阻抗之间"
+                  >
+                    <defs>
+                      <marker
+                        id="current-arrow"
+                        viewBox="0 0 8 8"
+                        markerWidth="7"
+                        markerHeight="7"
+                        refX="7"
+                        refY="4"
+                        orient="auto"
+                      >
+                        <path d="M0 0L8 4L0 8Z" fill="#a54c39" />
+                      </marker>
+                    </defs>
+                    <g class="circuit-wire">
+                      <path
+                        d="M49 32H186 M254 32H544V55 M544 89V115H49 M314 32V55 M314 89V115"
+                      />
+                      <rect x="186" y="15" width="68" height="34" />
+                      <rect x="280" y="55" width="68" height="34" />
+                      <rect x="510" y="55" width="68" height="34" />
+                      <circle cx="49" cy="32" r="4" />
+                      <circle cx="49" cy="115" r="4" />
+                      <circle class="junction" cx="314" cy="32" r="3" />
+                    </g>
+                    <g class="circuit-current">
+                      <path d="M81 32H136" />
+                      <path d="M494 32H441" />
+                      <path d="M314 37V52" />
+                      <text x="106" y="24">İ₁</text>
+                      <text x="469" y="24">İ₂′</text>
+                      <text x="337" y="48">İ₀</text>
+                    </g>
+                    <g class="circuit-label">
+                      <text x="30" y="49">+</text>
+                      <text x="48" y="80">U̇₁</text>
+                      <text x="30" y="111">−</text>
+                      <text x="220" y="39">Z₁</text>
+                      <text x="314" y="79">Z₀</text>
+                      <text x="544" y="79">Z₂′</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>用简化等效电路计算电流相量</h2>
+                <div class="example-method">
+                  <div class="current-results">
+                    <p>
+                      <span>İ₂′ = −U̇₁ / (Z₁ + Z₂′)</span
+                      ><b>≈ 10.28∠169.35° A</b>
+                    </p>
+                    <p><span>İ₀ = U̇₁ / Z₀</span><b>≈ 4.21∠−85.55° A</b></p>
+                    <p><span>İ₁ = İ₀ − İ₂′</span><b>≈ 12.08∠−30.31° A</b></p>
+                  </div>
+                  <svg
+                    viewBox="0 0 620 128"
+                    role="img"
+                    aria-label="简化电路的励磁支路接在输入端，定子和转子阻抗串联"
+                  >
+                    <g class="circuit-wire">
+                      <path
+                        d="M49 32H255 M323 32H544V55 M544 89V115H49 M174 32V55 M174 89V115"
+                      />
+                      <rect x="255" y="15" width="68" height="34" />
+                      <rect x="140" y="55" width="68" height="34" />
+                      <rect x="510" y="55" width="68" height="34" />
+                      <circle cx="49" cy="32" r="4" />
+                      <circle cx="49" cy="115" r="4" />
+                      <circle class="junction" cx="174" cy="32" r="3" />
+                    </g>
+                    <g class="circuit-current">
+                      <path d="M81 32H136" />
+                      <path d="M494 32H441" />
+                      <path d="M174 37V52" />
+                      <text x="106" y="24">İ₁</text>
+                      <text x="469" y="24">İ₂′</text>
+                      <text x="196" y="48">İ₀</text>
+                    </g>
+                    <g class="circuit-label">
+                      <text x="30" y="49">+</text>
+                      <text x="48" y="80">U̇₁</text>
+                      <text x="30" y="111">−</text>
+                      <text x="289" y="39">Z₁</text>
+                      <text x="174" y="79">Z₀</text>
+                      <text x="544" y="79">Z₂′</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            Δ 联结的相电压等于线电压。İ₂′ 的参考方向取向左，因此 İ₁ + İ₂′ =
+            İ₀。上式均按每相计算。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

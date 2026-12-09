@@ -1,0 +1,75 @@
+.circuit-example .solution-steps {
+  grid-template-rows: auto minmax(min-content, 1fr) minmax(min-content, 1fr);
+}
+
+.circuit-example .solution-steps li {
+  padding: 9px 15px;
+}
+
+.circuit-example .example-prep,
+.circuit-example .example-method {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+}
+
+.circuit-example .example-prep {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.circuit-example .example-method {
+  grid-template-columns: minmax(0, 1fr) 230px;
+}
+
+.circuit-example .solution-steps p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.circuit-example .current-results p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+}
+
+.circuit-example .current-results b {
+  color: #b25d3f;
+  white-space: nowrap;
+}
+
+.circuit-example .example-method svg {
+  display: block;
+  width: 100%;
+  font:
+    29px Georgia,
+    'Times New Roman',
+    serif;
+  text-anchor: middle;
+}
+
+.circuit-example .circuit-wire {
+  fill: #fff;
+  stroke: #42665e;
+  stroke-width: 3;
+}
+
+.circuit-example .circuit-wire path {
+  fill: none;
+}
+
+.circuit-example .junction,
+.circuit-example .circuit-label {
+  fill: #173b3b;
+}
+
+.circuit-example .circuit-current {
+  fill: #a54c39;
+}
+
+.circuit-example .circuit-current path {
+  stroke: #a54c39;
+  stroke-width: 3;
+  marker-end: url(#current-arrow);
+}

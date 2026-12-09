@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.4.1：异步电动机的额定运行计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-nameplate-example.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page induction-rating-example nameplate-example"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 铭牌数据 · 课堂例题</div>
+        <h1>例 3.4.1 · 异步电动机的额定运行计算</h1>
+        <p>从型号与联结方式出发，计算转差率、相电流、输入功率和效率。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.4.1</span><small>INDUCTION MOTOR</small>
+          </header>
+          <h2 id="question-title">
+            Y180M－2 型三相异步电动机，定子绕组三角形（Δ）联结。
+          </h2>
+          <dl class="given-grid" aria-label="题目已知额定数据">
+            <div>
+              <dt>额定输出功率</dt>
+              <dd>P<sub>N</sub> = 22 kW</dd>
+            </div>
+            <div>
+              <dt>额定线电压</dt>
+              <dd>U<sub>N</sub> = 380 V</dd>
+            </div>
+            <div>
+              <dt>额定线电流</dt>
+              <dd>I<sub>N</sub> = 42.2 A</dd>
+            </div>
+            <div>
+              <dt>额定功率因数</dt>
+              <dd>λ<sub>N</sub> = 0.89</dd>
+            </div>
+            <div>
+              <dt>额定频率</dt>
+              <dd>f<sub>N</sub> = 50 Hz</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd>n<sub>N</sub> = 2 940 r/min</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>额定转差率。</li>
+              <li>定子绕组的相电流。</li>
+              <li>输入有功功率。</li>
+              <li>效率。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nameplate-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="nameplate-solution"
+          aria-label="例 3.4.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span><small>极数 · Δ 联结 · 三相功率</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>由型号知 2p = 2，即 p = 1</h2>
+                <p>n<sub>0</sub> = 60f<sub>N</sub> / p = 3 000 r/min</p>
+                <p class="substitution">
+                  s<sub>N</sub> = (n<sub>0</sub> − n<sub>N</sub>) / n<sub
+                    >0</sub
+                  >
+                </p>
+                <p class="substitution">
+                  = (3 000 − 2 940) / 3 000 = <b>0.02 = 2%</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>三角形联结：线电流为相电流的 √3 倍</h2>
+                <p>I<sub>1P</sub> = I<sub>N</sub> / √3</p>
+                <p class="substitution">= 42.2 / √3 ≈ <b>24.4 A</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>输入有功功率（使用线电压、线电流）</h2>
+                <p>
+                  P<sub>1N</sub> = √3 U<sub>N</sub> I<sub>N</sub> λ<sub>N</sub>
+                </p>
+                <p class="substitution">≈ 1.732 × 380 × 42.2 × 0.89 W</p>
+                <p class="substitution">≈ 24 719.2 W ≈ <b>24.72 kW</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">04</span>
+              <div>
+                <h2>效率：轴上输出机械功率与输入有功功率之比</h2>
+                <p>η<sub>N</sub> = (P<sub>N</sub> / P<sub>1N</sub>) × 100%</p>
+                <p class="substitution">≈ (22 / 24.72) × 100% ≈ <b>89%</b></p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            λ<sub>N</sub> = cos φ<sub>N</sub> 为功率因数；P<sub>N</sub>
+            是输出功率。计算效率时，输入与输出功率须使用相同单位。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

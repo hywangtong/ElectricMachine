@@ -1,0 +1,217 @@
+.flux-lesson {
+  grid-template-rows: 80px 1fr 94px 29px;
+  gap: 13px;
+}
+.flux-layout {
+  display: grid;
+  grid-template-columns: 355px 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 22px;
+  min-height: 0;
+}
+.flux-menu {
+  min-height: 0;
+  padding: 4px 0;
+}
+.flux-menu button,
+.leakage-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.flux-menu button {
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.flux-menu button[aria-pressed='true'] {
+  background: #e4f1eb;
+  border-color: #6fa491;
+}
+.flux-menu button:hover {
+  background: #eef5ef;
+}
+button:focus-visible {
+  outline: 3px solid #227e68;
+  outline-offset: 3px;
+}
+.flux-menu strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 650;
+}
+.flux-menu i {
+  font:
+    italic 24px Georgia,
+    serif;
+  margin-left: 8px;
+}
+.flux-menu small {
+  display: block;
+  font-size: 16px;
+  color: #627a72;
+  margin-top: 5px;
+}
+.menu-index {
+  color: #6c8b7e;
+  font:
+    16px 'Segoe UI',
+    sans-serif;
+}
+.leakage-heading {
+  padding-bottom: 9px;
+}
+.leakage-children {
+  margin-left: 38px;
+  padding-left: 12px;
+  border-left: 1px solid #bfd1c7;
+}
+.leakage-children button {
+  padding: 10px 12px;
+  justify-content: space-between;
+}
+.leakage-children strong {
+  font-size: 22px;
+}
+.leakage-children small {
+  font-size: 14px;
+}
+.mode-tag {
+  color: #698278;
+  font-size: 12px;
+  border: 1px solid #c6d5cd;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.menu-note {
+  margin: 8px 0 0 53px;
+  color: #71847b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.flux-figure {
+  margin: 0;
+  min-height: 0;
+  border: 1px solid #c5d5ce;
+  border-radius: 17px;
+  background: #ffffffc9;
+  display: grid;
+  grid-template-rows: 40px 1fr 30px 28px;
+  overflow: hidden;
+}
+.figure-heading {
+  padding: 12px 20px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #48685e;
+  font-size: 16px;
+}
+#motion-toggle {
+  background: #f4f7f1;
+  border: 1px solid #c7d5cb;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+#flux-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.flux-figure figcaption {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 14px;
+  color: #547367;
+}
+.flux-figure figcaption b {
+  display: inline-block;
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.steel-key {
+  background: #baccc5;
+}
+.rotor-key {
+  background: #8ea7a0;
+}
+.copper-key {
+  background: #b66f3b;
+}
+.flux-key {
+  background: #167d63;
+}
+.figure-note {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: #788b81;
+  font-size: 12px;
+}
+.flux-explanation {
+  border: 1px solid #c2d7cc;
+  border-left: 5px solid #24886c;
+  border-radius: 12px;
+  padding: 15px 23px;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  align-items: center;
+  background: #edf5ee;
+}
+.explanation-label {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #638574;
+}
+.flux-explanation h2 {
+  font-size: 25px;
+  margin-top: 3px;
+}
+#flux-path {
+  font-size: 22px;
+  font-weight: 600;
+}
+#flux-effect {
+  font-size: 17px;
+  margin-top: 5px;
+  color: #567365;
+}
+.flux-lesson footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  color: #5a7166;
+  font-size: 13px;
+}
+.field-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flux-figure svg path,
+.flux-figure svg circle {
+  vector-effect: non-scaling-stroke;
+}
+.source-links a {
+  color: #39796f;
+  text-underline-offset: 3px;
+}
+#annotations {
+  pointer-events: none;
+  font-family: 'Microsoft YaHei', sans-serif;
+}

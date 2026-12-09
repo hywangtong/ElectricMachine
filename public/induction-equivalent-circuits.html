@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机的 T 型与简化等效电路</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-equivalent-circuits.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson circuits-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 等效电路 · ③ 合并与简化</div>
+        <h1>异步电机的 T 型与简化等效电路</h1>
+        <p>完成绕组折算与频率折算后，用每相静止电路描述运行中的异步电机。</p>
+      </header>
+      <div class="circuit-comparison">
+        <section class="circuit-panel">
+          <h2><span>01</span> T 型等效电路</h2>
+          <p class="panel-lead">励磁支路接在定子阻抗之后，保留定子压降。</p>
+          <svg
+            viewBox="0 0 660 305"
+            role="img"
+            aria-label="T 型电路：励磁支路位于定子阻抗与折算转子阻抗之间"
+          >
+            <defs>
+              <marker
+                id="arrow-t"
+                markerWidth="7"
+                markerHeight="7"
+                refX="6"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0 0L6 3L0 6Z" fill="#b54845" stroke="none" />
+              </marker>
+            </defs>
+            <g class="wire">
+              <path
+                d="M55 70H145 M193 70H230 M302 70H390 M462 70H505 M553 70H610V153 M610 200V265H55"
+              />
+              <rect x="145" y="62" width="48" height="16" />
+              <path
+                d="M230 70 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+              />
+              <path
+                d="M390 70 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+              />
+              <rect x="505" y="62" width="48" height="16" />
+              <path d="M325 70V116 M325 155V175 M325 247V265" />
+              <rect x="317" y="116" width="16" height="39" />
+              <g transform="translate(325 175) rotate(90)">
+                <path
+                  d="M0 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+                />
+              </g>
+              <rect class="mechanical" x="602" y="153" width="16" height="47" />
+              <circle cx="55" cy="70" r="4" />
+              <circle cx="55" cy="265" r="4" />
+              <circle class="junction" cx="325" cy="70" r="3" />
+            </g>
+            <g class="symbol">
+              <text x="169" y="106">R₁</text>
+              <text x="266" y="106">jX₁</text>
+              <text x="426" y="106">jX₂′</text>
+              <text x="529" y="106">R₂′</text>
+              <text x="308" y="143" text-anchor="end">R₀</text>
+              <text x="308" y="221" text-anchor="end">jX₀</text>
+            </g>
+            <g class="phasor">
+              <path d="M65 70H112" marker-end="url(#arrow-t)" />
+              <path d="M598 70H562" marker-end="url(#arrow-t)" />
+              <path d="M325 79V108" marker-end="url(#arrow-t)" />
+              <text x="77" y="47">İ₁</text>
+              <text x="580" y="47">İ₂′</text>
+              <text x="343" y="103">İ₀</text>
+              <text x="27" y="178">U̇₁</text>
+              <text x="53" y="99">+</text>
+              <text x="53" y="250">−</text>
+              <text x="346" y="143">−</text>
+              <text x="346" y="246">+</text>
+              <text class="emf-label" x="351" y="200">Ė₁ = Ė₂′</text>
+            </g>
+            <text class="load-label" x="585" y="171" text-anchor="end">
+              (1 − s)
+            </text>
+            <path class="fraction-rule" d="M518 180H585" />
+            <text class="load-label" x="552" y="202" text-anchor="middle">
+              s
+            </text>
+            <text class="load-label" x="585" y="228" text-anchor="end">
+              × R₂′
+            </text>
+            <text class="branch-caption" x="330" y="296" text-anchor="middle">
+              定子阻抗 → 励磁支路 → 折算转子阻抗
+            </text>
+          </svg>
+          <div class="equation">U̇₁ = −Ė₁ + İ₁(R₁ + jX₁)</div>
+          <p class="panel-note">公共节点处：İ₁ + İ₂′ = İ₀；Ė₁ = Ė₂′。</p>
+        </section>
+        <section class="circuit-panel simplified">
+          <h2><span>02</span> 简化等效电路</h2>
+          <p class="panel-lead">将励磁支路前移，定、转子漏阻抗直接串联。</p>
+          <svg
+            viewBox="0 0 660 305"
+            role="img"
+            aria-label="简化电路：R₀ 与 jX₀ 串联的励磁支路位于电源入口，定转子阻抗串联"
+          >
+            <defs>
+              <marker
+                id="arrow-s"
+                markerWidth="7"
+                markerHeight="7"
+                refX="6"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0 0L6 3L0 6Z" fill="#b54845" stroke="none" />
+              </marker>
+            </defs>
+            <g class="wire">
+              <path
+                d="M55 70H175 M223 70H260 M332 70H390 M462 70H505 M553 70H610V153 M610 200V265H55"
+              />
+              <rect x="175" y="62" width="48" height="16" />
+              <path
+                d="M260 70 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+              />
+              <path
+                d="M390 70 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+              />
+              <rect x="505" y="62" width="48" height="16" />
+              <path d="M100 70V116 M100 155V175 M100 247V265" />
+              <rect x="92" y="116" width="16" height="39" />
+              <g transform="translate(100 175) rotate(90)">
+                <path
+                  d="M0 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0 a9 13 0 0 1 18 0"
+                />
+              </g>
+              <rect class="mechanical" x="602" y="153" width="16" height="47" />
+              <circle cx="55" cy="70" r="4" />
+              <circle cx="55" cy="265" r="4" />
+              <circle class="junction" cx="100" cy="70" r="3" />
+            </g>
+            <g class="symbol">
+              <text x="199" y="106">R₁</text>
+              <text x="296" y="106">jX₁</text>
+              <text x="426" y="106">jX₂′</text>
+              <text x="529" y="106">R₂′</text>
+              <text x="83" y="143" text-anchor="end">R₀</text>
+              <text x="83" y="221" text-anchor="end">jX₀</text>
+            </g>
+            <g class="phasor">
+              <path d="M65 70H90" marker-end="url(#arrow-s)" />
+              <path d="M598 70H562" marker-end="url(#arrow-s)" />
+              <path d="M100 79V108" marker-end="url(#arrow-s)" />
+              <text x="77" y="47">İ₁</text>
+              <text x="580" y="47">İ₂′</text>
+              <text x="118" y="103">İ₀</text>
+              <text x="27" y="178">U̇₁</text>
+              <text x="53" y="99">+</text>
+              <text x="53" y="250">−</text>
+              <text x="121" y="143">−</text>
+              <text x="121" y="246">+</text>
+              <text class="emf-label" x="126" y="200">Ė₁ = Ė₂′</text>
+            </g>
+            <text class="load-label" x="585" y="171" text-anchor="end">
+              (1 − s)
+            </text>
+            <path class="fraction-rule" d="M518 180H585" />
+            <text class="load-label" x="552" y="202" text-anchor="middle">
+              s
+            </text>
+            <text class="load-label" x="585" y="228" text-anchor="end">
+              × R₂′
+            </text>
+            <text class="branch-caption" x="330" y="296" text-anchor="middle">
+              励磁支路移到输入端 · 忽略励磁电流在定子阻抗上的压降
+            </text>
+          </svg>
+          <div class="equation">Z串 = R₁ + R₂′/s + j(X₁ + X₂′)</div>
+          <p class="panel-note">
+            近似条件：|İ₀(R₁ + jX₁)| ≪ |U̇₁|；便于估算转子电流。
+          </p>
+        </section>
+      </div>
+      <section class="meaning-strip" aria-label="参数含义与转子电阻分解">
+        <div class="parameter-key">
+          <h2>参数读法</h2>
+          <p>
+            R₁、X₁：定子每相电阻与漏抗<br />R₂′、X₂′：折算到定子侧的转子参数<br />R₀、X₀：励磁支路的等效电阻与电抗
+          </p>
+        </div>
+        <div class="resistance-split">
+          <h2>把转子电阻拆开，区分铜耗与机械功率</h2>
+          <div class="split-equation">
+            R₂′/s = <span>R₂′<small>转子铜耗</small></span> +
+            <span class="mechanical-term"
+              >(1 − s)R₂′/s<small>机械功率等效电阻</small></span
+            >
+          </div>
+          <p>
+            三相总电磁转换机械功率：Pₘ = 3I₂′² · (1 −
+            s)R₂′/s（尚未扣除机械损耗）。
+          </p>
+        </div>
+      </section>
+      <footer>
+        按图示参考方向标注相量；两图励磁支路均用 R₀ 与 jX₀ 串联表示。电动运行 0
+        &lt; s ≤ 1；堵转 s = 1 时机械功率等效电阻为零。
+      </footer>
+    </main>
+  </body>
+</html>

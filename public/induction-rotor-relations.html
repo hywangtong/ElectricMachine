@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>转子旋转的电磁关系</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-relations.css" />
+    <script type="module" src="/induction-rotor-relations.js"></script>
+  </head>
+  <body>
+    <main class="lesson relations-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 从相对运动到转子电量</div>
+        <h1>转子旋转的电磁关系</h1>
+        <p>
+          拖动转速滑块：转子越接近旋转磁场，切割越慢，感应电势的频率与幅值越小。
+        </p>
+      </header>
+      <div class="relations-layout">
+        <section class="motion-panel panel">
+          <div class="panel-heading">
+            <h2>同一运动 · 两个观察视角</h2>
+            <button id="motion" type="button" aria-pressed="false">
+              暂停动画
+            </button>
+          </div>
+          <div class="legend">
+            <span class="field-key">↻ 定子旋转磁场 F₁</span
+            ><span class="rotor-key">↻ 转子与标记绕组</span
+            ><span style="color: #416b9b">▼ 定子定位标记</span>
+          </div>
+          <svg
+            id="motor-views"
+            viewBox="0 0 760 310"
+            role="img"
+            aria-labelledby="views-title views-desc"
+          >
+            <title id="views-title">定子与转子坐标系中的相对旋转</title>
+            <desc id="views-desc">
+              从定子看，定子固定，绿色磁场以同步转速顺时针旋转，橙色绕组跟随转子。随转子看，转子固定，定子及蓝色定位标记以负转子转速反向旋转，磁场以同步转速减去转子转速正向旋转。
+            </desc>
+            <defs>
+              <marker
+                id="field-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path d="M0 0 10 5 0 10Z" fill="#287e70" />
+              </marker>
+              <radialGradient id="rotor-metal">
+                <stop stop-color="#fdfaf1" />
+                <stop offset="1" stop-color="#d6ddd6" />
+              </radialGradient>
+            </defs>
+            <g id="stationary-view" transform="translate(190 160)"></g>
+            <g id="rotor-view" transform="translate(570 160)"></g>
+            <text class="view-caption" x="190" y="22">从定子看</text>
+            <text class="view-caption" x="570" y="22">随转子看</text>
+            <text class="view-note" x="190" y="306">
+              磁场 n₀ 与转子 n 均相对定子
+            </text>
+            <text class="view-note" x="570" y="306">
+              转子 0；定子 −n；磁场 n₀ − n
+            </text>
+          </svg>
+          <div class="speed-comparison">
+            <span>同步转速 <b>n₀ = 3000</b></span
+            ><span>转子 <b id="rotor-rpm"></b></span
+            ><span>相对 <b id="relative-rpm"></b></span>
+          </div>
+          <div class="wave-heading">
+            <h2>转子每相感应电势 · 瞬时波形</h2>
+            <span id="wave-period"></span>
+          </div>
+          <svg
+            id="emf-wave"
+            viewBox="0 0 740 122"
+            role="img"
+            aria-label="转子感应电势波形，幅值和频率随滑差联动"
+          >
+            <path
+              class="wave-grid"
+              d="M42 14V100H714 M42 57H714 M210 14V100 M378 14V100 M546 14V100 M714 14V100"
+            />
+            <text class="axis-label" x="6" y="20">+1</text>
+            <text class="axis-label" x="15" y="62">0</text>
+            <text class="axis-label" x="6" y="100">−1</text>
+            <text class="axis-label" x="42" y="119">此刻</text>
+            <text class="axis-label" x="635" y="119">+0.10 s</text>
+            <path id="wave-path" />
+            <circle id="wave-dot" r="5" cx="42" cy="57" />
+          </svg>
+          <p class="figure-note">
+            同一时间标尺；纵轴 e₂ₛ / (√2 E₂₀)。动画按真实时间的 1/100 慢放。
+          </p>
+        </section>
+        <section class="relations-panel">
+          <div class="control-card panel">
+            <div class="control-heading">
+              <label for="rotor-speed">转子转速 n</label
+              ><output id="speed-value" for="rotor-speed">2400 r/min</output>
+            </div>
+            <input
+              id="rotor-speed"
+              type="range"
+              min="0"
+              max="3000"
+              step="1"
+              value="2400"
+            />
+            <div class="range-labels">
+              <span>0 · 静止</span><span>n₀ · 同步</span>
+            </div>
+            <div class="presets">
+              <button type="button" data-speed="0">静止</button
+              ><button type="button" data-speed="2400">s = 0.20</button
+              ><button type="button" data-speed="2940">接近同步</button
+              ><button type="button" data-speed="3000">同步</button>
+            </div>
+            <p class="slip-formula">
+              s = (n₀ − n) / n₀ = <strong id="slip-value">0.200</strong>
+            </p>
+          </div>
+          <div class="formula-chain panel">
+            <h2>相对运动决定转子频率</h2>
+            <p class="math">n₀ = 60 f₁ / p，n = (1 − s)n₀</p>
+            <p class="math emphasis">f₂ = p(n₀ − n) / 60 = sf₁</p>
+            <div class="readings" aria-live="polite">
+              <div>
+                <span>转子频率 f₂</span><strong id="frequency-value"></strong
+                ><small>定子频率 f₁ = 50 Hz</small>
+              </div>
+              <div>
+                <span>相电动势 E₂ₛ = sE₂₀</span><strong id="emf-value"></strong
+                ><small>E₂₀ = 100 V（静止参考值）</small>
+              </div>
+              <div>
+                <span>漏电抗 X₂ₛ = sX₂₀</span
+                ><strong id="reactance-value"></strong
+                ><small>X₂₀ = 10 Ω（静止参考值）</small>
+              </div>
+            </div>
+            <p class="math definition">
+              E₂₀ = 4.44 k<sub>w2</sub>N₂ f₁ Φₘ<br />X₂₀ = 2πf₁L₂，X₂ₛ = 2πf₂L₂
+            </p>
+          </div>
+          <div class="state-note" role="status">
+            <strong id="state-title"></strong>
+            <p id="state-description"></p>
+          </div>
+        </section>
+      </div>
+      <footer class="model-note">
+        条件：f₁ = 50 Hz，p = 1 对极，主磁通 Φₘ 与漏感 L₂ 不变；0 ≤ n ≤
+        n₀。E₂₀、X₂₀ 即教材中的静止值 E₂、X₂；数值仅作教学示例。
+      </footer>
+    </main>
+  </body>
+</html>

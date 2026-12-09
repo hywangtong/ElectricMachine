@@ -1,0 +1,284 @@
+.referral-lesson {
+  grid-template-rows: 78px minmax(0, 1fr) 22px;
+  gap: 10px;
+}
+.winding-lesson {
+  grid-template-rows: 78px minmax(0, 1fr);
+}
+.referral-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+.circuit-card,
+.example-card {
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  background: #fffefa;
+  padding: 14px;
+  min-width: 0;
+}
+.circuit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+h2 {
+  font-size: 21px;
+}
+h2 span {
+  font-size: 16px;
+  font-weight: 400;
+  color: #667e71;
+}
+.circuit-card h2 span {
+  float: right;
+}
+.circuit-card svg {
+  width: 100%;
+  display: block;
+}
+.wire {
+  fill: none;
+  stroke: #315b51;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.rotor-wire {
+  stroke: #ad642e;
+}
+svg text {
+  font:
+    21px 'Cambria',
+    'Microsoft YaHei',
+    serif;
+  fill: #244f45;
+  text-anchor: middle;
+}
+svg .state {
+  font:
+    600 18px 'Microsoft YaHei',
+    sans-serif;
+  text-anchor: start;
+}
+svg .small {
+  font-size: 16px;
+}
+svg .rotor-label {
+  fill: #a55929;
+}
+svg .frequency {
+  fill: #fff;
+  font-size: 23px;
+  font-weight: 700;
+}
+.transform-label {
+  padding: 10px;
+  text-align: center;
+  font-size: 18px;
+  color: #286e61;
+  background: #edf5ee;
+  border-radius: 8px;
+}
+.diagram-note,
+footer {
+  color: #65796f;
+  font-size: 15px;
+}
+.diagram-note {
+  text-align: center;
+}
+.machine-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #b9cec1;
+  border-radius: 7px;
+  color: #315b51;
+  background: #f6f8ef;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b87c24;
+  outline-offset: 3px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 292px;
+  object-fit: contain;
+}
+.emf-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.emf-pair > div {
+  padding: 8px;
+  border-radius: 8px;
+  background: #f0f6f0;
+}
+.emf-pair > div + div {
+  background: #faf0e1;
+}
+small {
+  display: block;
+  color: #698174;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.formula {
+  font:
+    23px 'Cambria',
+    'Times New Roman',
+    'Microsoft YaHei',
+    serif;
+  white-space: nowrap;
+}
+sub {
+  font-size: 65%;
+}
+.ratio-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #3a7d66;
+  background: #edf5ee;
+}
+.ratio-result .formula {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ratio-result b {
+  margin-left: auto;
+  color: #a2394f;
+  font-size: 24px;
+}
+.winding-example {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.winding-example > :not(canvas) {
+  flex-shrink: 0;
+}
+.winding-example canvas {
+  flex: 1;
+  min-height: 120px;
+  height: 200px;
+}
+.winding-example .impedance-ratio {
+  margin-top: 10px;
+}
+.winding-circuits svg {
+  max-height: 190px;
+}
+.impedance-ratio {
+  margin-top: 0;
+  padding: 8px 14px;
+}
+.current-ratio {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #c8d9d4;
+}
+.ratio-caption {
+  color: #698174;
+  font:
+    15px 'Microsoft YaHei',
+    sans-serif;
+}
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+.fraction > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 5px 3px;
+}
+.fraction > span:last-child {
+  padding: 3px 5px 0;
+}
+.controls-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.controls-strip label {
+  white-space: nowrap;
+}
+input {
+  min-width: 70px;
+  width: 145px;
+  accent-color: #367b65;
+  touch-action: pan-y;
+}
+output {
+  font-weight: 700;
+}
+#readout {
+  font-size: 15px;
+  color: #a55929;
+}
+.frequency-example canvas {
+  height: 257px;
+}
+.wave-box {
+  background: #f6f7ef;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+.wave-box svg {
+  width: 100%;
+  height: 80px;
+  display: block;
+}
+.wave-box small {
+  margin: 0;
+}
+.wave-box path {
+  fill: none;
+  stroke-width: 2;
+}
+#stator-wave {
+  stroke: #367b65;
+  stroke-dasharray: 6 4;
+}
+#rotor-wave {
+  stroke: #b66b30;
+}
+.axis {
+  stroke: #d0d9cc;
+  stroke-width: 1 !important;
+}
+.equation-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 12px;
+  padding: 12px 6px;
+  border-radius: 9px;
+  background: #edf5ee;
+}
+.equation-flow .formula {
+  font-size: 26px;
+}
+.divide {
+  color: #677d6e;
+  text-align: center;
+  font-size: 15px;
+}

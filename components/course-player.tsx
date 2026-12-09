@@ -206,6 +206,8 @@ const findIntroTab = (id: string): EvPage | undefined => {
 };
 
 const findCourseIndex = (id: string) => {
+  if (id === 'induction-machines-rotor-equation')
+    id = 'induction-machines-stator-equation';
   const stableId =
     id === 'dc-motor-nameplate-example-solution'
       ? 'dc-motor-nameplate-example'
@@ -894,7 +896,7 @@ export default function CoursePlayer() {
                       </div>
                     ) : slide.kind === 'embed' ? (
                       <div
-                        className={`embed-body${slide.embedUrl.startsWith('/magnetic-') || slide.embedUrl === '/dc-machine-uses-types.html' || slide.embedUrl === '/dc-machine-constants-relation.html' || slide.embedUrl.startsWith('/dc-motor-') || slide.embedUrl.startsWith('/dc-generator-') || slide.embedUrl.startsWith('/transformer-classification.html') || slide.embedUrl === '/transformer-working-principle.html' || slide.embedUrl === '/transformer-voltage-leakage.html' || slide.embedUrl === '/transformer-voltage-ratio.html' || slide.embedUrl === '/transformer-current-ratio.html' || slide.embedUrl === '/transformer-impedance-transformation.html' || slide.embedUrl === '/transformer-impedance-matching-example.html' || slide.embedUrl === '/transformer-three-phase.html' || slide.embedUrl === '/transformer-three-phase-connections.html' || slide.embedUrl.startsWith('/transformer-vector-group.html') || slide.embedUrl.startsWith('/transformer-yy0-exercise.html') || slide.embedUrl === '/transformer-core-lamination.html' || slide.embedUrl.startsWith('/transformer-rated-') || slide.embedUrl === '/transformer-equivalent-circuit-referral.html' || slide.embedUrl === '/transformer-t-equivalent-circuit.html' || slide.embedUrl === '/transformer-simplified-equivalent-circuit.html' || slide.embedUrl === '/transformer-equivalent-circuit-example.html' || slide.embedUrl === '/transformer-three-phase-test-example.html' || slide.embedUrl === '/transformer-basic-equations.html' || slide.embedUrl === '/transformer-inductive-load-phasors.html' || slide.embedUrl === '/transformer-external-characteristic.html' || slide.embedUrl.startsWith('/transformer-voltage-regulation') || slide.embedUrl === '/transformer-power-losses.html' || slide.embedUrl === '/transformer-efficiency.html' || slide.embedUrl === '/transformer-efficiency-characteristic.html' || slide.embedUrl === '/transformer-regulation-efficiency-example.html' || slide.embedUrl === '/induction-rotating-field.html' || slide.embedUrl === '/induction-winding-fields.html' || slide.embedUrl === '/induction-synchronous-speed.html' || slide.embedUrl === '/induction-multipole-field.html' || slide.embedUrl === '/induction-phase-sequence.html' || slide.embedUrl === '/induction-working-principle.html' || slide.embedUrl === '/induction-current-components.html' || slide.embedUrl === '/induction-slip-states.html' || slide.embedUrl === '/induction-speed-example.html' || slide.embedUrl === '/induction-rated-current-example.html' || slide.embedUrl === '/induction-motor-anatomy.html' || slide.embedUrl === '/induction-stator-winding.html' || slide.embedUrl === '/induction-rotor.html' ? ' embed-maxwell' : ''}${slide.embedUrl === '/ship-power-eli5.html' ? ' embed-ship-power' : ''}`}
+                        className={`embed-body${slide.embedUrl.startsWith('/magnetic-') || slide.embedUrl === '/dc-machine-uses-types.html' || slide.embedUrl === '/dc-machine-constants-relation.html' || slide.embedUrl.startsWith('/dc-motor-') || slide.embedUrl.startsWith('/dc-generator-') || slide.embedUrl.startsWith('/transformer-classification.html') || slide.embedUrl === '/transformer-working-principle.html' || slide.embedUrl === '/transformer-voltage-leakage.html' || slide.embedUrl === '/transformer-voltage-ratio.html' || slide.embedUrl === '/transformer-current-ratio.html' || slide.embedUrl === '/transformer-impedance-transformation.html' || slide.embedUrl === '/transformer-impedance-matching-example.html' || slide.embedUrl === '/transformer-three-phase.html' || slide.embedUrl === '/transformer-three-phase-connections.html' || slide.embedUrl.startsWith('/transformer-vector-group.html') || slide.embedUrl.startsWith('/transformer-yy0-exercise.html') || slide.embedUrl === '/transformer-core-lamination.html' || slide.embedUrl.startsWith('/transformer-rated-') || slide.embedUrl === '/transformer-equivalent-circuit-referral.html' || slide.embedUrl === '/transformer-t-equivalent-circuit.html' || slide.embedUrl === '/transformer-simplified-equivalent-circuit.html' || slide.embedUrl === '/transformer-equivalent-circuit-example.html' || slide.embedUrl === '/transformer-three-phase-test-example.html' || slide.embedUrl === '/transformer-basic-equations.html' || slide.embedUrl === '/transformer-inductive-load-phasors.html' || slide.embedUrl === '/transformer-external-characteristic.html' || slide.embedUrl.startsWith('/transformer-voltage-regulation') || slide.embedUrl === '/transformer-power-losses.html' || slide.embedUrl === '/transformer-efficiency.html' || slide.embedUrl === '/transformer-efficiency-characteristic.html' || slide.embedUrl === '/transformer-regulation-efficiency-example.html' || slide.embedUrl === '/induction-rotating-field.html' || slide.embedUrl === '/induction-winding-fields.html' || slide.embedUrl === '/induction-synchronous-speed.html' || slide.embedUrl === '/induction-multipole-field.html' || slide.embedUrl === '/induction-phase-sequence.html' || slide.embedUrl === '/induction-working-principle.html' || slide.embedUrl === '/induction-current-components.html' || slide.embedUrl === '/induction-slip-states.html' || slide.embedUrl === '/induction-speed-example.html' || slide.embedUrl === '/induction-rated-current-example.html' || slide.embedUrl === '/induction-motor-anatomy.html' || slide.embedUrl === '/induction-stator-winding.html' || slide.embedUrl === '/induction-rotor.html' || slide.embedUrl === '/induction-nameplate.html' || slide.embedUrl === '/induction-nameplate-example.html' || slide.embedUrl === '/induction-rotor-emf-example.html' || slide.embedUrl === '/induction-mmf-balance.html' || slide.embedUrl === '/induction-equivalent-referral.html' || slide.embedUrl === '/induction-frequency-referral.html' || slide.embedUrl === '/induction-equivalent-circuits.html' || slide.embedUrl === '/induction-circuit-operating-states.html' || slide.embedUrl === '/induction-equivalent-circuit-example.html' || slide.embedUrl === '/induction-basic-equations.html' || slide.embedUrl === '/induction-phasors.html' || slide.embedUrl === '/induction-flux.html' || slide.embedUrl === '/induction-transformer-analogy.html' || slide.embedUrl === '/induction-no-load.html' || slide.embedUrl === '/induction-stator-equation.html' || slide.embedUrl === '/induction-rotor-relations.html' || slide.embedUrl === '/induction-power-losses.html' ? ' embed-maxwell' : ''}${slide.embedUrl === '/ship-power-eli5.html' ? ' embed-ship-power' : ''}`}
                       >
                         {findShuntTab(slide.id) ? (
                           <ShuntGeneratorFrame
@@ -968,6 +970,28 @@ export default function CoursePlayer() {
                               slide.id ===
                                 'induction-machines-current-components' ||
                               slide.id === 'induction-machines-slip-states' ||
+                              slide.id ===
+                                'induction-machines-transformer-analogy' ||
+                              slide.id === 'induction-machines-mmf-balance' ||
+                              slide.id ===
+                                'induction-machines-equivalent-referral' ||
+                              slide.id ===
+                                'induction-machines-frequency-referral' ||
+                              slide.id ===
+                                'induction-machines-equivalent-circuits' ||
+                              slide.id ===
+                                'induction-machines-equivalent-circuit-example' ||
+                              slide.id === 'induction-machines-basic-equations' ||
+                              slide.id === 'induction-machines-phasors' ||
+                              slide.id === 'induction-machines-no-load' ||
+                              slide.id ===
+                                'induction-machines-stator-equation' ||
+                              slide.id ===
+                                'induction-machines-rotor-relations' ||
+                              slide.id ===
+                                'induction-machines-rotor-emf-example' ||
+                              slide.id ===
+                                'induction-machines-rotor-equation' ||
                               slide.id === 'induction-machines-anatomy' ||
                               slide.id === 'induction-machines-rotor' ||
                               slide.id === 'dc-motor-field-loss'

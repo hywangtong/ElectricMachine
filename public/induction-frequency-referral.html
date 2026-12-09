@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机等效电路：频率折算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-equivalent-referral.css" />
+    <script src="/induction-equivalent-referral.js" type="module"></script>
+  </head>
+  <body data-factor="frequency">
+    <main class="lesson referral-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 等效电路 · ② 频率折算</div>
+        <h1>再让转子旋转：把 sf₁ 折算为 f₁</h1>
+        <p>设 kₑ = 1，堵转时 E₂ = E₁；改变滑差，观察转子电动势的幅值与频率。</p>
+      </header>
+      <div class="referral-layout">
+        <section class="circuit-card" aria-label="折算前后每相等效电路">
+          <h2>每相等效电路 <span>绕组相同 · kₑ = 1</span></h2>
+          <div id="before-circuit"></div>
+          <div class="transform-label">
+            ↓ 电动势与阻抗同除以 s · 电流幅值与相角不变
+          </div>
+          <div id="after-circuit"></div>
+          <p class="diagram-note">
+            静止等效转子：E₂、X₂ 恢复堵转值，电阻变为 R₂/s。
+          </p>
+        </section>
+        <section
+          class="example-card frequency-example"
+          aria-label="绕线式异步电机示例"
+        >
+          <div class="machine-heading">
+            <h2>绕线式异步电机 · <span id="motor-state">堵转</span></h2>
+            <button id="play">暂停动画</button>
+          </div>
+          <canvas
+            id="motor"
+            width="674"
+            height="340"
+            role="img"
+            aria-label="定子旋转磁场、三相转子绕组与三只滑环及短接电刷"
+          ></canvas>
+          <div class="controls-strip">
+            <label for="slip">滑差 s <output id="slip-value"></output></label
+            ><input
+              id="slip"
+              type="range"
+              min="0.02"
+              max="1"
+              step="0.01"
+              value="1"
+            /><button data-slip="1">堵转</button
+            ><button data-slip="0.2">s = 0.2</button><span id="readout"></span>
+          </div>
+          <div class="wave-box">
+            <small>绿虚线：定子 e₁　赭实线：转子 e₂ₛ · 同一时间窗 0–0.1 s</small
+            ><svg
+              viewBox="0 0 620 80"
+              role="img"
+              aria-label="定子与转子电动势幅值及频率对比"
+            >
+              <path class="axis" d="M8 40H612" />
+              <path id="stator-wave" />
+              <path id="rotor-wave" />
+            </svg>
+          </div>
+          <div class="equation-flow">
+            <div class="formula">
+              İ₂ₛ =
+              <span class="fraction"
+                ><span>sĖ₂</span><span>R₂ + jsX₂</span></span
+              >
+            </div>
+            <div class="divide">分子、分母<br />同除以 s →</div>
+            <div class="formula">
+              <span class="fraction"
+                ><span>Ė₂</span><span>R₂/s + jX₂</span></span
+              >
+              = İ₂
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        示例 f₁ = 50 Hz、E₁ = E₂ = 100 V、R₂ = 1 Ω、X₂ = 4 Ω；0 < s ≤
+        1。折算后的 f₁ 是等效频率，实际转子仍为 f₂ = sf₁。
+      </footer>
+    </main>
+  </body>
+</html>

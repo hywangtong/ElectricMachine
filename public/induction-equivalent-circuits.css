@@ -1,0 +1,167 @@
+.circuits-lesson {
+  grid-template-rows: 78px minmax(0, 1fr) 156px 25px;
+  gap: 12px;
+}
+
+.circuit-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  min-height: 0;
+}
+
+.circuit-panel {
+  padding: 15px 18px;
+  border: 1px solid #c8d9d4;
+  border-radius: 15px;
+  background: #fffefa;
+}
+
+.simplified {
+  background: #f4f9f4;
+}
+
+.circuit-panel h2,
+.meaning-strip h2 {
+  font-size: 21px;
+}
+
+.circuit-panel h2 span {
+  margin-right: 10px;
+  color: #859b92;
+  font-size: 16px;
+}
+
+.panel-lead,
+.panel-note {
+  margin-top: 7px;
+  color: #55736d;
+  font-size: 17px;
+}
+
+.circuit-panel svg {
+  display: block;
+  width: 100%;
+  height: 250px;
+}
+
+.wire {
+  fill: #fffefa;
+  stroke: #294e49;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.wire .junction {
+  fill: #294e49;
+}
+
+.wire path {
+  fill: none;
+}
+
+.wire .mechanical {
+  fill: #faebc9;
+  stroke: #a17a36;
+}
+
+.symbol,
+.phasor text,
+.load-label {
+  font-family: 'Cambria Math', 'Microsoft YaHei', sans-serif;
+  font-size: 25px;
+  fill: #173b3b;
+  text-anchor: middle;
+}
+
+.symbol text[text-anchor='end'],
+.load-label[text-anchor='end'] {
+  text-anchor: end;
+}
+
+.phasor path {
+  stroke: #b54845;
+  stroke-width: 2;
+  fill: none;
+}
+
+.phasor text {
+  fill: #b54845;
+}
+
+.phasor .emf-label {
+  text-anchor: start;
+}
+
+.load-label {
+  fill: #99702d;
+  font-size: 23px;
+}
+
+.fraction-rule {
+  stroke: #99702d;
+  stroke-width: 1.5;
+}
+
+.branch-caption {
+  fill: #55736d;
+  font-size: 16px;
+}
+
+.equation {
+  padding: 9px;
+  border-radius: 8px;
+  color: #256e63;
+  background: #eaf3ee;
+  text-align: center;
+  font-family: 'Cambria Math', 'Microsoft YaHei', sans-serif;
+  font-size: 25px;
+}
+
+.meaning-strip {
+  display: grid;
+  grid-template-columns: 395px 1fr;
+  gap: 24px;
+  padding: 14px 20px;
+  border: 1px solid #d6d9c7;
+  border-radius: 14px;
+  background: #f7f3e8;
+}
+
+.meaning-strip p {
+  margin-top: 7px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.parameter-key {
+  border-right: 1px solid #d6d9c7;
+}
+
+.split-equation {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  margin-top: 7px;
+  font-family: 'Cambria Math', 'Microsoft YaHei', sans-serif;
+  font-size: 28px;
+}
+
+.split-equation span {
+  color: #256e63;
+  text-align: center;
+}
+
+.split-equation small {
+  display: block;
+  font-size: 15px;
+}
+
+.split-equation .mechanical-term {
+  color: #99702d;
+}
+
+.circuits-lesson footer {
+  color: #637c71;
+  font-size: 15px;
+}

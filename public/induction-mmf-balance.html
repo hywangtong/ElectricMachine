@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>三相异步电机的磁动势平衡方程</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-flux.css" />
+    <link rel="stylesheet" href="/induction-mmf-balance.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-main-flux.js" defer></script>
+    <script src="/induction-mmf-balance.js" type="module"></script>
+  </head>
+  <body>
+    <main
+      class="lesson flux-lesson mmf-lesson"
+      data-mode="main"
+      data-load="loaded"
+    >
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 3.6 磁动势平衡</div>
+        <h1>定子与转子共同建立主磁通</h1>
+        <p>
+          定、转子基波磁动势相对定子同向、同速旋转，空间相位差不变，可以用相量相加。
+        </p>
+      </header>
+      <div class="mmf-layout">
+        <section class="visual-column" aria-label="磁路与旋转磁动势">
+          <figure class="flux-figure">
+            <div class="figure-heading">
+              <span id="view-label">第 19 页结构 · 完整圆周示意</span
+              ><button id="motion-toggle" type="button" aria-pressed="false">
+                暂停动画
+              </button>
+            </div>
+            <svg
+              id="flux-stage"
+              viewBox="0 0 920 470"
+              role="img"
+              aria-labelledby="flux-title flux-desc"
+            >
+              <title id="flux-title">磁动势来源与合成主磁通</title>
+              <desc id="flux-desc">
+                红色为定子场，蓝色为转子场，绿色为合成场。金色标记随转子以机械转速旋转。气隙向外的箭头表示各场的相位，绿色出极在蓝色与红色出极之间。理想空载时转子磁动势为零，定子场与合成场重合。
+              </desc>
+              <defs>
+                <linearGradient id="steel" x2="0.8" y2="1">
+                  <stop stop-color="#edf1ef" />
+                  <stop offset="1" stop-color="#abbfba" />
+                </linearGradient>
+                <linearGradient id="rotor" x2="0.6" y2="1">
+                  <stop stop-color="#e4ebe7" />
+                  <stop offset="1" stop-color="#8ea7a0" />
+                </linearGradient>
+                <marker
+                  id="mmf-axis-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="3.5"
+                  markerHeight="3.5"
+                  orient="auto"
+                >
+                  <path d="M0 0 L10 5 L0 10Z" fill="context-stroke" />
+                </marker>
+              </defs>
+              <g id="mmf-machine"></g>
+              <g id="mmf-fields"></g>
+              <g id="mmf-axes"></g>
+              <g id="mmf-labels" font-size="20" font-weight="650"></g>
+            </svg>
+
+            <figcaption id="flux-name">
+              负载时，绿色合成磁场的出极位于红色定子场与蓝色转子场之间
+            </figcaption>
+            <div class="figure-note">
+              <span id="geometry-note"
+                >从气隙向外的箭头读相位。沿转向 ↻ 依次经过 F₂、F₀、F₁。</span
+              >
+            </div>
+          </figure>
+          <div class="vector-strip">
+            <svg
+              viewBox="-110 -110 220 220"
+              role="img"
+              aria-label="定子磁动势加转子磁动势等于合成磁动势的旋转矢量图"
+            >
+              <defs>
+                <marker
+                  id="mmf-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="4"
+                  markerHeight="4"
+                  orient="auto"
+                >
+                  <path d="M0 0 L10 5 L0 10Z" fill="context-stroke" />
+                </marker>
+              </defs>
+              <circle
+                r="88"
+                fill="none"
+                stroke="#c7d6cd"
+                stroke-dasharray="4 5"
+              />
+              <g id="mmf-vectors"></g>
+            </svg>
+            <div>
+              <div class="vector-heading">
+                <h2>同速旋转，夹角随负载变化</h2>
+                <output id="mmf-lag-readout" for="mmf-load"></output>
+              </div>
+              <p>红 F₁ ＋ 蓝 F₂ ＝ 绿 F₀（虚线为首尾相接）</p>
+              <p class="speed-equation">n₂ ＋ n ＝ s n₀ ＋ (1 − s)n₀ ＝ n₀</p>
+              <small
+                ><span id="mmf-rated-point"></span> ·
+                <a
+                  href="https://www.mdpi.com/1996-1073/14/21/7130"
+                  target="_blank"
+                  rel="noreferrer"
+                  >等效参数来源</a
+                ></small
+              >
+            </div>
+          </div>
+        </section>
+        <section class="equation-column" aria-label="磁动势平衡方程说明">
+          <div class="load-controls">
+            <div class="load-readout">
+              <label for="mmf-load"
+                >负载转矩
+                <output id="mmf-load-value" for="mmf-load">100%</output></label
+              >
+              <output id="mmf-operating-speed" for="mmf-load"
+                >s = 2.53% · n = 2924 r/min</output
+              >
+            </div>
+            <input
+              id="mmf-load"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="100"
+            />
+            <div class="load-endpoints" aria-hidden="true">
+              <span>0% 理想空载</span><span>100% 额定负载</span>
+            </div>
+          </div>
+          <article class="balance-card" data-case="loaded">
+            <h2>负载时：磁动势的相量平衡</h2>
+            <div class="balance-equation">
+              <span class="phasor stator">F<sub>1m</sub></span> ＋
+              <span class="phasor rotor">F<sub>2m</sub></span> ＝
+              <span class="phasor resultant">F<sub>0m</sub></span>
+            </div>
+            <p>
+              转子电流产生 F₂，定子吸取附加电流，使 F₁ 增大，补偿转子的作用。
+            </p>
+            <p class="expanded-equation">
+              m₁k<sub>w1</sub>N₁<span class="phasor">I₁</span> ＋
+              m₂k<sub>w2</sub>N₂<span class="phasor">I<sub>2s</sub></span> ＝
+              m₁k<sub>w1</sub>N₁<span class="phasor">I₀</span>
+            </p>
+            <small
+              >上式代入各幅值式并约去公共系数
+              0.9/(2p)。点号表示相量，不能直接把幅值相加。</small
+            >
+          </article>
+          <article class="no-load-card" data-case="no-load">
+            <h2>理想空载：I₂s = 0，I₁ = I₀</h2>
+            <p class="no-load-equation">
+              F₁m = F₀m =
+              <span class="fraction"
+                ><span>0.9 m₁k<sub>w1</sub>N₁I₀</span><span>2p</span></span
+              >
+            </p>
+            <p>转子磁动势为零，定子空载磁动势建立主磁通。</p>
+          </article>
+          <article class="amplitude-card">
+            <h2>幅值与转速：分别看定子、转子</h2>
+            <div class="amplitude-row stator">
+              <b>定子</b
+              ><span
+                >F₁m =
+                <span class="fraction"
+                  ><span>0.9 m₁k<sub>w1</sub>N₁I₁</span><span>2p</span></span
+                ></span
+              ><span>n₁ = n₀ = 60f₁/p</span>
+            </div>
+            <div class="amplitude-row rotor">
+              <b>转子</b
+              ><span
+                >F₂m =
+                <span class="fraction"
+                  ><span>0.9 m₂k<sub>w2</sub>N₂I₂s</span><span>2p</span></span
+                ></span
+              ><span>n₂ = 60f₂/p = sn₀</span>
+            </div>
+            <small
+              >n₂ 为相对转子的转速；n
+              为转子机械转速。正常电动时两磁动势转向均由定子电流相序决定。</small
+            >
+          </article>
+        </section>
+      </div>
+      <footer>
+        <span id="flux-path"
+          >m：相数（三相取
+          3）；k_w：绕组因数；N：每相串联匝数；p：极对数；I：相电流有效值。</span
+        ><span id="flux-effect"
+          >恒 U₁、f₁ 且忽略定子压降时，主磁通及 F₀ 近似不变。</span
+        >
+      </footer>
+      <p class="mmf-footnote">
+        场线疏密、线宽与矢量长度为定性示意；各色场为线性磁路下的分解，光点只追踪路径。实际空载仍需少量转子电流维持机械损耗，转速略低于
+        n₀。
+      </p>
+    </main>
+  </body>
+</html>

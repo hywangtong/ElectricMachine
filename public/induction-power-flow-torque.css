@@ -1,0 +1,38 @@
+.induction-flow-torque-page .mechanical-area {
+  fill: #f1f8f5;
+}
+
+.induction-flow-torque-page .induction-mechanical-power-area {
+  fill: #f5e8bd;
+}
+
+.induction-flow-torque-page .induction-mechanical-measure {
+  fill: #b28a35;
+}
+
+.induction-flow-torque-page .induction-mechanical-equation {
+  fill: #956e2f;
+}
+
+.induction-flow-torque-page .power-subcaption {
+  fill: #55736d;
+  font-size: 17px;
+}
+
+.induction-flow-torque-page .flow-diagram .equation {
+  font-size: 34px;
+}
+
+.induction-flow-torque-page .flow-diagram .loss-equation,
+.induction-flow-torque-page .flow-diagram .loss-name {
+  font-size: 31px;
+}
+
+.induction-flow-torque-page .flow-diagram .power-caption {
+  font-size: 19px;
+}
+
+.induction-flow-torque-page .balance-arrow {
+  font-family: 'Cambria Math', Cambria, 'Times New Roman', serif;
+  font-size: 29px;
+}

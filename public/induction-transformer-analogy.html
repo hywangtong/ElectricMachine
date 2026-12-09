@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机与变压器的类比</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-transformer-analogy.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-transformer-analogy.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson analogy-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 从变压器到绕线式异步电机</div>
+        <h1>同样靠电磁感应，把能量传给副边</h1>
+        <p>原边通电 → 建立交变的磁链 → 副边感生电动势 → 回路闭合后产生电流</p>
+      </header>
+      <nav class="difference-controls" aria-label="两者的五项区别标注">
+        <span>区别标注</span>
+        <button data-difference="none" type="button" aria-pressed="true">
+          收起
+        </button>
+        <button data-difference="field" type="button" aria-pressed="false">
+          ① 磁场
+        </button>
+        <button data-difference="no-load" type="button" aria-pressed="false">
+          ② 空载
+        </button>
+        <button data-difference="excitation" type="button" aria-pressed="false">
+          ③ 励磁电流
+        </button>
+        <button data-difference="leakage" type="button" aria-pressed="false">
+          ④ 漏抗
+        </button>
+        <button data-difference="winding" type="button" aria-pressed="false">
+          ⑤ 绕组
+        </button>
+      </nav>
+      <nav class="steps" aria-label="演示步骤">
+        <button data-step="1" type="button">01 接通原边电源</button>
+        <button data-step="2" type="button">02 建立磁场</button>
+        <button data-step="3" type="button">03 感生电动势</button>
+        <button data-step="4" type="button">04 闭合副边回路</button>
+        <button id="replay" type="button">重新演示</button>
+        <button id="play" type="button">暂停动画</button>
+        <button id="power" type="button">断电复位</button>
+      </nav>
+      <div class="machines">
+        <section class="machine-card">
+          <div class="card-head">
+            <h2>变压器</h2>
+            <span>静止的原、副边绕组</span>
+          </div>
+          <canvas
+            id="transformer"
+            width="674"
+            height="340"
+            role="img"
+            aria-label="原边交流电源、闭合铁芯、交变磁通及副边绕组和电阻负载，逐步展示感应电动势与交流电流"
+          ></canvas>
+          <p id="transformer-note" class="machine-note"></p>
+        </section>
+        <section class="machine-card">
+          <div class="card-head motor-heading">
+            <h2>绕线式异步电机</h2>
+            <div class="motor-mode" role="group" aria-label="电机运行状态">
+              <button
+                data-motor-mode="blocked"
+                type="button"
+                aria-pressed="true"
+              >
+                堵转
+              </button>
+              <button
+                data-motor-mode="no-load"
+                type="button"
+                aria-pressed="false"
+              >
+                理想空载
+              </button>
+              <span id="motor-state">n = 0，s = 1</span>
+            </div>
+          </div>
+          <canvas
+            id="motor"
+            width="674"
+            height="340"
+            role="img"
+            aria-label="两极三相定子和转子简易绕组截面；旋转磁通穿过气隙，转子三相星形绕组经三只滑环及电刷连接外接星形电阻"
+          ></canvas>
+          <p id="motor-note" class="machine-note"></p>
+        </section>
+      </div>
+      <section class="comparison" aria-label="两者对应部分">
+        <div>
+          <strong>对应部分（悬停高亮）</strong><span>变压器</span
+          ><span>绕线式异步电机</span>
+        </div>
+        <div data-match="windings" tabindex="0">
+          <strong>原边 → 副边</strong><span>一次绕组 → 二次绕组</span
+          ><span>定子三相绕组 → 转子三相绕组</span>
+        </div>
+        <div data-match="magnetic-load" tabindex="0">
+          <strong>磁路与负载</strong
+          ><span>铁芯主磁通；副边电阻 R<sub>L</sub></span
+          ><span>定子铁芯 → 气隙 → 转子铁芯；滑环外接 R<sub>ext</sub></span>
+        </div>
+        <div data-match="field-frequency" tabindex="0">
+          <strong>场与频率</strong><span>交变磁场；f₂ = f₁</span
+          ><span id="motor-frequency"
+            >旋转磁场；堵转 f₂ = f₁，转动时 f₂ = s f₁</span
+          >
+        </div>
+      </section>
+      <footer>
+        <span>⊙ 出纸面　⊗ 入纸面　虚线箭头：磁通　彩色光点：电流方向</span
+        ><span id="operating-note"
+          >慢放示意 · 堵转时无机械输出；正常电动运行还将电能转为机械能。</span
+        >
+      </footer>
+      <p id="stage-status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

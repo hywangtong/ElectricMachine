@@ -1,0 +1,271 @@
+.equation-lesson {
+  grid-template-rows: 78px minmax(0, 1fr) 128px 24px;
+  gap: 12px;
+}
+.equation-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+.circuit-panel,
+.balance-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid #c8d9d4;
+  border-radius: 16px;
+  background: #fff;
+}
+.equation-lesson h2 {
+  font-size: 21px;
+}
+.number {
+  margin-right: 6px;
+  color: #869d95;
+  font-size: 16px;
+}
+.circuit-panel svg {
+  display: block;
+  width: 100%;
+  height: 164px;
+}
+.stator-bg {
+  fill: #f0f7f3;
+}
+.rotor-bg {
+  fill: #fcf5e9;
+}
+.side-label {
+  fill: #61766d;
+  font-size: 19px;
+}
+.wire {
+  fill: none;
+  stroke: #244a44;
+  stroke-width: 2.6;
+}
+.coupling {
+  fill: none;
+  stroke: #94b5a8;
+  stroke-width: 3;
+}
+.flux {
+  fill: none;
+  stroke: #358978;
+  stroke-width: 2.5;
+}
+.current {
+  fill: none;
+  stroke: #b46436;
+  stroke-width: 2.5;
+}
+.math-label,
+.electric-label,
+.flux-label {
+  font-family: 'Cambria Math', serif;
+  text-anchor: middle;
+  font-size: 25px;
+}
+.math-label {
+  fill: #244a44;
+}
+.electric-label {
+  fill: #ad582d;
+}
+.flux-label {
+  fill: #358978;
+  font-size: 28px;
+}
+
+.circuit-key {
+  display: grid;
+  gap: 5px;
+  font-size: 16px;
+}
+.circuit-key b {
+  color: #286e61;
+}
+.circuit-note {
+  margin-top: 8px;
+  color: #61766d;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.winding-note {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f4f6ef;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.math {
+  font-family: 'Cambria Math', 'Microsoft YaHei', serif;
+}
+.balance-formula {
+  margin: 10px 0 6px;
+  font-size: 29px;
+  line-height: 1.3;
+  color: #256e63;
+  white-space: nowrap;
+}
+.balance-formula > span {
+  margin-left: 48px;
+}
+.equation-note {
+  color: #55736d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.emf-box {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #c8d9d4;
+  border-radius: 12px;
+  background: #f0f7f3;
+}
+.emf-box h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.emf-formula {
+  margin: 6px 0;
+  font-size: 29px;
+  white-space: nowrap;
+}
+.emf-box p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #61766d;
+}
+.frequency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 17px;
+}
+.frequency strong {
+  font-size: 25px;
+}
+.frequency span {
+  color: #61766d;
+  font-size: 16px;
+}
+.rotor-panel {
+  border-color: #e5d2ac;
+}
+.rotor-panel .balance-formula {
+  color: #995929;
+}
+.rotor-panel .emf-box {
+  background: #fcf7eb;
+  border-color: #e5d2ac;
+}
+.leakage {
+  margin: 12px 0 4px;
+  font-size: 26px;
+  color: #995929;
+}
+.summary-strip {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #edf5ef;
+}
+.summary-strip > div {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 2px 14px;
+}
+.summary-strip h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.summary-strip p {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.summary-strip .math {
+  font-size: 25px;
+}
+
+.model-note {
+  color: #61766d;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.equation-lesson sub {
+  line-height: 0;
+}
+
+.short-note {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 4px solid #ad582d;
+  border-radius: 8px;
+  background: #fff0d7;
+  color: #78401e;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.short-note strong {
+  display: block;
+  font-size: 20px;
+}
+.flux-summary {
+  background: #286e61;
+  color: #fff;
+}
+.summary-strip .flux-summary h3,
+.summary-strip .frequency-summary h3,
+.summary-strip .current-summary h3 {
+  font-size: 20px;
+}
+.summary-strip .flux-summary .math {
+  font-size: 26px;
+  font-weight: 700;
+}
+.summary-strip .flux-condition {
+  font-size: 15px;
+}
+.flux-takeaway {
+  font-weight: 700;
+}
+.frequency-summary {
+  background: #e4edf8;
+  color: #244e7b;
+}
+.summary-strip .frequency-summary .math {
+  font-size: 29px;
+  font-weight: 700;
+}
+.frequency-summary .math span {
+  font-size: 17px;
+  font-weight: 400;
+}
+.summary-strip .frequency-detail {
+  font-size: 15px;
+}
+.current-summary {
+  background: #fff0d7;
+  color: #78401e;
+}
+.reactance-takeaway {
+  font-weight: 700;
+}
+.summary-strip .rotor-current {
+  font-size: 22px;
+}
+.summary-strip .current-summary > p:last-child {
+  font-size: 15px;
+}
+.rotor-panel > .equation-note:last-child {
+  font-size: 15px;
+}

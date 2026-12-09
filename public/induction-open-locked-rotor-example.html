@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.7.3：转子开路与堵转电流计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-equivalent-circuit-example.css" />
+    <link rel="stylesheet" href="/induction-chapter-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page induction-rating-example circuit-example induction-circuit-exercise"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / T 形等效电路 · 课堂例题</div>
+        <h1>例 3.7.3 · 转子开路与堵转电流计算</h1>
+        <p>在同一 T 形等效电路中，分别令转子支路开路、令转差率等于 1。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.7.3</span><small>WOUND-ROTOR MOTOR</small>
+          </header>
+          <h2 id="question-title">
+            一台三相绕线型异步电动机，定子绕组星形（Y）联结。
+          </h2>
+          <dl class="given-grid" aria-label="题目已知数据">
+            <div>
+              <dt>额定线电压</dt>
+              <dd>U<sub>N</sub> = 660 V</dd>
+            </div>
+            <div>
+              <dt>定子参数</dt>
+              <dd>R₁ = 0.8 Ω<br />X₁ = 1 Ω</dd>
+            </div>
+            <div>
+              <dt>折算转子参数</dt>
+              <dd>R₂′ = 1 Ω<br />X₂′ = 4 Ω</dd>
+            </div>
+            <div>
+              <dt>励磁支路参数</dt>
+              <dd>R₀ = 6 Ω<br />X₀ = 75 Ω</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <p>用 T 形等效电路求该电机在转子开路和转子堵转时的定子线电流。</p>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="open-locked-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="open-locked-solution"
+          aria-label="例 3.7.3 转子开路与堵转的计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span
+            ><small>相电压 · 转子开路 · 转子堵转</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>Y 联结：先把额定线电压换算为相电压</h2>
+                <p>U₁ = U<sub>N</sub>/√3 ≈ 660/1.73 V ≈ 380 V</p>
+                <p>取 U̇₁ = 380∠0° V，且定子线电流等于相电流。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>转子开路时：转子支路电流为零</h2>
+                <p>İ₁ = U̇₁/(Z₁ + Z₀)</p>
+                <p class="substitution">= 380/(0.8 + j1 + 6 + j75) A</p>
+                <p class="substitution">= <b>4.98∠−84.89° A</b></p>
+                <p class="line-answer">定子线电流 <b>I₁L = 4.98 A</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>转子堵转时：s = 1，Z₂′ = R₂′ + jX₂′</h2>
+                <p>İ₁ = U̇₁ / [Z₁ + Z₀Z₂′/(Z₀ + Z₂′)]</p>
+                <p class="substitution">
+                  = 380 / [0.8 + j1 + (6 + j75)(1 + j4)/(7 + j79)] A
+                </p>
+                <p class="substitution">= <b>74.5∠−70.29° A</b></p>
+                <p class="line-answer">定子线电流 <b>I₁L = 74.5 A</b></p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            两种工况使用相同的定子相电压。转子开路时励磁支路与定子阻抗串联；堵转时
+            R₂′/s = R₂′，励磁支路与转子支路并联。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

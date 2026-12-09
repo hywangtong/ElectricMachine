@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机：功率、损耗与等效电路</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/transformer-power-losses.css" />
+    <link rel="stylesheet" href="/induction-power-losses.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson power-lesson induction-power-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 功率与损耗</div>
+        <h1>异步电机：功率、损耗与等效电路</h1>
+        <p>
+          三相异步电动机 · 转子参数折算到定子侧。将鼠标移到左侧任一项，查看功率传递与损耗的对应位置。
+        </p>
+      </header>
+
+      <div class="power-layout induction-power-layout">
+        <dl class="power-list induction-power-list" aria-label="异步电动机各部分功率与损耗">
+          <div class="power-item input-power" tabindex="0">
+            <dt>输入功率 <span>三相定子输入</span></dt>
+            <dd>
+              P<sub>1</sub> = 3U<sub>1</sub>I<sub>1</sub> cos φ<sub>1</sub> =
+              √3U<sub>1L</sub>I<sub>1L</sub> cos φ<sub>1</sub>
+            </dd>
+          </div>
+          <div class="power-item stator-copper-loss" tabindex="0">
+            <dt>定子铜损耗 <span>定子电阻 R<sub>1</sub></span></dt>
+            <dd>
+              P<sub>Cu1</sub> = m<sub>1</sub>R<sub>1</sub>I<sub>1</sub><sup>2</sup> =
+              3R<sub>1</sub>I<sub>1</sub><sup>2</sup>
+            </dd>
+          </div>
+          <div class="power-item iron-loss" tabindex="0">
+            <dt>铁损耗 <span>励磁支路 · 转子铁耗忽略</span></dt>
+            <dd>
+              P<sub>Fe</sub> = m<sub>1</sub>R<sub>0</sub>I<sub>0</sub><sup>2</sup> =
+              3R<sub>0</sub>I<sub>0</sub><sup>2</sup>
+            </dd>
+          </div>
+          <div class="power-item electromagnetic-power" tabindex="0">
+            <dt>电磁功率 <span>经气隙传递到转子</span></dt>
+            <dd>
+              P<sub>e</sub> = P<sub>1</sub> − P<sub>Cu1</sub> − P<sub>Fe</sub> =
+              P<sub>Cu2</sub> + P<sub>m</sub>
+            </dd>
+            <dd>
+              = 3E<sub>2</sub>′I<sub>2</sub>′ cos φ<sub>2</sub> =
+              3(R<sub>2</sub>′/s)(I<sub>2</sub>′)<sup>2</sup>
+            </dd>
+          </div>
+          <div class="power-item rotor-copper-loss" tabindex="0">
+            <dt>转子铜损耗 <span>折算转子电阻 R<sub>2</sub>′</span></dt>
+            <dd>
+              P<sub>Cu2</sub> = m<sub>2</sub>R<sub>2</sub>I<sub>2</sub><sup>2</sup> =
+              3R<sub>2</sub>′(I<sub>2</sub>′)<sup>2</sup> = sP<sub>e</sub>
+            </dd>
+          </div>
+          <div class="power-item mechanical-power" tabindex="0">
+            <dt>机械功率 <span>电磁转换所得 · 尚未扣除空载损耗</span></dt>
+            <dd>P<sub>m</sub> = P<sub>e</sub> − P<sub>Cu2</sub> = (1 − s)P<sub>e</sub></dd>
+            <dd>
+              = 3[(1 − s)R<sub>2</sub>′/s](I<sub>2</sub>′)<sup>2</sup>
+            </dd>
+          </div>
+          <div class="power-item no-load-loss" tabindex="0">
+            <dt>空载损耗 <span>机械损耗 + 附加损耗</span></dt>
+            <dd>
+              P<sub>0</sub> = P<sub>me</sub> + P<sub>ad</sub>
+            </dd>
+          </div>
+          <div class="power-item output-power" tabindex="0">
+            <dt>输出功率 <span>转轴输出给机械负载</span></dt>
+            <dd>
+              P<sub>2</sub> = P<sub>m</sub> − P<sub>0</sub> = P<sub>e</sub> −
+              P<sub>Cu2</sub> − P<sub>0</sub>
+            </dd>
+            <dd class="power-balance">
+              = P<sub>1</sub> − P<sub>Cu1</sub> − P<sub>Fe</sub> − P<sub>Cu2</sub> −
+              P<sub>0</sub>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="power-diagrams induction-power-diagrams">
+          <section class="panel power-panel" aria-labelledby="induction-power-t-heading">
+            <h2 id="induction-power-t-heading">
+              T 形等效电路 <span>每相电路 · 电阻功率均按三相合计</span>
+            </h2>
+            <svg
+              viewBox="0 0 860 320"
+              role="img"
+              aria-labelledby="induction-power-t-heading induction-power-t-desc"
+            >
+              <desc id="induction-power-t-desc">
+                输入端为 P₁，R₁ 对应定子铜耗，R₀ 对应铁耗。折算转子电阻
+                R₂′ 对应转子铜耗，附加电阻 (1−s)R₂′/s
+                对应总机械功率；两者之和为电磁功率。
+              </desc>
+              <defs>
+                <path id="induction-power-resistor" d="M0 -10H56V10H0Z" />
+                <path
+                  id="induction-power-reactor"
+                  d="M0 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0"
+                />
+                <path id="induction-power-arrow" d="M-22 0H0m-6-5 6 5-6 5" />
+              </defs>
+              <g class="power-wires">
+                <path
+                  d="M210 86H262m56 0h144m56 0h62M704 229H64M390 86v43m0 56v7m0 28v9"
+                />
+                <path d="M64 86H154" data-power="input" />
+                <path
+                  d="M636 86h68v43m0 56v44"
+                  data-power="rotor-copper mechanical electromagnetic"
+                />
+                <use
+                  href="#induction-power-resistor"
+                  x="154"
+                  y="86"
+                  class="stator-copper-loss"
+                  data-power="stator-copper"
+                />
+                <use href="#induction-power-reactor" x="262" y="86" />
+                <use href="#induction-power-reactor" x="462" y="86" />
+                <use
+                  href="#induction-power-resistor"
+                  x="580"
+                  y="86"
+                  class="rotor-copper-loss"
+                  data-power="rotor-copper electromagnetic"
+                />
+                <use
+                  href="#induction-power-resistor"
+                  transform="translate(390 129) rotate(90)"
+                  class="iron-loss"
+                  data-power="iron"
+                />
+                <use
+                  href="#induction-power-reactor"
+                  transform="translate(390 192) rotate(90) scale(.5 1)"
+                />
+                <use
+                  href="#induction-power-resistor"
+                  transform="translate(704 129) rotate(90)"
+                  class="mechanical-power"
+                  data-power="mechanical electromagnetic"
+                />
+                <use href="#induction-power-arrow" x="124" y="86" data-power="input" />
+                <use
+                  href="#induction-power-arrow"
+                  transform="translate(674 86) rotate(180)"
+                  data-power="rotor-copper mechanical electromagnetic"
+                />
+                <use
+                  href="#induction-power-arrow"
+                  transform="translate(390 118) rotate(90)"
+                  data-power="iron"
+                />
+                <circle
+                  cx="64"
+                  cy="86"
+                  r="4"
+                  class="power-terminal"
+                  data-power="input"
+                />
+                <circle
+                  cx="64"
+                  cy="229"
+                  r="4"
+                  class="power-terminal"
+                  data-power="input"
+                />
+                <circle cx="390" cy="86" r="4" class="power-node" />
+                <circle cx="390" cy="229" r="4" class="power-node" />
+              </g>
+              <g class="power-symbols">
+                <text x="113" y="70" data-power="input">I₁</text>
+                <text x="182" y="70" data-power="stator-copper">R₁</text>
+                <text x="290" y="70">jX₁</text>
+                <text x="490" y="70">jX₂′</text>
+                <text x="608" y="70" data-power="rotor-copper electromagnetic">R₂′</text>
+                <text
+                  x="664"
+                  y="70"
+                  data-power="rotor-copper mechanical electromagnetic"
+                >
+                  I₂′
+                </text>
+                <text x="64" y="137" data-power="input">U₁</text>
+                <text x="367" y="120" data-power="iron">I₀</text>
+                <text x="357" y="165" data-power="iron">R₀</text>
+                <text x="356" y="211">jX₀</text>
+                <text
+                  class="mechanical-power"
+                  x="735"
+                  y="126"
+                  text-anchor="start"
+                  data-power="mechanical electromagnetic"
+                >
+                  (1 − s)R₂′
+                </text>
+                <text
+                  class="mechanical-power"
+                  x="787"
+                  y="166"
+                  data-power="mechanical electromagnetic"
+                >
+                  s
+                </text>
+              </g>
+              <path
+                class="power-fraction mechanical-power"
+                d="M735 136H839"
+                data-power="mechanical electromagnetic"
+              />
+              <g class="power-callout input-power" data-power="input">
+                <path d="M64 149v12" />
+                <text x="64" y="185">P₁ 输入</text>
+              </g>
+              <g class="power-callout stator-copper-loss" data-power="stator-copper">
+                <path d="M182 96v14" />
+                <text x="182" y="135">定子铜耗</text>
+                <text x="182" y="161">3R₁I₁²</text>
+              </g>
+              <g
+                class="power-callout rotor-copper-loss"
+                data-power="rotor-copper electromagnetic"
+              >
+                <path d="M608 96v14" />
+                <text x="608" y="135">转子铜耗</text>
+                <text x="608" y="161">3R₂′(I₂′)² = sPₑ</text>
+              </g>
+              <g class="power-callout iron-loss" data-power="iron">
+                <path d="M400 156h21" />
+                <text x="476" y="164">
+                  P
+                  <tspan baseline-shift="sub" font-size="14">Fe</tspan>
+                  铁耗
+                </text>
+              </g>
+              <g
+                class="power-callout mechanical-power"
+                data-power="mechanical electromagnetic"
+              >
+                <path d="M694 181h-17v24h-9" />
+                <text x="603" y="197">Pₘ 机械功率</text>
+                <text x="603" y="222">(1 − s)Pₑ</text>
+              </g>
+              <g class="power-callout electromagnetic-power" data-power="electromagnetic">
+                <path d="M580 244v13h124v-13m-62 13v9" />
+                <text x="642" y="294">Pₑ 电磁功率 = 转子铜耗 + 机械功率</text>
+              </g>
+            </svg>
+          </section>
+
+          <section class="panel power-panel" aria-labelledby="induction-shaft-heading">
+            <h2 id="induction-shaft-heading">
+              从机械功率到轴端输出 <span>空载损耗不包含在上述电阻中</span>
+            </h2>
+            <svg
+              viewBox="0 0 800 150"
+              role="img"
+              aria-labelledby="induction-shaft-heading induction-shaft-desc"
+            >
+              <desc id="induction-shaft-desc">
+                总机械功率 Pₘ 扣除空载损耗 P₀，得到轴端输出功率 P₂。
+                空载损耗为机械损耗 P_me 与附加损耗 P_ad 之和。
+              </desc>
+              <g
+                class="power-callout shaft-box mechanical-power"
+                data-power="mechanical"
+              >
+                <rect x="50" y="26" width="180" height="62" rx="10" />
+                <text x="140" y="52">Pₘ 机械功率</text>
+                <text class="shaft-formula" x="140" y="77">(1 − s)Pₑ</text>
+                <path d="M230 57H384m-7-6 7 6-7 6" />
+              </g>
+              <g class="power-callout shaft-box output-power" data-power="output">
+                <path d="M416 57H570m-7-6 7 6-7 6" />
+                <rect x="570" y="26" width="180" height="62" rx="10" />
+                <text x="660" y="52">P₂ 输出功率</text>
+                <text class="shaft-formula" x="660" y="77">Pₘ − P₀</text>
+              </g>
+              <g class="power-callout shaft-box no-load-loss" data-power="no-load">
+                <circle cx="400" cy="57" r="13" />
+                <text x="400" y="64">−</text>
+                <path d="M400 70V91m-6-7 6 7 6-7" />
+                <rect x="310" y="94" width="180" height="48" rx="9" />
+                <text x="400" y="114">P₀ 空载损耗</text>
+                <text class="shaft-formula" x="400" y="134">
+                  P₀ = P<tspan baseline-shift="sub" font-size="13">me</tspan> +
+                  P<tspan baseline-shift="sub" font-size="13">ad</tspan>
+                </text>
+              </g>
+            </svg>
+          </section>
+        </div>
+      </div>
+
+      <footer class="power-footer induction-power-footer">
+        <span>
+          三相对称运行：m<sub>1</sub> = m<sub>2</sub> = 3；U<sub>1</sub>、I<sub>1</sub>
+          为相值，U<sub>1L</sub>、I<sub>1L</sub> 为线值。
+        </span>
+        <span>理想电抗不消耗有功功率；公式中的电流均为有效值。</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>负载突然减小：异步电动机怎样重新稳定？</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-load-step-stability.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-load-step-stability.js" type="module"></script>
+  </head>
+  <body>
+    <main class="lesson load-step-lesson" data-stage="1">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 负载扰动与自稳定</div>
+        <h1>负载突然减小，电机怎样重新稳定？</h1>
+        <p>盯住槽隙里的相对运动，再看六个物理量如何共同回到平衡。</p>
+      </header>
+
+      <section class="demo-controls" aria-label="两阶段负载扰动演示">
+        <div class="stage-buttons" role="group" aria-label="演示阶段">
+          <button id="steady-button" type="button" aria-pressed="true">
+            <span>阶段 1</span>稳态运行
+          </button>
+          <button
+            id="step-button"
+            class="primary-action"
+            type="button"
+            aria-pressed="false"
+          >
+            <span>阶段 2</span><b id="step-button-label">负载突减</b>
+          </button>
+        </div>
+        <div class="load-command">
+          <span>负载转矩 T<sub>L</sub></span>
+          <strong>100 → 40 N·m</strong>
+        </div>
+        <p id="stage-explanation" aria-live="polite">
+          阶段 1｜电磁力与负载力平衡，转子以 2900 r/min 匀速运行。
+        </p>
+        <button
+          id="motion-button"
+          class="motion-button"
+          type="button"
+          aria-pressed="false"
+        >
+          暂停动画
+        </button>
+      </section>
+
+      <div class="load-step-layout">
+        <section class="panel motor-panel" aria-labelledby="motor-heading">
+          <h2 id="motor-heading">
+            <span>01 · 同步磁场 N 极随动视角</span>
+            <output id="speed-value">n = 2900 r/min</output>
+          </h2>
+          <svg
+            id="load-step-motor"
+            viewBox="0 0 640 324"
+            role="img"
+            aria-label="弧形定子在外、鼠笼转子在内的局部剖面。观察者随同步速磁场的N极旋转，因此N极固定，定子绕组以同步速度反向转动，转子导条仅以滑差速度反向转动；一根金色导条用于跟踪转子。"
+          >
+            <defs>
+              <linearGradient id="slot-steel" x2="0" y2="1">
+                <stop stop-color="#e7efea" />
+                <stop offset="1" stop-color="#b7c9bf" />
+              </linearGradient>
+              <linearGradient id="rotor-steel" x2="0" y2="1">
+                <stop stop-color="#d4dfd7" />
+                <stop offset="1" stop-color="#91aa9c" />
+              </linearGradient>
+              <linearGradient id="copper" x2="1" y2="0">
+                <stop stop-color="#8d5637" />
+                <stop offset=".45" stop-color="#e2ae77" />
+                <stop offset="1" stop-color="#9f633f" />
+              </linearGradient>
+              <marker
+                id="field-direction-arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="#168c96" />
+              </marker>
+              <clipPath id="stator-sector-clip">
+                <path id="stator-clip-path" />
+              </clipPath>
+              <clipPath id="rotor-sector-clip">
+                <path id="rotor-clip-path" />
+              </clipPath>
+            </defs>
+            <path id="stator-iron" fill="url(#slot-steel)" />
+            <g clip-path="url(#stator-sector-clip)">
+              <g id="stator-track"></g>
+            </g>
+            <path id="stator-outline" class="machine-outline" />
+            <path id="rotor-iron" fill="url(#rotor-steel)" />
+            <g clip-path="url(#rotor-sector-clip)">
+              <g id="rotor-track"></g>
+            </g>
+            <path id="rotor-outline" class="machine-outline" />
+            <circle class="shaft-opening" cx="320" cy="310" r="67" />
+            <g id="fixed-field"></g>
+            <text class="fixed-part-label" x="14" y="16">
+              定子槽与绕组 · 相对 N 极以 −n₀ 运动
+            </text>
+            <text class="airgap-label" x="626" y="18" text-anchor="end">
+              N 极固定在画面中
+            </text>
+            <text class="rotor-part-label" x="320" y="292" text-anchor="middle">
+              鼠笼转子 · 相对 N 极以 −(n₀ − n) 运动
+            </text>
+            <g class="motion-legend">
+              <path d="M22 310H58" marker-end="url(#field-direction-arrow)" />
+              <text x="66" y="314">相对运动方向</text>
+              <rect x="503" y="304" width="10" height="12" rx="2" />
+              <text x="521" y="314">金色导条：n</text>
+            </g>
+          </svg>
+
+          <div class="slip-speed" aria-label="磁场与转子的相对速度">
+            <div>
+              <span>滑差就是“跟不上”的速度</span>
+              <strong>Δn = n₀ − n</strong>
+            </div>
+            <output id="relative-speed-value">100 r/min</output>
+            <span id="relative-speed-trend">磁场比转子快</span>
+          </div>
+          <div class="mechanical-equation">
+            <span>F = T / r　·　r = 0.10 m</span>
+            <strong id="acceleration-status">Fₑ = F_L · 匀速运行</strong>
+          </div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel scope-panel" aria-labelledby="scope-heading">
+            <h2 id="scope-heading">
+              <span>02 · 六通道示波器</span>
+              <small
+                ><i></i><b id="scope-status">持续示波</b> · 最近 8 s
+                滚动窗口</small
+              >
+            </h2>
+            <div class="scope-grid">
+              <article
+                class="scope-channel"
+                data-key="slip"
+                style="--channel: #69d7df"
+              >
+                <header>
+                  <span>滑差 s</span
+                  ><output id="scope-slip-value">3.33%</output>
+                </header>
+                <svg viewBox="0 0 232 50" role="img" aria-label="滑差实时曲线">
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-slip" class="scope-reference" />
+                  <path id="trace-slip" class="scope-trace" />
+                  <circle id="dot-slip" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+              <article
+                class="scope-channel"
+                data-key="electromagneticForce"
+                style="--channel: #7ce0ae"
+              >
+                <header>
+                  <span>电磁力 Fₑ</span
+                  ><output id="scope-force-value">1000 N</output>
+                </header>
+                <svg
+                  viewBox="0 0 232 50"
+                  role="img"
+                  aria-label="电磁力实时曲线"
+                >
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-force" class="scope-reference" />
+                  <path id="trace-force" class="scope-trace" />
+                  <circle id="dot-force" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+              <article
+                class="scope-channel"
+                data-key="loadForce"
+                style="--channel: #f2b66d"
+              >
+                <header>
+                  <span>负载力 F_L</span
+                  ><output id="scope-load-value">1000 N</output>
+                </header>
+                <svg
+                  viewBox="0 0 232 50"
+                  role="img"
+                  aria-label="负载力实时曲线"
+                >
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-load" class="scope-reference" />
+                  <path id="trace-load" class="scope-trace" />
+                  <circle id="dot-load" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+              <article
+                class="scope-channel"
+                data-key="mechanicalPower"
+                style="--channel: #c7a1f4"
+              >
+                <header>
+                  <span>总机械功率 Pₘ</span
+                  ><output id="scope-power-value">30.37 kW</output>
+                </header>
+                <svg
+                  viewBox="0 0 232 50"
+                  role="img"
+                  aria-label="总机械功率实时曲线"
+                >
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-power" class="scope-reference" />
+                  <path id="trace-power" class="scope-trace" />
+                  <circle id="dot-power" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+              <article
+                class="scope-channel"
+                data-key="rotorEmf"
+                style="--channel: #f3db75"
+              >
+                <header>
+                  <span>转子电动势 E₂s</span
+                  ><output id="scope-emf-value">4.89 V</output>
+                </header>
+                <svg
+                  viewBox="0 0 232 50"
+                  role="img"
+                  aria-label="实际转子电动势实时曲线"
+                >
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-emf" class="scope-reference" />
+                  <path id="trace-emf" class="scope-trace" />
+                  <circle id="dot-emf" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+              <article
+                class="scope-channel"
+                data-key="rotorCurrent"
+                style="--channel: #ef91a5"
+              >
+                <header>
+                  <span>转子电流 I₂s</span
+                  ><output id="scope-current-value">59.08 A</output>
+                </header>
+                <svg
+                  viewBox="0 0 232 50"
+                  role="img"
+                  aria-label="实际转子电流实时曲线"
+                >
+                  <path
+                    class="scope-grid-lines"
+                    d="M0 12.5H232M0 25H232M0 37.5H232M58 0V50M116 0V50M174 0V50"
+                  />
+                  <path id="reference-current" class="scope-reference" />
+                  <path id="trace-current" class="scope-trace" />
+                  <circle id="dot-current" class="scope-dot" r="2.8" />
+                </svg>
+              </article>
+            </div>
+            <div class="scope-axis">
+              <span>虚线：原稳态</span
+              ><span id="scope-clock">最近 8 s · t = 0.0 s</span>
+            </div>
+          </section>
+
+          <section
+            class="panel circuit-panel"
+            aria-labelledby="circuit-heading"
+          >
+            <h2 id="circuit-heading">
+              <span>03 · T 形等效电路</span><small>每相 · 折算到定子侧</small>
+            </h2>
+            <svg
+              viewBox="0 0 800 218"
+              role="img"
+              aria-label="与教材图1一致的T形等效电路：输入电压U1，定子电阻R1与漏抗jX1串联；励磁电阻R0与电抗jX0串联后跨接在公共节点与下端导线之间；转子漏抗jX2′、电阻R2′及竖直的机械功率等效电阻(1-s)R2′/s串联。I1向右、I0向下、I2′向左，E1等于E2′的参考极性为上负下正。"
+            >
+              <defs>
+                <marker
+                  id="step-current-arrow"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto"
+                >
+                  <path d="M0 0L8 4L0 8Z" fill="#b54845" />
+                </marker>
+              </defs>
+              <g class="circuit-wire">
+                <path
+                  d="M60 50H125M173 50H215M287 50H380M452 50H500M548 50H705V105M705 165V200H60V50"
+                />
+                <rect x="125" y="42" width="48" height="16" />
+                <path
+                  d="M215 50a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+                />
+                <path
+                  d="M380 50a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+                />
+                <rect x="500" y="42" width="48" height="16" />
+                <path d="M330 50V82M330 118V126M330 198V200" />
+                <rect x="322" y="82" width="16" height="36" />
+                <g transform="translate(330 126) rotate(90)">
+                  <path
+                    d="M0 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0a9 13 0 0 1 18 0"
+                  />
+                </g>
+                <rect
+                  id="step-load-resistor"
+                  x="697"
+                  y="105"
+                  width="16"
+                  height="60"
+                />
+                <circle class="terminal" cx="60" cy="50" r="4" />
+                <circle class="terminal" cx="60" cy="200" r="4" />
+                <circle class="junction" cx="330" cy="50" r="3.5" />
+              </g>
+              <g class="circuit-symbols">
+                <text x="149" y="83">R₁</text>
+                <text x="251" y="83">jX₁</text>
+                <text x="416" y="83">jX₂′</text>
+                <text x="524" y="83">R₂′</text>
+                <text x="307" y="105" text-anchor="end">R₀</text>
+                <text x="307" y="169" text-anchor="end">jX₀</text>
+                <text x="35" y="135">U̇₁</text>
+                <text x="74" y="61">+</text>
+                <text x="74" y="198">−</text>
+                <text x="348" y="93">−</text>
+                <text x="348" y="195">+</text>
+                <text class="referred-emf" x="360" y="151">Ė₁ = Ė₂′</text>
+              </g>
+              <g class="circuit-currents">
+                <path d="M80 50H112" />
+                <path d="M345 57V76" />
+                <path d="M664 50H625" />
+                <text x="94" y="28">İ₁</text>
+                <text x="363" y="72">İ₀</text>
+                <text x="644" y="28">İ₂′</text>
+              </g>
+              <g class="load-resistor-label">
+                <text x="746" y="113" text-anchor="middle">1 − s</text>
+                <path d="M724 121H768" />
+                <text x="746" y="140" text-anchor="middle">s</text>
+                <text x="746" y="164" text-anchor="middle">× R₂′</text>
+              </g>
+              <text
+                class="circuit-caption"
+                x="570"
+                y="213"
+                text-anchor="middle"
+              >
+                机械功率等效电阻 · 随 s 减小而增大
+              </text>
+            </svg>
+            <div class="resistance-strip">
+              <span
+                >Rₘ = <span class="fraction-inline">(1 − s) / s</span> ·
+                R₂′</span
+              >
+              <output id="resistance-value">11.60 Ω</output>
+              <strong id="resistance-trend">原稳态</strong>
+              <small>E₂s = sE₂ · I₂s 为实际转子量</small>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="stage-guide" aria-label="两阶段自稳定说明">
+        <article data-guide-stage="1" class="active">
+          <b>① 稳态运行</b><span>Fₑ = F_L</span>
+          <p>转矩平衡，n、s 与各电磁量保持不变。</p>
+        </article>
+        <article data-guide-stage="2">
+          <b>② 负载突减 → 自动反馈 → 新稳态</b>
+          <p>
+            <span>F_L ↓</span> → Fₑ &gt; F_L → <span>n ↑</span> →
+            <span>s ↓</span> → E₂s ↓、I₂s ↓、Pₘ ↓ → <span>Fₑ ↓</span> → Fₑ = F_L
+          </p>
+        </article>
+      </section>
+
+      <footer>
+        忽略空载转矩，T₂ ≈ T；示波器中的力为半径 r 处的切向力，Pₘ = (1 −
+        s)Pₑ。电磁量按准稳态计算，机械过渡慢放 24×。
+      </footer>
+    </main>
+  </body>
+</html>

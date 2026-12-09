@@ -1,0 +1,393 @@
+.induction-flow-page {
+  grid-template-rows: 78px minmax(0, 1fr) 28px;
+}
+
+.induction-flow-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(460px, 0.95fr);
+  gap: 18px;
+}
+
+.flow-column,
+.flow-side {
+  min-height: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.flow-column {
+  grid-template-rows: minmax(0, 1fr) 158px;
+}
+
+.flow-side {
+  grid-template-rows: minmax(0, 1fr) 228px;
+}
+
+.flow-panel,
+.circuit-panel,
+.loss-ledger,
+.stage-equations > section {
+  min-height: 0;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(23 59 59 / 4%);
+}
+
+.flow-panel,
+.circuit-panel {
+  padding: 13px 16px 10px;
+  display: grid;
+  grid-template-rows: 30px minmax(0, 1fr);
+}
+
+.flow-panel h2,
+.circuit-panel h2,
+.loss-ledger h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.flow-panel h2 > span,
+.circuit-panel h2 > span {
+  flex: none;
+  color: #607e74;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.circuit-panel h2 > span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #39796f;
+  background: #edf5f0;
+  font-size: 12px;
+}
+
+.flow-panel svg,
+.circuit-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flow-panel text {
+  fill: #173b3b;
+  text-anchor: middle;
+}
+
+.power-area {
+  opacity: 0.68;
+}
+
+.input-area {
+  fill: #e0eee4;
+}
+
+.electromagnetic-area {
+  fill: #d2eeea;
+}
+
+.mechanical-area {
+  fill: #f5e8bd;
+}
+
+.output-area {
+  fill: #dce9fb;
+}
+
+.flow-rail {
+  fill: none;
+  stroke: #173b3b;
+  stroke-width: 3;
+}
+
+.power-measure {
+  stroke: rgb(255 255 255 / 45%);
+  stroke-width: 1;
+}
+
+.input-measure {
+  fill: #458657;
+}
+
+.electromagnetic-measure {
+  fill: #278f85;
+}
+
+.mechanical-measure {
+  fill: #b28a35;
+}
+
+.output-measure {
+  fill: #477ec6;
+}
+
+.power-name,
+.loss-name,
+.stage-equations p,
+.loss-ledger p {
+  font-family: 'Cambria Math', Cambria, 'Times New Roman', serif;
+  font-weight: 700;
+}
+
+.power-name {
+  font-size: 38px;
+}
+
+.subscript {
+  font-size: 65%;
+}
+
+.electromagnetic-ink {
+  fill: #26786b !important;
+}
+
+.mechanical-ink {
+  fill: #956e2f !important;
+}
+
+.output-ink {
+  fill: #325f9d !important;
+}
+
+.power-caption {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.power-detail {
+  fill: #55736d !important;
+  font-size: 15px;
+}
+
+.flow-loss {
+  fill: none;
+  stroke: #b45309;
+  stroke-width: 3;
+}
+
+.loss-name {
+  fill: #a35420 !important;
+  font-size: 27px;
+}
+
+.loss-caption {
+  fill: #8a5b2d !important;
+  font-size: 16px;
+}
+
+.stage-equations {
+  display: grid;
+  grid-template-columns: 1fr 0.94fr 0.94fr;
+  gap: 10px;
+}
+
+.stage-equations > section {
+  position: relative;
+  padding: 13px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.stage-equations > section::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #80b5a5;
+}
+
+.stage-equations > section:nth-child(2)::before {
+  background: #c5a457;
+}
+
+.stage-equations > section:nth-child(3)::before {
+  background: #6d96ca;
+}
+
+.stage-equations h3 {
+  margin: 0 0 3px;
+  color: #55736d;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stage-equations h3 span,
+.loss-ledger h2 span {
+  margin-right: 7px;
+  color: #7e9f91;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.stage-equations p {
+  font-size: 20px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.stage-equations small {
+  color: #607e74;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.circuit-wires {
+  fill: none;
+  stroke: #385b55;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-wires circle {
+  fill: #385b55;
+  stroke: none;
+}
+
+.circuit-wires .stator-resistor,
+.circuit-wires .rotor-resistor {
+  fill: #fff5df;
+  stroke: #a35420;
+}
+
+.circuit-wires .iron-resistor {
+  fill: #fff5df;
+  stroke: #99702d;
+}
+
+.circuit-wires .load-resistor {
+  fill: #fff8e9;
+  stroke: #99702d;
+}
+
+.circuit-labels,
+.circuit-callouts {
+  font-family: 'Cambria Math', Cambria, 'Times New Roman', serif;
+  font-size: 17px;
+}
+
+.circuit-labels text:not([text-anchor]) {
+  text-anchor: middle;
+}
+
+.circuit-callouts {
+  fill: #8a5b2d;
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.circuit-callouts path,
+.circuit-fraction {
+  fill: none;
+  stroke: #99702d;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-callouts .electromagnetic-bracket {
+  stroke: #278f85;
+  stroke-width: 2;
+}
+
+.circuit-callouts .electromagnetic-total {
+  fill: #26786b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.loss-ledger {
+  padding: 14px 18px;
+  display: grid;
+  grid-template-rows: 28px minmax(0, 1fr) 82px;
+  gap: 8px;
+  border-color: #e1cfa4;
+  background: #fffaf0;
+}
+
+.loss-ledger h2 {
+  justify-content: flex-start;
+  font-size: 19px;
+}
+
+.ledger-row {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border-bottom: 1px solid #eadfc6;
+}
+
+.ledger-row h3 {
+  margin: 0;
+  color: #78633c;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.loss-ledger p {
+  color: #765525;
+  font-size: 21px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.efficiency-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(105deg, #39796f, #2f6a62);
+  box-shadow: 0 3px 8px rgb(47 106 98 / 14%);
+}
+
+.efficiency-row > span {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.efficiency-row p {
+  color: #fff;
+  font-size: 27px;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 4px;
+  line-height: 1;
+  text-align: center;
+}
+
+.fraction > span {
+  padding: 1px 6px;
+}
+
+.fraction > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+}
+
+.flow-footer {
+  align-self: center;
+  color: #55736d;
+  font-size: 14px;
+  text-align: center;
+}

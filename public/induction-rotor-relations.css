@@ -1,0 +1,225 @@
+.relations-lesson {
+  grid-template-rows: 78px minmax(0, 1fr) 24px;
+}
+.relations-layout {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  gap: 18px;
+  min-height: 0;
+}
+.motion-panel {
+  padding: 16px;
+  display: grid;
+  grid-template-rows: 30px 25px minmax(0, 1fr) 36px 28px 110px 20px;
+  gap: 5px;
+  min-height: 0;
+}
+.panel-heading,
+.wave-heading,
+.control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.relations-lesson h2 {
+  font-size: 21px;
+}
+.relations-lesson button {
+  border: 1px solid #c7d7cf;
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: #f6f9f3;
+  color: #286b5f;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.relations-lesson button:hover,
+.relations-lesson button[aria-pressed='true'] {
+  background: #e1eee4;
+  border-color: #287e70;
+}
+.relations-lesson :focus-visible {
+  outline: 3px solid #ba6c32;
+  outline-offset: 3px;
+}
+.legend {
+  display: flex;
+  gap: 28px;
+  font-size: 17px;
+}
+.field-key {
+  color: #287e70;
+}
+.rotor-key {
+  color: #b7672c;
+}
+#motor-views {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.view-caption {
+  fill: #224c43;
+  text-anchor: middle;
+  font-size: 22px;
+  font-weight: 700;
+}
+.view-note {
+  fill: #62786f;
+  text-anchor: middle;
+  font-size: 17px;
+}
+.speed-comparison {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-radius: 8px;
+  background: #f2f5ee;
+  font-size: 15px;
+}
+.speed-comparison b {
+  font-variant-numeric: tabular-nums;
+  color: #287e70;
+}
+.wave-heading span {
+  color: #9b5a2e;
+  font-size: 16px;
+}
+#emf-wave {
+  width: 100%;
+  height: 110px;
+}
+.wave-grid {
+  stroke: #d9e1d8;
+  stroke-width: 1;
+  fill: none;
+}
+.axis-label {
+  fill: #6c7e75;
+  font-size: 14px;
+}
+#wave-path {
+  stroke: #b7672c;
+  stroke-width: 2.5;
+  fill: none;
+}
+#wave-dot {
+  fill: #b7672c;
+}
+.figure-note {
+  font-size: 14px;
+  color: #6c7e75;
+}
+.relations-panel {
+  display: grid;
+  grid-template-rows: 171px minmax(0, 1fr) 83px;
+  gap: 12px;
+  min-height: 0;
+}
+.control-card {
+  padding: 14px 18px;
+}
+.control-heading label {
+  font-size: 22px;
+  font-weight: 700;
+}
+.control-heading output {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ac602b;
+  font-variant-numeric: tabular-nums;
+}
+#rotor-speed {
+  display: block;
+  width: 100%;
+  margin: 12px 0 2px;
+  height: 20px;
+  accent-color: #b7672c;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #657b70;
+}
+.presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.presets button {
+  padding: 4px 10px;
+  font-size: 15px;
+}
+.slip-formula {
+  margin-top: 3px;
+  font-family: 'Cambria Math', serif;
+  font-size: 25px;
+}
+.slip-formula strong {
+  color: #ac602b;
+}
+.formula-chain {
+  padding: 12px 18px;
+}
+.math {
+  font-family: 'Cambria Math', 'Microsoft YaHei', serif;
+  font-size: 25px;
+}
+.formula-chain > .math {
+  margin-top: 8px;
+}
+.emphasis {
+  color: #287e70;
+  font-weight: 700;
+}
+.readings {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.2fr;
+  margin-top: 8px;
+  padding: 8px 0;
+  border-block: 1px solid #e1e6dc;
+}
+.readings > div {
+  display: grid;
+  gap: 5px;
+}
+.readings span {
+  font-size: 17px;
+}
+.readings strong {
+  color: #a9612e;
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+}
+.readings small {
+  font-size: 12px;
+  color: #6c7e75;
+}
+.definition {
+  font-size: 22px;
+  line-height: 1.25;
+}
+.state-note {
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: #e8f1e8;
+  border-left: 4px solid #287e70;
+}
+.state-note strong {
+  font-size: 20px;
+}
+.state-note p {
+  font-size: 16px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.model-note {
+  color: #657b70;
+  font-size: 15px;
+  align-self: center;
+}

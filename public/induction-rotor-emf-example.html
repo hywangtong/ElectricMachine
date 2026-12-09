@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.5.1：转子电动势与频率计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rotor-emf-example.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page induction-rating-example nameplate-example rotor-emf-example"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 转子电磁关系 · 课堂例题</div>
+        <h1>例 3.5.1 · 转子电动势与频率计算</h1>
+        <p>先求转差率，再由静止时的每相电动势推算额定运行时的转子量。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.5.1</span><small>WOUND-ROTOR MOTOR</small>
+          </header>
+          <h2 id="question-title">
+            某绕线型三相异步电动机，转子绕组星形（Y）联结。
+          </h2>
+          <dl class="given-grid" aria-label="题目已知数据">
+            <div>
+              <dt>额定转速</dt>
+              <dd>n<sub>N</sub> = 2 880 r/min</dd>
+            </div>
+            <div>
+              <dt>额定频率</dt>
+              <dd>f<sub>N</sub> = 50 Hz</dd>
+            </div>
+            <div>
+              <dt>转子开路额定线电压</dt>
+              <dd>U<sub>2N</sub> = 254 V</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>额定状态下运行时，转子每相绕组的电动势 E<sub>2s</sub>。</li>
+              <li>额定状态下的转子频率 f<sub>2</sub>。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="rotor-emf-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="rotor-emf-solution"
+          aria-label="例 3.5.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span><small>转差率 · Y 联结 · 转子频率</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>由额定转速判断同步转速，求额定转差率</h2>
+                <p>n<sub>0</sub> = 3 000 r/min（p = 1）</p>
+                <p class="substitution">
+                  s<sub>N</sub> = (n<sub>0</sub> − n<sub>N</sub>) / n<sub
+                    >0</sub
+                  >
+                </p>
+                <p class="substitution">
+                  = (3 000 − 2 880) / 3 000 = <b>0.04</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>转子静止、开路时：Y 联结的相电压等于每相电动势</h2>
+                <p>E<sub>2</sub> = U<sub>2N</sub> / √3</p>
+                <p class="substitution">= 254 / 1.732 ≈ <b>146.65 V</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>额定运行时的转子每相电动势</h2>
+                <p>E<sub>2s</sub> = s<sub>N</sub>E<sub>2</sub></p>
+                <p class="substitution">≈ 0.04 × 146.65 V ≈ <b>5.87 V</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">04</span>
+              <div>
+                <h2>额定运行时的转子频率（f₁ = f<sub>N</sub>）</h2>
+                <p>f<sub>2</sub> = s<sub>N</sub>f<sub>1</sub></p>
+                <p class="substitution">= 0.04 × 50 Hz = <b>2 Hz</b></p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            E<sub>2</sub> 表示转子静止时的每相电动势，即前页的
+            E<sub>20</sub>；U<sub>2N</sub> 为线电压，须先除以 √3 换算为相电压。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

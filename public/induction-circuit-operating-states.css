@@ -1,0 +1,304 @@
+.states-lesson {
+  grid-template-rows: 70px 98px minmax(0, 1fr) 70px 18px;
+  gap: 8px;
+}
+.controls {
+  padding: 10px 16px;
+  background: #edf4ed;
+  border: 1px solid #c8d9d4;
+  border-radius: 12px;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: 215px 1fr 110px;
+  align-items: center;
+  gap: 18px;
+}
+.slider-row label {
+  font-size: 20px;
+  font-weight: 700;
+}
+output {
+  margin-left: 10px;
+  color: #b16c2b;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  width: 100%;
+  accent-color: #287e70;
+  cursor: pointer;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #688376;
+}
+button {
+  border: 1px solid #b9cfc2;
+  border-radius: 7px;
+  background: #fffdf7;
+  color: #315f51;
+  padding: 7px 13px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover {
+  background: #ddece2;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #bd7b31;
+  outline-offset: 3px;
+}
+button[aria-pressed='true'] {
+  background: #286c5d;
+  border-color: #286c5d;
+  color: white;
+}
+.presets {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.states-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+}
+.circuit-card,
+.motor-card {
+  min-height: 0;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  background: #fffefa;
+  padding: 13px 16px;
+}
+.circuit-card {
+  display: grid;
+  grid-template-rows: 25px 162px 42px minmax(0, 1fr) 18px;
+  gap: 5px;
+}
+.motor-card {
+  display: grid;
+  grid-template-rows: 25px 213px 35px 1fr;
+  gap: 5px;
+}
+.states-layout h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #839d8d;
+  font-size: 16px;
+}
+.states-layout h2 span {
+  font-size: 21px;
+  color: #234f42;
+}
+.states-layout h2 small {
+  margin-left: auto;
+  color: #738a7b;
+  font-size: 13px;
+  font-weight: 400;
+}
+.circuit-card > svg {
+  width: 100%;
+  height: 162px;
+}
+.wire {
+  fill: #fffefa;
+  stroke: #294e49;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.wire path {
+  fill: none;
+}
+.symbols {
+  fill: #294e49;
+  text-anchor: middle;
+  font:
+    24px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.currents {
+  fill: #b54845;
+  font-size: 22px;
+  text-anchor: middle;
+}
+.currents path {
+  stroke: #b54845;
+  stroke-width: 2;
+  marker-end: url(#current-arrow);
+}
+#load-resistor {
+  fill: #faebc9;
+  stroke: #a17a36;
+  stroke-width: 3;
+}
+.negative #load-resistor {
+  fill: #f4dcd7;
+  stroke: #ac554a;
+}
+#load-short,
+#load-open {
+  fill: #fffefa;
+  stroke: #a17a36;
+  stroke-width: 3;
+}
+[hidden] {
+  display: none !important;
+}
+.rm-label {
+  fill: #a17a36;
+  font-size: 26px;
+  text-anchor: middle;
+}
+.circuit-caption {
+  fill: #637e70;
+  font-size: 16px;
+  text-anchor: middle;
+}
+.resistance-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 13px;
+  background: #f7f0df;
+  border-radius: 8px;
+  font:
+    23px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.resistance-readout strong {
+  color: #9a6a2c;
+  font-size: 22px;
+}
+.state-explanation {
+  padding: 8px 12px;
+  background: #eff6ef;
+  border-left: 4px solid #438775;
+  border-radius: 5px;
+}
+.state-explanation h3 {
+  margin: 0 0 3px;
+  font-size: 20px;
+}
+.state-explanation p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+#energy-flow {
+  margin-top: 3px;
+  color: #2c7b68;
+  font-size: 17px;
+  font-weight: 700;
+}
+.reference-note {
+  font-size: 12px;
+  color: #7b8e81;
+}
+.motor-body {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+}
+.motor-body svg {
+  height: 213px;
+  width: 100%;
+}
+.speed-readouts p {
+  margin: 0 0 13px;
+  font-size: 16px;
+  color: #607a6d;
+}
+.speed-readouts strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.speed-readouts .field-key {
+  color: #287e70;
+}
+.speed-readouts .rotor-key {
+  color: #b7672c;
+}
+.speed-readouts .rotation-note {
+  font-size: 14px;
+  margin: 0;
+}
+.motion-caption {
+  border-top: 1px solid #dbe4d9;
+  padding-top: 8px;
+  font-size: 22px;
+  color: #286c5d;
+}
+.motion-caption span {
+  float: right;
+  font-size: 13px;
+  line-height: 26px;
+  color: #738a7b;
+}
+.power-equations {
+  padding: 9px 12px;
+  background: #f0f5ee;
+  border-radius: 8px;
+}
+.power-equations strong {
+  font-size: 24px;
+  font-family: 'Cambria Math', 'Microsoft YaHei', sans-serif;
+  font-weight: 500;
+}
+.power-equations p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #607a6d;
+}
+.takeaways {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1.12fr;
+  gap: 20px;
+  border-top: 1px solid #cedccf;
+  padding: 10px 3px 0;
+}
+.takeaways p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.takeaways b {
+  color: #286c5d;
+}
+.states-lesson footer {
+  font-size: 13px;
+  color: #718678;
+}
+
+.ticks {
+  position: relative;
+  height: 15px;
+}
+.ticks span {
+  position: absolute;
+  white-space: nowrap;
+}
+.ticks span:nth-child(1) {
+  left: 0;
+}
+.ticks span:nth-child(2) {
+  left: 20%;
+  transform: translateX(-50%);
+}
+.ticks span:nth-child(3) {
+  left: 60%;
+  transform: translateX(-50%);
+}
+.ticks span:nth-child(4) {
+  right: 0;
+}

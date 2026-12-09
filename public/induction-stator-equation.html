@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>定子与转子的电动势平衡方程</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-stator-equation.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson equation-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 每相电路与电压平衡</div>
+        <h1>定子与转子的电动势平衡方程</h1>
+        <p>
+          同一主磁通耦合两侧：定子接电源，转子短路；并列写出每相电动势平衡。
+        </p>
+      </header>
+
+      <div class="equation-layout">
+        <section class="circuit-panel">
+          <h2><span class="number">01</span> 每相耦合电路 · 未折算</h2>
+          <svg
+            viewBox="0 0 730 330"
+            role="img"
+            aria-labelledby="circuit-title circuit-desc"
+          >
+            <title id="circuit-title">异步电机的定子与短路转子耦合电路</title>
+            <desc id="circuit-desc">
+              左侧相电压 U1 施加于定子，电流 I1 流经电阻 R1 和漏抗
+              jX1，再进入定子绕组。右侧转子绕组经漏抗 jX2s 和电阻 R2
+              短路。主磁通耦合两侧。电源上正下负，两侧感应电动势上负下正。
+            </desc>
+            <defs>
+              <marker
+                id="current-arrow"
+                markerWidth="8"
+                markerHeight="8"
+                refX="7"
+                refY="4"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 8 4 0 8Z" fill="#b46436" />
+              </marker>
+              <marker
+                id="flux-arrow"
+                markerWidth="8"
+                markerHeight="8"
+                refX="7"
+                refY="4"
+                orient="auto"
+              >
+                <path d="M0 0 8 4 0 8Z" fill="#358978" />
+              </marker>
+            </defs>
+            <rect
+              class="stator-bg"
+              x="20"
+              y="56"
+              width="326"
+              height="260"
+              rx="16"
+            />
+            <rect
+              class="rotor-bg"
+              x="384"
+              y="56"
+              width="326"
+              height="260"
+              rx="16"
+            />
+            <text class="side-label" x="50" y="86">定子 · f₁</text>
+            <text class="side-label" x="540" y="86">转子 · f₂ = sf₁</text>
+            <g class="wire">
+              <path
+                d="M75 140H150 M194 140H225 M297 140H325V170
+                c-25 0 -25 24 0 24 c-25 0 -25 24 0 24 c-25 0 -25 24 0 24
+                V280H75"
+              />
+              <rect x="150" y="131" width="44" height="18" />
+              <path
+                d="M225 140c0 -24 18 -24 18 0c0 -24 18 -24 18 0c0 -24 18 -24 18 0c0 -24 18 -24 18 0"
+              />
+              <path
+                d="M405 170V140H437 M509 140H545 M589 140H655V280H405V242
+                c25 0 25 -24 0 -24 c25 0 25 -24 0 -24 c25 0 25 -24 0 -24"
+              />
+              <path
+                d="M437 140c0 -24 18 -24 18 0c0 -24 18 -24 18 0c0 -24 18 -24 18 0c0 -24 18 -24 18 0"
+              />
+              <rect x="545" y="131" width="44" height="18" />
+              <circle cx="75" cy="140" r="4" fill="white" />
+              <circle cx="75" cy="280" r="4" fill="white" />
+            </g>
+            <path class="coupling" d="M355 161V252 M375 161V252" />
+            <path
+              class="flux"
+              d="M331 104Q365 75 401 104"
+              marker-end="url(#flux-arrow)"
+            />
+            <text class="flux-label" x="365" y="65">Φₘ</text>
+            <g class="current" marker-end="url(#current-arrow)">
+              <path d="M94 140H134" />
+              <path d="M640 140H603" />
+            </g>
+            <g class="math-label">
+              <text x="172" y="184">R₁</text>
+              <text x="261" y="184">jX₁</text>
+              <text x="473" y="184">jX₂ₛ</text>
+              <text x="567" y="184">R₂</text>
+            </g>
+            <g class="electric-label">
+              <text x="112" y="120">İ₁</text>
+              <text x="623" y="120">İ₂ₛ</text>
+              <text x="52" y="166">+</text>
+              <text x="52" y="266">−</text>
+              <text x="49" y="220">U̇₁</text>
+              <text x="302" y="166">−</text>
+              <text x="302" y="266">+</text>
+              <text x="290" y="220">Ė₁</text>
+              <text x="429" y="166">−</text>
+              <text x="429" y="266">+</text>
+              <text x="445" y="220">Ė₂ₛ</text>
+            </g>
+          </svg>
+          <div class="circuit-key">
+            <p><b>R₁ / X₁</b> 定子每相电阻 / 漏抗</p>
+            <p><b>R₂ / X₂ₛ</b> 转子每相电阻 / 运行时漏抗</p>
+          </div>
+          <p class="circuit-note">s：转差率；X₂ₛ = sX₂₀（电动运行）。</p>
+          <div class="winding-note">
+            变压器：整距集中绕组<br />异步电机：短距分布绕组 → 绕组因数 k<sub
+              >w1</sub
+            >
+          </div>
+          <div class="short-note">
+            <strong>② 转子绕组实际短路，U₂ = 0</strong>
+            <p>鼠笼：端环短接；绕线转子：短接运行。</p>
+          </div>
+        </section>
+
+        <section class="balance-panel stator-panel">
+          <h2><span class="number">02</span> 定子电动势平衡方程式</h2>
+          <div class="balance-formula math">
+            U̇₁ = −Ė₁ + (R₁ + jX₁)İ₁<br /><span>= −Ė₁ + Z₁İ₁</span>
+          </div>
+          <p class="equation-note">
+            Z₁ = R₁ + jX₁，Z₁İ₁ 为定子阻抗压降。<br />忽略该压降时：U̇₁ ≈ −Ė₁。
+          </p>
+          <div class="emf-box">
+            <h3>主磁通在定子绕组中感应电动势</h3>
+            <div class="math emf-formula">
+              E₁ = 4.44 k<sub>w1</sub> N₁ f₁ Φₘ
+            </div>
+            <p>
+              k<sub>w1</sub>：定子绕组因数<br />N₁：定子每相串联匝数<br />k<sub>w1</sub>N₁：定子每相有效匝数
+            </p>
+          </div>
+          <p class="frequency">
+            定子频率 <strong class="math">f₁ = pn₀ / 60</strong
+            ><span>p：极对数；n₀：同步转速（r/min）</span>
+          </p>
+        </section>
+
+        <section class="balance-panel rotor-panel">
+          <h2><span class="number">03</span> 转子电动势平衡</h2>
+          <div class="balance-formula math">
+            0 = Ė₂ₛ − (R₂ + jX₂ₛ)İ₂ₛ<br /><span>= Ė₂ₛ − Z₂ₛİ₂ₛ</span>
+          </div>
+          <p class="equation-note">
+            Z₂ₛ = R₂ + jX₂ₛ，转子每相阻抗。<br />即 Ė₂ₛ = R₂İ₂ₛ + jX₂ₛİ₂ₛ。
+          </p>
+          <div class="emf-box">
+            <h3>转子感应电动势 · 有效值</h3>
+            <div class="math emf-formula">
+              E₂ₛ = 4.44 k<sub>w2</sub> N₂ f₂ Φₘ
+            </div>
+            <p>
+              k<sub>w2</sub>：转子绕组因数（笼型取 1）<br />N₂：转子每相串联匝数<br />k<sub>w2</sub>N₂：转子每相有效匝数
+            </p>
+          </div>
+          <p class="leakage math">X₂ₛ = 2π f₂ L₂ = sX₂₀</p>
+          <p class="equation-note">
+            L₂：每相漏感；X₂₀ = 2π f₁ L₂：堵转漏抗<br />E₂₀：同一主磁通下，转子静止时的每相电动势
+          </p>
+        </section>
+      </div>
+
+      <section class="summary-strip">
+        <div class="flux-summary">
+          <h3>③ 主磁通由相电压与定子频率决定</h3>
+          <p class="flux-condition">绕组不变、忽略定子阻抗压降：U₁ ≈ E₁</p>
+          <p class="math">Φₘ ≈ U₁ / (4.44 k<sub>w1</sub> N₁ f₁)</p>
+          <p class="flux-takeaway">Φₘ ∝ U₁ / f₁：恒频时随相电压增大</p>
+        </div>
+        <div class="frequency-summary">
+          <h3>① 定、转子频率不同</h3>
+          <p class="math">f₂ = sf₁ &lt; f₁ <span>（0 &lt; s &lt; 1）</span></p>
+          <p>定子：电源频率 f₁；转子：转差频率 f₂</p>
+          <p class="frequency-detail">堵转 s = 1 时 f₂ = f₁；E₂ₛ = sE₂₀</p>
+        </div>
+        <div class="current-summary">
+          <h3>④ 转子侧电抗随转差变化</h3>
+          <p class="math reactance-takeaway">X₂ₛ = sX₂₀</p>
+          <p class="math rotor-current">İ₂ₛ = Ė₂ₛ / (R₂ + jX₂ₛ)</p>
+          <p>电阻不随转差率折算；漏抗随转子频率改变</p>
+        </div>
+      </section>
+
+      <footer class="model-note">
+        圆点表示相量；无圆点为每相有效值，U₁ 为相电压；Φₘ
+        为每极主磁通最大值。正弦稳态、漏感不变；负号由图示参考极性决定。
+      </footer>
+    </main>
+  </body>
+</html>

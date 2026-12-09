@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 3.7.2：简化等效电路与过载判断</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-rating-examples.css" />
+    <link rel="stylesheet" href="/induction-equivalent-circuit-example.css" />
+    <link rel="stylesheet" href="/induction-chapter-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page induction-rating-example circuit-example induction-circuit-exercise concise-solution"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机理论 / 简化等效电路 · 课堂例题</div>
+        <h1>例 3.7.2 · 简化等效电路与过载判断</h1>
+        <p>分别计算励磁支路和转子支路电流，再将定子线电流与额定值比较。</p>
+      </header>
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 3.7.2</span><small>SQUIRREL-CAGE MOTOR</small>
+          </header>
+          <h2 id="question-title">
+            一台三相笼型异步电动机，定子绕组三角形（Δ）联结。
+          </h2>
+          <dl class="given-grid" aria-label="题目已知数据">
+            <div>
+              <dt>额定数据</dt>
+              <dd>U<sub>N</sub> = 380 V<br />I<sub>N</sub> = 63 A</dd>
+            </div>
+            <div>
+              <dt>定子参数</dt>
+              <dd>R₁ = 0.7 Ω<br />X₁ = 1.7 Ω</dd>
+            </div>
+            <div>
+              <dt>折算转子参数</dt>
+              <dd>R₂′ = 0.4 Ω<br />X₂′ = 3 Ω</dd>
+            </div>
+            <div>
+              <dt>励磁支路参数</dt>
+              <dd>R₀ = 6 Ω<br />X₀ = 75 Ω</dd>
+            </div>
+            <div>
+              <dt>运行转差率</dt>
+              <dd>s = 0.04</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <p>用简化等效电路分析该电机运行在 s = 0.04 时是否过载。</p>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="overload-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <section
+          class="solution-panel"
+          id="overload-solution"
+          aria-label="例 3.7.2 简化等效电路的计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span
+            ><small>励磁电流 · 定子电流 · 过载判断</small>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>励磁支路直接接在输入端，先求空载电流</h2>
+                <p>Δ 联结：U̇₁ = U̇<sub>N</sub> = 380∠0° V</p>
+                <p>
+                  İ₀ = U̇₁/Z₀ = 380∠0°/(6 + j75) =
+                  <b>5.05∠−85.43° A</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>定子阻抗与折算转子阻抗串联</h2>
+                <p>İ₂′ = −U̇₁/(Z₁ + Z₂′)</p>
+                <p class="substitution">
+                  = −380/[0.7 + j1.7 + 0.4/0.04 + j3] =
+                  <b>−32.51∠−23.71° A</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>合成定子电流，并换算为线电流</h2>
+                <p>İ₁ = İ₀ − İ₂′ = <b>35.18∠−30.96° A</b></p>
+                <p>I₁L = √3I₁ = 1.73 × 35.18 A = <b>60.86 A</b></p>
+                <p class="decision">
+                  I₁L = 60.86 A &lt; I<sub>N</sub> = 63 A，故未过载。
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            额定电流 I<sub>N</sub> 是线电流，必须将计算得到的定子相电流乘以 √3
+            后再比较；本页沿用题图取 √3 ≈ 1.73。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

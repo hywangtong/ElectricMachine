@@ -1,0 +1,655 @@
+.load-step-lesson {
+  grid-template-rows: 68px 58px minmax(0, 1fr) 64px 16px;
+  gap: 8px;
+}
+
+.load-step-lesson .page-head h1 {
+  margin: 2px 0 1px;
+  font-size: 30px;
+}
+
+.load-step-lesson .page-head p {
+  font-size: 14px;
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: 320px 156px minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 1px solid #c8d9d4;
+  border-radius: 12px;
+  background: #edf4ed;
+}
+
+.stage-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6px;
+}
+
+.demo-controls button {
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid #aac6b7;
+  border-radius: 7px;
+  background: #fffdf7;
+  color: #315f51;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.demo-controls button:hover {
+  background: #ddece2;
+}
+
+.demo-controls button:focus-visible {
+  outline: 3px solid #bd7b31;
+  outline-offset: 2px;
+}
+
+.stage-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.stage-buttons button span {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.76;
+}
+
+.stage-buttons button[aria-pressed='true']:not(.primary-action) {
+  border-color: #36886c;
+  background: #dceee2;
+  box-shadow: inset 0 -2px #36886c;
+}
+
+.demo-controls .primary-action {
+  border-color: #286c5d;
+  background: #286c5d;
+  color: #fff;
+}
+
+.demo-controls .primary-action:hover {
+  background: #1f594c;
+}
+
+.demo-controls .primary-action[aria-pressed='true'] {
+  background: #174f46;
+  box-shadow: inset 0 0 0 2px #8ed1b6;
+}
+
+.load-command {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #607a6d;
+  font-size: 12px;
+}
+
+.load-command strong {
+  color: #9b6428;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#stage-explanation {
+  color: #385f51;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.demo-controls .motion-button {
+  min-height: 34px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.load-step-layout {
+  display: grid;
+  grid-template-columns: 610px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.load-step-lesson .panel {
+  min-height: 0;
+  padding: 8px 12px;
+  border-color: #c8d9d4;
+  background: #fffefa;
+}
+
+.load-step-lesson .panel h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: #234f42;
+  font-size: 17px;
+}
+
+.load-step-lesson .panel h2 small {
+  color: #738a7b;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+#speed-value {
+  color: #b2672c;
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.motor-panel {
+  display: grid;
+  grid-template-rows: 24px minmax(0, 1fr) 56px 36px;
+  gap: 7px;
+}
+
+#load-step-motor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.machine-outline {
+  fill: none;
+  stroke: #648476;
+  stroke-width: 1.5;
+}
+
+.stator-laminations,
+.rotor-laminations {
+  fill: none;
+  stroke: #6f8a7e;
+  stroke-width: 0.65;
+  opacity: 0.35;
+}
+
+.stator-slot {
+  fill: #6c8078;
+  stroke: #526c61;
+  stroke-width: 1.1;
+}
+
+.coil-pocket {
+  fill: #6e4b37;
+  stroke: #8d654a;
+  stroke-width: 1;
+}
+
+.stator-end-winding {
+  fill: none;
+  stroke: #4f9481;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.stator-tooth-line {
+  fill: none;
+  stroke: #82998d;
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+
+.rotor-slot {
+  fill: #668073;
+  stroke: #526c61;
+  stroke-width: 0.8;
+}
+
+.rotor-end-ring {
+  fill: none;
+  stroke: #a77850;
+  stroke-width: 4;
+  opacity: 0.75;
+}
+
+.shaft-opening {
+  fill: #fffefa;
+  stroke: #729083;
+  stroke-width: 1.5;
+}
+
+.fixed-pole {
+  fill: #58b7ae;
+  fill-opacity: 0.32;
+  stroke: #168c96;
+  stroke-width: 1.2;
+}
+
+#fixed-field > path:not(.fixed-pole) {
+  fill: none;
+  stroke: #168c96;
+  stroke-width: 1.6;
+}
+
+.pole-label {
+  fill: #0e7076;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.field-caption {
+  fill: #26766f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fixed-part-label,
+.rotor-part-label,
+.motion-legend text,
+.airgap-label {
+  fill: #526e61;
+  font-size: 11px;
+}
+
+.airgap-label {
+  fill: #168c96;
+  font-size: 10px;
+}
+
+.motion-legend path {
+  fill: none;
+  stroke: #168c96;
+  stroke-width: 2;
+}
+
+.motion-legend rect {
+  fill: #f2c14f;
+  stroke: #80561d;
+}
+
+.slip-speed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1px 12px;
+  padding: 6px 10px;
+  border: 1px solid #c8e1df;
+  border-radius: 8px;
+  background: #edf8f5;
+}
+
+.slip-speed > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.slip-speed span {
+  color: #56766b;
+  font-size: 12px;
+}
+
+.slip-speed strong {
+  color: #26766f;
+  font:
+    16px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.slip-speed output {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  color: #147b80;
+  font-size: 24px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#relative-speed-trend {
+  color: #16807b;
+  font-size: 11px;
+}
+
+.mechanical-equation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 3px;
+  color: #536f62;
+  font:
+    15px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.mechanical-equation strong {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #edf3eb;
+  color: #386a58;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.load-step-lesson[data-accelerating='true'] .mechanical-equation strong {
+  background: #e5f3ea;
+  color: #14705f;
+}
+
+.right-column {
+  display: grid;
+  grid-template-rows: 222px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.scope-panel {
+  display: grid;
+  grid-template-rows: 22px minmax(0, 1fr) 14px;
+  gap: 5px;
+}
+
+#scope-heading small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#scope-heading small i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #45a985;
+  box-shadow: 0 0 6px #45a985;
+}
+
+#scope-heading small b {
+  font-weight: 500;
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 0;
+}
+
+.scope-channel {
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  padding: 3px 5px;
+  overflow: hidden;
+  border: 1px solid #294f52;
+  border-radius: 5px;
+  background: #102e32;
+}
+
+.scope-channel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: #c1d9d4;
+  font-size: 11px;
+}
+
+.scope-channel header span {
+  white-space: nowrap;
+}
+
+.scope-channel output {
+  color: var(--channel);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scope-channel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.scope-grid-lines {
+  fill: none;
+  stroke: #406267;
+  stroke-width: 0.55;
+  opacity: 0.55;
+}
+
+.scope-reference {
+  fill: none;
+  stroke: #b9cbc4;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+.scope-trace {
+  fill: none;
+  stroke: var(--channel);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scope-dot {
+  fill: var(--channel);
+  stroke: #102e32;
+  stroke-width: 1;
+}
+
+.scope-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6a8073;
+  font-size: 10px;
+}
+
+.circuit-panel {
+  display: grid;
+  grid-template-rows: 22px minmax(0, 1fr) 30px;
+  gap: 5px;
+}
+
+.circuit-panel > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.circuit-wire {
+  fill: #fffefa;
+  stroke: #294e49;
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+}
+
+.circuit-wire path {
+  fill: none;
+}
+
+.circuit-wire .terminal,
+.circuit-wire .junction {
+  fill: #294e49;
+}
+
+.circuit-symbols {
+  fill: #294e49;
+  text-anchor: middle;
+  font:
+    18px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.circuit-symbols .referred-emf {
+  font-size: 17px;
+  font-style: italic;
+  text-anchor: start;
+}
+
+.circuit-currents {
+  fill: #b54845;
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+.circuit-currents path {
+  fill: none;
+  stroke: #b54845;
+  stroke-width: 1.8;
+  marker-end: url(#step-current-arrow);
+}
+
+#step-load-resistor {
+  fill: #faebc9;
+  stroke: #a16d28;
+  stroke-width: 2.2;
+}
+
+.load-resistor-label {
+  fill: #936226;
+  font:
+    18px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.load-resistor-label path {
+  fill: none;
+  stroke: #936226;
+  stroke-width: 1.3;
+}
+
+.circuit-caption {
+  fill: #8a672f;
+  font-size: 11px;
+}
+
+.load-step-lesson[data-accelerating='true'] #step-load-resistor {
+  fill: #f3d69d;
+  stroke-width: 3;
+}
+
+.resistance-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 70px minmax(0, 1.3fr);
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f7f0df;
+  color: #775c31;
+  font:
+    14px 'Cambria Math',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.resistance-strip output {
+  color: #986322;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.resistance-strip strong {
+  color: #9a6a2c;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 11px;
+  text-align: right;
+}
+
+.resistance-strip small {
+  color: #756e5b;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 10px;
+  text-align: right;
+}
+
+.stage-guide {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.stage-guide article {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  gap: 3px 12px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid #d5dfd5;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #6c7f73;
+}
+
+.stage-guide article b {
+  font-size: 13px;
+}
+
+.stage-guide article > span {
+  color: #27816d;
+  font:
+    17px 'Cambria Math',
+    serif;
+}
+
+.stage-guide article p {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.stage-guide article[data-guide-stage='2'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+
+.stage-guide article[data-guide-stage='2'] p {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stage-guide article p span {
+  color: #147b80;
+  font-weight: 700;
+}
+
+.stage-guide article.active {
+  border-color: #36886c;
+  background: #e9f4e9;
+  box-shadow: inset 0 -3px #36886c;
+  color: #175e4c;
+}
+
+.load-step-lesson footer {
+  overflow: hidden;
+  color: #6a8073;
+  font-size: 10px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

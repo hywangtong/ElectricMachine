@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机等效电路：绕组折算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-equivalent-referral.css" />
+    <script src="/induction-equivalent-referral.js" type="module"></script>
+  </head>
+  <body data-factor="winding">
+    <main class="lesson referral-lesson winding-lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机理论 / 等效电路 · ① 绕组折算</div>
+        <h1>先看堵转：像变压器一样折算绕组</h1>
+        <p>转子不动，两侧同频；用与定子相同的绕组替代转子绕组。</p>
+      </header>
+      <div class="referral-layout">
+        <section
+          class="circuit-card winding-circuits"
+          aria-label="折算前后每相等效电路"
+        >
+          <h2>每相等效电路 <span>堵转 · s = 1</span></h2>
+          <div id="before-circuit"></div>
+          <div class="transform-label">
+            ↓ 统一有效匝数与相数 · 本例 m₁ = m₂ = 3，kᵢ = kₑ
+          </div>
+          <div id="after-circuit"></div>
+          <div class="controls-strip">
+            <label for="ke">有效匝数比 kₑ <output id="ke-value"></output></label
+            ><input
+              id="ke"
+              type="range"
+              min="0.5"
+              max="4"
+              step="0.1"
+              value="2"
+            /><span id="readout"></span>
+          </div>
+        </section>
+        <section
+          class="example-card winding-example"
+          aria-label="绕线式异步电机示例"
+        >
+          <div class="machine-heading">
+            <h2>绕线式异步电机 · <span id="motor-state">堵转</span></h2>
+            <button id="play">暂停动画</button>
+          </div>
+          <canvas
+            id="motor"
+            width="674"
+            height="340"
+            role="img"
+            aria-label="定子旋转磁场、三相转子绕组与三只滑环及短接电刷"
+          ></canvas>
+          <div class="emf-pair">
+            <div>
+              <small>定子</small>
+              <div class="formula">E₁ = 4.44 k<sub>w1</sub>N₁ f₁ Φₘ</div>
+            </div>
+            <div>
+              <small>转子 · 折算前</small>
+              <div class="formula">E₂ = 4.44 k<sub>w2</sub>N₂ f₁ Φₘ</div>
+            </div>
+          </div>
+          <div class="ratio-result">
+            <small>类比变压器的电压变比</small>
+            <div class="formula">
+              kₑ =
+              <span class="fraction"><span>E₂′</span><span>E₂</span></span> =
+              <span class="fraction"><span>E₁</span><span>E₂</span></span> =
+              <span class="fraction"
+                ><span>k<sub>w1</sub>N₁</span
+                ><span>k<sub>w2</sub>N₂</span></span
+              ><b>E₂′ = E₁ = kₑE₂</b>
+            </div>
+            <div class="formula current-ratio">
+              <span class="ratio-caption">电流比</span> kᵢ =
+              <span class="fraction"><span>I₂</span><span>I₂′</span></span> =
+              <span class="fraction"
+                ><span>m₁k<sub>w1</sub>N₁</span
+                ><span>m₂k<sub>w2</sub>N₂</span></span
+              ><b>I₂′ = I₂/kᵢ</b>
+            </div>
+          </div>
+          <div class="ratio-result impedance-ratio">
+            <div class="formula">
+              <span class="ratio-caption">阻抗比</span>
+              <span>k<sub>Z</sub> =</span>
+              <span class="fraction"><span>|Z₂′|</span><span>|Z₂|</span></span>
+              =
+              <span class="fraction"
+                ><span>Ė₂′ İ₂</span><span>Ė₂ İ₂′</span></span
+              >
+              <b>= kₑkᵢ</b>
+            </div>
+          </div>
+          <p class="diagram-note">
+            R₂′ = k<sub>Z</sub>R₂　　X₂′ = k<sub>Z</sub>X₂　　同相数时 k<sub
+              >Z</sub
+            >
+            = kₑ²
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
