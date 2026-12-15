@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的人为机械特性（三）：改变定子频率</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-frequency.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-frequency.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson frequency-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机的人为机械特性（三）：改变定子频率</h1>
+        <p>
+          调频改变同步转速，调压改变主磁通与转矩。图中以 50 Hz
+          的固有特性为参照。
+        </p>
+      </header>
+
+      <div class="frequency-layout">
+        <figure class="panel frequency-plot">
+          <figcaption>
+            <strong>转速–转矩曲线</strong>
+            <div class="frequency-legend">
+              <span class="frequency-reference">固有特性</span>
+              <span>当前特性</span>
+              <span class="frequency-locus-key">
+                M 点轨迹（<i>U</i><sub>1</sub> = <i>U</i><sub>N</sub>）
+              </span>
+            </div>
+          </figcaption>
+          <svg
+            viewBox="0 0 790 454"
+            role="img"
+            aria-labelledby="frequency-plot-title frequency-plot-description"
+          >
+            <title id="frequency-plot-title">改变定子频率的机械特性</title>
+            <desc id="frequency-plot-description">
+              横轴为转矩与额定频率下最大转矩之比，纵轴为转速与额定同步转速之比。
+              绿灰虚线为固有特性，棕色实线为当前特性，M 为当前最大转矩点。
+              紫色虚线连接定子电压保持额定值时各个频率的最大转矩点。
+            </desc>
+            <defs>
+              <clipPath id="frequency-plot-clip">
+                <rect x="79" y="45" width="659" height="360" />
+              </clipPath>
+            </defs>
+            <path
+              class="frequency-grid"
+              d="M79 45H738 M79 105H738 M79 165H738 M79 225H738 M79 285H738 M79 345H738"
+            />
+            <path id="torque-grid" class="frequency-grid" />
+            <path
+              class="frequency-axes"
+              d="M79 28V405H751 M73 38l6-10 6 10 M741 399l10 6-10 6 M73 45h6 M73 105h6 M73 165h6 M73 225h6 M73 285h6 M73 345h6"
+            />
+            <g text-anchor="end">
+              <text x="66" y="51">1.50</text>
+              <text x="66" y="111">1.25</text>
+              <text x="66" y="171">1.00</text>
+              <text x="66" y="231">0.75</text>
+              <text x="66" y="291">0.50</text>
+              <text x="66" y="351">0.25</text>
+            </g>
+            <text x="65" y="433">0</text>
+            <g id="torque-ticks" text-anchor="middle">
+              <text y="433"></text>
+              <text y="433"></text>
+              <text y="433"></text>
+              <text y="433"></text>
+              <text y="433"></text>
+            </g>
+            <text class="frequency-variable" x="79" y="19" text-anchor="middle">
+              n / n
+              <tspan baseline-shift="sub" font-size="70%">0N</tspan>
+            </text>
+            <text class="frequency-variable" x="770" y="386" text-anchor="end">
+              T / T
+              <tspan baseline-shift="sub" font-size="70%">MN</tspan>
+            </text>
+            <path id="frequency-peak-guide" class="frequency-peak-guide" />
+            <path
+              id="frequency-peak-locus"
+              class="frequency-peak-locus"
+              clip-path="url(#frequency-plot-clip)"
+            />
+            <path id="frequency-rated-curve" class="frequency-rated-curve" />
+            <path
+              id="frequency-current-curve"
+              class="frequency-current-curve"
+            />
+            <circle
+              id="frequency-rated-peak"
+              class="frequency-rated-peak"
+              r="5"
+            />
+            <circle
+              id="frequency-no-load-point"
+              class="frequency-point"
+              cx="79"
+              r="5"
+            />
+            <g id="frequency-peak">
+              <circle class="frequency-point" r="7" />
+              <text class="frequency-peak-label" x="12" y="-11">M</text>
+            </g>
+          </svg>
+          <p class="frequency-note">
+            <i>n</i><sub>0N</sub> 为额定同步转速，<i>T</i
+            ><sub>MN</sub> 为固有特性的最大转矩。
+          </p>
+        </figure>
+
+        <section
+          class="panel frequency-controls"
+          aria-label="定子频率与电压调节"
+        >
+          <div class="frequency-setting">
+            <div>
+              <label for="stator-frequency"
+                >定子频率 <i>f</i><sub>1</sub></label
+              >
+              <output id="frequency-value" for="stator-frequency"></output>
+            </div>
+            <input
+              type="range"
+              id="stator-frequency"
+              min="25"
+              max="75"
+              step="1"
+              value="35"
+            />
+            <div class="frequency-limits" aria-hidden="true">
+              <span>25 Hz</span><span>50 Hz（额定）</span><span>75 Hz</span>
+            </div>
+          </div>
+
+          <div class="frequency-setting">
+            <div>
+              <label for="stator-voltage"
+                >定子电压 <i>U</i><sub>1</sub> / <i>U</i><sub>N</sub></label
+              >
+              <output id="voltage-value" for="stator-voltage"></output>
+            </div>
+            <input
+              type="range"
+              id="stator-voltage"
+              min="20"
+              max="100"
+              step="1"
+              value="70"
+              aria-describedby="frequency-control-note"
+            />
+            <div class="frequency-limits" aria-hidden="true">
+              <span>20%</span><span>100%</span>
+            </div>
+          </div>
+
+          <p id="frequency-control-note" class="frequency-note">
+            调频时电压按下方规律联动，也可单独拖动电压滑块。
+          </p>
+
+          <div class="frequency-cases" role="group" aria-label="调频区段与预设">
+            <button type="button" data-frequency="35">
+              <strong
+                ><i>f</i><sub>1</sub> &lt; <i>f</i><sub>N</sub> ·
+                恒磁通区</strong
+              >
+              <span
+                ><i>U</i><sub>1</sub>/<i>f</i><sub>1</sub> 恒定，<i>T</i
+                ><sub>M</sub> 不变</span
+              >
+              <span>试用 35 Hz</span>
+            </button>
+            <button type="button" data-frequency="65">
+              <strong
+                ><i>f</i><sub>1</sub> &gt; <i>f</i><sub>N</sub> · 弱磁区</strong
+              >
+              <span
+                ><i>U</i><sub>1</sub> = <i>U</i><sub>N</sub>，<i>T</i
+                ><sub>M</sub> ∝ 1/<i>f</i><sub>1</sub><sup>2</sup></span
+              >
+              <span>试用 65 Hz</span>
+            </button>
+          </div>
+
+          <dl class="frequency-readouts">
+            <div>
+              <dt>
+                主磁通 <span>Φ<sub>m</sub>/Φ<sub>N</sub></span>
+              </dt>
+              <dd class="frequency-readout-result" id="flux-ratio"></dd>
+              <dd class="frequency-readout-equation">
+                Φ<sub>m</sub> ∝ <i>U</i><sub>1</sub>/<i>f</i><sub>1</sub>
+              </dd>
+            </div>
+            <div>
+              <dt>
+                最大转矩 <span><i>T</i><sub>M</sub>/<i>T</i><sub>MN</sub></span>
+              </dt>
+              <dd class="frequency-readout-result" id="peak-torque-ratio"></dd>
+              <dd class="frequency-readout-equation">
+                <i>T</i><sub>M</sub> ∝ (<i>U</i><sub>1</sub>/<i>f</i
+                ><sub>1</sub>)<sup>2</sup>
+              </dd>
+            </div>
+            <div>
+              <dt>
+                转速差 <span>Δ<i>n</i>/<i>n</i><sub>0N</sub></span>
+              </dt>
+              <dd class="frequency-readout-result">0.34</dd>
+              <dd class="frequency-readout-equation">
+                Δ<i>n</i> = <i>s</i><sub>M</sub><i>n</i><sub>0</sub>
+                <span class="frequency-speed-proportions">
+                  <span><i>n</i><sub>0</sub>∝<i>f</i><sub>1</sub></span>
+                  <span><i>s</i><sub>M</sub>∝1/<i>f</i><sub>1</sub></span>
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="frequency-note">
+            忽略定子阻抗压降，两区的 Δ<i>n</i> 均保持不变。
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

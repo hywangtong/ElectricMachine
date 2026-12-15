@@ -1,0 +1,163 @@
+.torque-derivation-page {
+  grid-template-rows: 72px minmax(0, 1fr) 42px;
+  row-gap: 10px;
+  padding-block: 10px 24px;
+}
+
+.torque-steps {
+  display: grid;
+  grid-template-rows:
+    minmax(0, 1fr) 76px repeat(3, minmax(0, 1fr))
+    70px 82px 104px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: torque-step;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.torque-step {
+  display: grid;
+  grid-template-columns: 35px 346px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 0 21px;
+  counter-increment: torque-step;
+}
+
+.torque-step + .torque-step {
+  border-top: 1px solid #e0e9e4;
+}
+
+.torque-step::before {
+  content: counter(torque-step);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #39796f;
+  background: #e5f2ed;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.torque-step.is-current {
+  background: #eff8f4;
+}
+
+.torque-step.is-current::before {
+  color: white;
+  background: #26786b;
+}
+
+.step-description h2 {
+  margin-bottom: 3px;
+  font-size: 21px;
+}
+
+.step-description p {
+  color: #55736d;
+  font-size: 16px;
+}
+
+.step-math {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.step-math math {
+  font-family: 'Cambria Math', math;
+  font-size: 27px;
+  math-style: compact;
+}
+
+.step-math mfrac {
+  margin-inline: 0.12em;
+}
+
+.step-math[hidden] {
+  display: none;
+}
+
+.torque-step.is-current .step-math {
+  animation: torque-step-in 340ms ease-out both;
+}
+
+.substitution {
+  color: #16675a;
+}
+
+.torque-result {
+  display: flex;
+  align-items: center;
+  padding: 5px 20px;
+  border: 1.5px solid #c46e24;
+  border-radius: 9px;
+  color: #743a15;
+  background: #ffdfb8;
+}
+
+.torque-result math {
+  font-size: 34px;
+}
+
+.torque-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.torque-controls span {
+  margin-right: auto;
+  color: #39796f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.torque-controls button {
+  min-width: 132px;
+  padding: 8px 14px;
+  border: 1px solid #bad9c9;
+  border-radius: 8px;
+  color: #225b50;
+  background: white;
+  font:
+    600 17px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  cursor: pointer;
+}
+
+.torque-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#next-step {
+  border-color: #26786b;
+  color: white;
+  background: #26786b;
+}
+
+@keyframes torque-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .torque-step.is-current .step-math {
+    animation: none;
+  }
+}

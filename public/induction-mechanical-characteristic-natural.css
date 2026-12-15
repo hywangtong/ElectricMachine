@@ -1,0 +1,260 @@
+.natural-page {
+  --curve-color: #176c60;
+  --selected-color: #a64f20;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 16px;
+}
+
+.natural-page .page-head h1 {
+  font-size: 40px;
+}
+
+.natural-page sub {
+  line-height: 0;
+}
+
+.natural-definition {
+  display: grid;
+  gap: 6px;
+  padding: 14px 22px;
+  border-left: 4px solid var(--curve-color);
+  background: #f2f8f3;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.natural-definition p + p {
+  color: #42655e;
+  font-size: 20px;
+}
+
+.natural-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.natural-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+}
+
+.natural-plot {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 18px 12px 6px;
+}
+
+.natural-plot figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.natural-plot figcaption span {
+  color: var(--curve-color);
+  font:
+    26px 'Cambria Math',
+    Cambria,
+    serif;
+}
+
+.natural-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.natural-plot svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.natural-axes {
+  stroke: #53736c;
+  stroke-width: 2;
+}
+
+.natural-curve {
+  stroke: var(--curve-color);
+  stroke-width: 4.5;
+}
+
+.natural-projection {
+  stroke: var(--selected-color);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.6;
+}
+
+.natural-plot svg text {
+  fill: #365e55;
+  font:
+    22px 'Cambria Math',
+    Cambria,
+    serif;
+}
+
+.natural-plot svg .axis-label,
+.natural-plot svg .projection-label {
+  font-style: italic;
+}
+
+.natural-plot .projection-label {
+  fill: var(--selected-color);
+}
+
+.natural-plot .y-label {
+  dominant-baseline: middle;
+}
+
+.natural-plot .axis-sub {
+  baseline-shift: sub;
+  font-size: 70%;
+  font-style: normal;
+}
+
+.natural-plot [data-point] {
+  color: var(--curve-color);
+}
+
+.natural-plot [data-point] circle {
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.natural-plot [data-point] text {
+  fill: currentColor;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.natural-plot [data-point].is-selected {
+  color: var(--selected-color);
+}
+
+.natural-plot [data-point].is-selected circle {
+  r: 9;
+  fill: currentColor;
+  stroke: #fff;
+}
+
+.natural-plot-note {
+  grid-column: 1 / -1;
+  padding-inline: 6px;
+  color: #486961;
+  font-size: 18px;
+}
+
+.natural-details {
+  align-self: start;
+  min-height: 100%;
+  padding: 18px 20px;
+}
+
+.point-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.point-buttons button {
+  min-height: 56px;
+  border: 1px solid #bbd4cc;
+  border-radius: 9px;
+  color: #21584e;
+  background: #f2f8f3;
+  font: inherit;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.point-buttons strong {
+  font:
+    700 25px Cambria,
+    serif;
+}
+
+.point-buttons button:hover {
+  background: #e3f1ea;
+}
+
+.point-buttons button[aria-pressed='true'] {
+  border-color: var(--selected-color);
+  color: #853d18;
+  background: #fff0de;
+}
+
+.point-buttons button:focus-visible {
+  outline: 3px solid var(--curve-color);
+  outline-offset: 2px;
+}
+
+.point-detail {
+  display: grid;
+  gap: 10px;
+  color: #365951;
+  font-size: 21px;
+  line-height: 1.38;
+}
+
+.point-detail[hidden] {
+  display: none;
+}
+
+.point-detail h2 {
+  color: #173b3b;
+  font-size: 29px;
+}
+
+.point-equations {
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #853d18;
+  background: #fff5e8;
+  font-size: 23px;
+}
+
+.point-ratios {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  font-size: 19px;
+}
+
+.point-ratios > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px solid #d58f55;
+  border-radius: 8px;
+  color: #853d18;
+  background: #fff0de;
+  font-weight: 700;
+}
+
+.point-ratios dd {
+  margin: 0;
+}
+
+.point-detail .point-note {
+  color: #486961;
+  font-size: 16px;
+}

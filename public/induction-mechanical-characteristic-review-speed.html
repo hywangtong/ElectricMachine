@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.2：四种工况下的稳态转速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.1.2 · 四种工况下的稳态转速</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">一台三相绕线型异步电动机</h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>980</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.2</b></dd>
+            </div>
+            <div>
+              <dt>原负载转矩</dt>
+              <dd>
+                <i>T</i> = <b>T<sub>N</sub></b>
+              </dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>逐项求转速</strong>
+            <ol>
+              <li>负载转矩降为 <i>T</i> = 0.8<i>T</i><sub>N</sub>。</li>
+              <li>
+                定子电压降为 <i>U</i><sub>1</sub> = 0.8<i>U</i><sub>N</sub>。
+              </li>
+              <li>
+                定子频率降为 <i>f</i><sub>1</sub> = 0.8<i>f</i><sub>N</sub>。
+              </li>
+              <li>转子总电阻增至原 <i>R</i><sub>2</sub> 的 1.2 倍。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.1.2 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <div class="solution-note">
+            <p>
+              按 50 Hz 额定工况取 <i>n</i><sub>0</sub> = 1000 r/min，得 <i>s</i
+              ><sub>N</sub> = 0.02，<i>s</i><sub>M</sub> ≈ 0.08319，<i>T</i
+              ><sub>M</sub> = 2.2<i>T</i
+              ><sub>N</sub>。由实用公式取稳定支较小根。
+            </p>
+            <math display="block"
+              ><mi>s</mi><mo>=</mo><msub><mi>s</mi><mtext>M</mtext></msub
+              ><mrow
+                ><mo>(</mo><mi>k</mi><mo>−</mo
+                ><msqrt
+                  ><mrow
+                    ><msup><mi>k</mi><mn>2</mn></msup
+                    ><mo>−</mo><mn>1</mn></mrow
+                  ></msqrt
+                ><mo>)</mo></mrow
+              ><mo>,</mo><mspace width="1em" /><mi>k</mi><mo>=</mo
+              ><mfrac
+                ><msub><mi>T</mi><mtext>M</mtext></msub
+                ><mi>T</mi></mfrac
+              ><mo>,</mo><mspace width="1em" /><mi>n</mi><mo>=</mo
+              ><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo></mrow
+              ><msub><mi>n</mi><mtext>0</mtext></msub></math
+            >
+          </div>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>负载减小</h2>
+                <p>
+                  <i>T</i><sub>M</sub>、<i>s</i><sub>M</sub> 不变，<i>k</i> =
+                  2.2/0.8 = 2.75。
+                </p>
+                <p><i>s</i> ≈ 0.01566，<i>n</i> ≈ <b>984.3 r/min</b>。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>仅降低电压</h2>
+                <p>
+                  <i>s</i><sub>M</sub> 不变，<i>k</i> = 0.8<sup>2</sup> × 2.2 =
+                  1.408。
+                </p>
+                <p><i>s</i> ≈ 0.03467，<i>n</i> ≈ <b>965.3 r/min</b>。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>降频并保持压频比</h2>
+                <p>
+                  按恒 <i>U</i><sub>1</sub>/<i>f</i><sub>1</sub> 简化模型，<i
+                    >T</i
+                  ><sub>M</sub> 不变，<i>s</i> = <i>s</i><sub>N</sub>/0.8 =
+                  0.025。
+                </p>
+                <p>
+                  <i>n</i><sub>0</sub> = 800 r/min，<i>n</i> =
+                  <b>780 r/min</b>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>增大转子总电阻</h2>
+                <p>
+                  <i>T</i><sub>M</sub> 不变，<i>s</i><sub>M</sub> 增至 1.2
+                  倍，同负载下 <i>s</i> = 1.2<i>s</i><sub>N</sub> = 0.024。
+                </p>
+                <p><i>n</i> = 1000(1 − 0.024) = <b>976 r/min</b>。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

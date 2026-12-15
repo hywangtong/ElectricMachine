@@ -1,0 +1,63 @@
+.mechanical-example {
+  grid-template-rows: 80px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.mechanical-example .given-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mechanical-example .solution-panel {
+  padding: 14px 18px;
+  gap: 8px;
+}
+
+.mechanical-example .solution-steps {
+  grid-template-rows: repeat(3, auto);
+  gap: 8px;
+}
+
+.mechanical-example .solution-steps li {
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 12px;
+}
+
+.mechanical-example .step-index {
+  width: 36px;
+  height: 36px;
+}
+
+.mechanical-example .solution-steps h2 {
+  margin-bottom: 3px;
+}
+
+.mechanical-example .solution-steps .step-context {
+  color: #3b514b;
+  font: inherit;
+  font-size: 16px;
+}
+
+.formula-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.formula-row math {
+  margin: 0;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-size: 22px;
+  math-style: compact;
+}
+
+.answer-value {
+  color: #b25d3f;
+  font-weight: bold;
+}
+
+.mechanical-example .solution-note {
+  padding: 8px 12px;
+  font-size: 13px;
+}

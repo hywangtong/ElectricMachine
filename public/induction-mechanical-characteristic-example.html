@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.1：由机械特性求负载转矩与转速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-example.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page mechanical-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性 · 课堂例题</div>
+        <h1>例 4.1.1 · 由机械特性求负载转矩与转速</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label">
+            <span>题目 · 例 4.1.1</span>
+          </header>
+          <h2 id="question-title">
+            一台 Y132M-4 型三相异步电动机带负载稳定运行。
+          </h2>
+          <dl class="given-grid" aria-label="两问的已知工况">
+            <div>
+              <dt>第（1）问 · 转速</dt>
+              <dd><i>n</i> = 1455 r/min</dd>
+            </div>
+            <div>
+              <dt>第（2）问 · 负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = 45 N·m</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求</strong>
+            <ol>
+              <li>转速为 1455 r/min 时的负载转矩 <i>T</i><sub>L</sub>。</li>
+              <li>负载转矩为 45 N·m 时的转速 <i>n</i>。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mechanical-characteristic-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="mechanical-characteristic-solution"
+          aria-label="例 4.1.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head">
+            <span>计算过程与答案</span>
+          </header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <h2>求机械特性参数</h2>
+                <p class="step-context">
+                  由电工手册查得 <i>P</i><sub>N</sub> = 7.5 kW，<i>n</i
+                  ><sub>0</sub> = 1500 r/min，<i>n</i><sub>N</sub> = 1440
+                  r/min，<i>α</i><sub>MT</sub> = 2.2。
+                </p>
+                <div class="formula-row">
+                  <math display="block">
+                    <mi>s</mi><mo>=</mo>
+                    <mfrac>
+                      <mrow
+                        ><msub><mi>n</mi><mn>0</mn></msub
+                        ><mo>−</mo><mi>n</mi></mrow
+                      >
+                      <msub><mi>n</mi><mn>0</mn></msub>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mfrac
+                      ><mrow><mn>1500</mn><mo>−</mo><mn>1455</mn></mrow
+                      ><mn>1500</mn></mfrac
+                    >
+                    <mo>=</mo><mn>0.03</mn>
+                  </math>
+                  <math display="block">
+                    <msub><mi>s</mi><mi mathvariant="normal">N</mi></msub
+                    ><mo>=</mo>
+                    <mfrac>
+                      <mrow
+                        ><msub><mi>n</mi><mn>0</mn></msub
+                        ><mo>−</mo
+                        ><msub
+                          ><mi>n</mi><mi mathvariant="normal">N</mi></msub
+                        ></mrow
+                      >
+                      <msub><mi>n</mi><mn>0</mn></msub>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mfrac
+                      ><mrow><mn>1500</mn><mo>−</mo><mn>1440</mn></mrow
+                      ><mn>1500</mn></mfrac
+                    >
+                    <mo>=</mo><mn>0.04</mn>
+                  </math>
+                </div>
+                <div class="formula-row">
+                  <math display="block">
+                    <msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                    ><mo>=</mo>
+                    <mfrac>
+                      <msub><mi>s</mi><mi mathvariant="normal">N</mi></msub>
+                      <mrow>
+                        <msub><mi>α</mi><mtext>MT</mtext></msub
+                        ><mo>−</mo>
+                        <msqrt
+                          ><msubsup
+                            ><mi>α</mi><mtext>MT</mtext><mn>2</mn></msubsup
+                          ><mo>−</mo><mn>1</mn></msqrt
+                        >
+                      </mrow>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mfrac>
+                      <mn>0.04</mn>
+                      <mrow
+                        ><mn>2.2</mn><mo>−</mo
+                        ><msqrt
+                          ><msup><mn>2.2</mn><mn>2</mn></msup
+                          ><mo>−</mo><mn>1</mn></msqrt
+                        ></mrow
+                      >
+                    </mfrac>
+                    <mo>≈</mo><mn>0.16638</mn>
+                  </math>
+                </div>
+                <div class="formula-row">
+                  <math display="block">
+                    <msub><mi>T</mi><mi mathvariant="normal">N</mi></msub
+                    ><mo>=</mo>
+                    <mfrac
+                      ><mn>60</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+                    >
+                    <mfrac
+                      ><msub><mi>P</mi><mi mathvariant="normal">N</mi></msub
+                      ><msub
+                        ><mi>n</mi><mi mathvariant="normal">N</mi></msub
+                      ></mfrac
+                    >
+                    <mo>=</mo>
+                    <mfrac
+                      ><mn>60</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+                    >
+                    <mo>×</mo><mfrac><mn>7500</mn><mn>1440</mn></mfrac>
+                    <mo>≈</mo><mn>49.74</mn><mtext>&nbsp;N·m</mtext>
+                  </math>
+                  <math display="block">
+                    <msub><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                    ><mo>=</mo> <msub><mi>α</mi><mtext>MT</mtext></msub
+                    ><msub><mi>T</mi><mi mathvariant="normal">N</mi></msub>
+                    <mo>≈</mo><mn>109.42</mn><mtext>&nbsp;N·m</mtext>
+                  </math>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <h2>第（1）问 · 由转速求负载转矩</h2>
+                <p class="step-context">
+                  稳态时 <i>T</i><sub>L</sub> = <i>T</i
+                  ><sub>2</sub>，忽略空载转矩 <i>T</i><sub>0</sub> 后，<i>T</i
+                  ><sub>L</sub> ≈ <i>T</i>。
+                </p>
+                <div class="formula-row">
+                  <math display="block">
+                    <msub><mi>T</mi><mi mathvariant="normal">L</mi></msub>
+                    <mo>≈</mo>
+                    <mfrac>
+                      <mrow
+                        ><mn>2</mn
+                        ><msub
+                          ><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                        ></mrow
+                      >
+                      <mrow>
+                        <mfrac
+                          ><mi>s</mi
+                          ><msub
+                            ><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                          ></mfrac
+                        >
+                        <mo>+</mo>
+                        <mfrac
+                          ><msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                          ><mi>s</mi></mfrac
+                        >
+                      </mrow>
+                    </mfrac>
+                    <mo>≈</mo>
+                    <mfrac>
+                      <mrow><mn>2</mn><mo>×</mo><mn>109.42</mn></mrow>
+                      <mrow>
+                        <mfrac><mn>0.03</mn><mn>0.16638</mn></mfrac>
+                        <mo>+</mo>
+                        <mfrac><mn>0.16638</mn><mn>0.03</mn></mfrac>
+                      </mrow>
+                    </mfrac>
+                    <mrow class="answer-value"
+                      ><mo>≈</mo><mn>38.22</mn><mtext>&nbsp;N·m</mtext></mrow
+                    >
+                  </math>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <h2>第（2）问 · 由负载转矩求转速</h2>
+                <p class="step-context">
+                  取 <i>T</i> ≈ 45 N·m，选用稳定支（<i>s</i> &lt; <i>s</i
+                  ><sub>M</sub>）的较小根。
+                </p>
+                <div class="formula-row">
+                  <math display="block">
+                    <mi>s</mi><mo>=</mo
+                    ><msub><mi>s</mi><mi mathvariant="normal">M</mi></msub>
+                    <mo>[</mo>
+                    <mfrac
+                      ><msub><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                      ><mi>T</mi></mfrac
+                    >
+                    <mo>−</mo>
+                    <msqrt>
+                      <msup>
+                        <mrow
+                          ><mo>(</mo
+                          ><mfrac
+                            ><msub
+                              ><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                            ><mi>T</mi></mfrac
+                          ><mo>)</mo></mrow
+                        >
+                        <mn>2</mn>
+                      </msup>
+                      <mo>−</mo><mn>1</mn>
+                    </msqrt>
+                    <mo>]</mo><mo>≈</mo><mn>0.0358</mn>
+                  </math>
+                </div>
+                <div class="formula-row">
+                  <math display="block">
+                    <mi>n</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi
+                    ><mo>)</mo><msub><mi>n</mi><mn>0</mn></msub> <mo>≈</mo
+                    ><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.0358</mn><mo>)</mo
+                    ><mo>×</mo><mn>1500</mn>
+                    <mrow class="answer-value"
+                      ><mo>≈</mo><mn>1446</mn><mtext>&nbsp;r/min</mtext></mrow
+                    >
+                  </math>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p class="solution-note">
+            题图以 <i>T</i><sub>N</sub> = 49.76 N·m、<i>T</i><sub>M</sub> =
+            109.47 N·m、<i>s</i><sub>M</sub> = 0.166 代入，得到 38.32
+            N·m。本页按题给参数复算。
+          </p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

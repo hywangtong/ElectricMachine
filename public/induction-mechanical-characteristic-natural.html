@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的固有特性</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-natural.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      src="/induction-mechanical-characteristic-natural.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <main class="lesson natural-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机的固有特性</h1>
+      </header>
+
+      <section class="natural-definition panel" aria-label="固有特性的条件">
+        <p>
+          定子接额定线电压 <i>U</i><sub>1L</sub> = <i>U</i
+          ><sub>1N</sub>、额定频率 <i>f</i><sub>1</sub> = <i>f</i
+          ><sub>N</sub
+          >，且绕线转子回路不外串电阻或电抗时，得到<strong>固有特性</strong>。
+        </p>
+        <p>
+          固定 <i>U</i><sub>1</sub>、<i>f</i><sub>1</sub>、<i>R</i
+          ><sub>2</sub>、<i>X</i><sub>2</sub>，用 <i>n</i> = (1 − <i>s</i>)<i
+            >n</i
+          ><sub>0</sub> 可在两种特性之间换算。
+        </p>
+      </section>
+
+      <div class="natural-layout">
+        <div class="natural-plots">
+          <figure class="panel natural-plot">
+            <figcaption>
+              转矩特性 <span><i>T</i> = <i>f</i>(<i>s</i>)</span>
+            </figcaption>
+            <svg
+              id="slip-plot"
+              viewBox="0 0 420 380"
+              role="img"
+              aria-labelledby="slip-plot-title"
+            >
+              <title id="slip-plot-title">
+                以转差率为横轴的固有转矩特性曲线
+              </title>
+              <path
+                class="natural-axes"
+                d="M62 56V326H390 M55 67l7-11 7 11 M379 319l11 7-11 7"
+              />
+              <text class="axis-label" x="62" y="40" text-anchor="middle">
+                T
+              </text>
+              <text class="axis-label" x="393" y="353" text-anchor="middle">
+                s
+              </text>
+              <text x="62" y="351" text-anchor="middle">0</text>
+              <path class="natural-projection" />
+              <path class="natural-curve" />
+              <text
+                class="projection-label x-label"
+                y="353"
+                text-anchor="middle"
+              >
+                <tspan></tspan>
+                <tspan class="axis-sub"></tspan>
+              </text>
+              <text class="projection-label y-label" x="48" text-anchor="end">
+                T
+                <tspan class="axis-sub"></tspan>
+              </text>
+              <g data-point="N">
+                <circle r="6" />
+                <text x="14" y="-13">N</text>
+              </g>
+              <g data-point="M">
+                <circle r="6" />
+                <text x="0" y="-16" text-anchor="middle">M</text>
+              </g>
+              <g data-point="S">
+                <circle r="6" />
+                <text x="0" y="-16" text-anchor="middle">S</text>
+              </g>
+            </svg>
+          </figure>
+
+          <figure class="panel natural-plot">
+            <figcaption>
+              机械特性 <span><i>n</i> = <i>f</i>(<i>T</i>)</span>
+            </figcaption>
+            <svg
+              id="speed-plot"
+              viewBox="0 0 420 380"
+              role="img"
+              aria-labelledby="speed-plot-title"
+            >
+              <title id="speed-plot-title">
+                以电磁转矩为横轴的固有机械特性曲线
+              </title>
+              <path
+                class="natural-axes"
+                d="M62 56V326H390 M55 67l7-11 7 11 M379 319l11 7-11 7"
+              />
+              <text class="axis-label" x="62" y="40" text-anchor="middle">
+                n
+              </text>
+              <text class="axis-label" x="393" y="353" text-anchor="middle">
+                T
+              </text>
+              <text x="62" y="351" text-anchor="middle">0</text>
+              <text class="axis-label" x="48" y="83" text-anchor="end">
+                n
+                <tspan class="axis-sub">0</tspan>
+              </text>
+              <path class="natural-projection" />
+              <path class="natural-curve" />
+              <text
+                class="projection-label x-label"
+                y="353"
+                text-anchor="middle"
+              >
+                <tspan>T</tspan>
+                <tspan class="axis-sub"></tspan>
+              </text>
+              <text class="projection-label y-label" x="48" text-anchor="end">
+                n
+                <tspan class="axis-sub"></tspan>
+              </text>
+              <g data-point="N">
+                <circle r="6" />
+                <text x="0" y="-16" text-anchor="middle">N</text>
+              </g>
+              <g data-point="M">
+                <circle r="6" />
+                <text x="15" y="6">M</text>
+              </g>
+              <g data-point="S">
+                <circle r="6" />
+                <text x="-16" y="-14" text-anchor="end">S</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="natural-plot-note">
+            两图描述同一固有特性。曲线为示意，虚线标出所选工作点的坐标。
+          </p>
+        </div>
+
+        <section class="panel natural-details" aria-label="特殊工作点">
+          <div class="point-buttons" role="group" aria-label="切换工作点">
+            <button type="button" data-select-point="N" aria-pressed="true">
+              <strong>N</strong> 额定
+            </button>
+            <button type="button" data-select-point="M" aria-pressed="false">
+              <strong>M</strong> 临界
+            </button>
+            <button type="button" data-select-point="S" aria-pressed="false">
+              <strong>S</strong> 起动
+            </button>
+          </div>
+
+          <div aria-live="polite">
+            <section class="point-detail" data-detail="N">
+              <h2>额定工作点</h2>
+              <p class="point-equations">
+                <span
+                  ><i>n</i> = <i>n</i><sub>N</sub>，<i>s</i> = <i>s</i
+                  ><sub>N</sub></span
+                >
+                <span
+                  ><i>T</i> = <i>T</i><sub>N</sub>，<i>P</i><sub>2</sub> =
+                  <i>P</i><sub>N</sub></span
+                >
+              </p>
+              <p>
+                各物理量处于额定值，反映电动机的<strong>长期运行能力</strong>。
+              </p>
+              <p>
+                长期运行按额定值校核<br />
+                <i>T</i><sub>L</sub> ≤ <i>T</i><sub>N</sub>，<i>P</i
+                ><sub>2</sub> ≤ <i>P</i><sub>N</sub>，<i>I</i><sub>1</sub> ≤
+                <i>I</i><sub>N</sub>。
+              </p>
+              <p>
+                额定转差率通常约为
+                0.01～0.09。额定点附近，转矩增大时转速只略有下降，属于<strong>硬特性</strong>。
+              </p>
+            </section>
+
+            <section class="point-detail" data-detail="M" hidden>
+              <h2>临界工作点</h2>
+              <p class="point-equations">
+                <span
+                  ><i>s</i> = <i>s</i><sub>M</sub>，<i>n</i> = <i>n</i
+                  ><sub>M</sub></span
+                >
+                <span><i>T</i> = <i>T</i><sub>M</sub>（最大转矩）</span>
+              </p>
+              <p>
+                临界点是 <i>T</i>(<i>s</i>) 的峰值，也是 <i>n</i>(<i>T</i>)
+                曲线的最右端。最大转矩反映电动机的<strong>短时过载能力</strong>。
+              </p>
+              <dl class="point-ratios">
+                <div>
+                  <dt>过载倍数</dt>
+                  <dd>
+                    <i>α</i><sub>MT</sub> = <i>T</i><sub>M</sub>/<i>T</i
+                    ><sub>N</sub>
+                  </dd>
+                </div>
+              </dl>
+              <p>Y 系列三相异步电动机的参考值为 2～2.2。</p>
+            </section>
+
+            <section class="point-detail" data-detail="S" hidden>
+              <h2>起动工作点</h2>
+              <p class="point-equations">
+                <span><i>s</i> = 1，<i>n</i> = 0（堵转）</span>
+                <span
+                  ><i>T</i> = <i>T</i><sub>S</sub>，<i>I</i><sub>1</sub> =
+                  <i>I</i><sub>S</sub></span
+                >
+              </p>
+              <p>
+                转子尚未转动，起动转矩和电流用于判断<strong>直接起动能力</strong>。
+              </p>
+              <p>
+                起动校核 <i>T</i><sub>S</sub> &gt; (1.1～1.2)<i>T</i
+                ><sub>L</sub>，且 <i>I</i><sub>S</sub> 小于允许值。
+              </p>
+              <dl
+                class="point-ratios"
+                aria-label="Y 系列三相异步电动机的参考范围"
+              >
+                <div>
+                  <dt>起动转矩倍数</dt>
+                  <dd>
+                    <i>α</i><sub>ST</sub> = <i>T</i><sub>S</sub>/<i>T</i
+                    ><sub>N</sub> ≈ 1.6～2.2
+                  </dd>
+                </div>
+                <div>
+                  <dt>起动电流倍数</dt>
+                  <dd>
+                    <i>α</i><sub>SC</sub> = <i>I</i><sub>S</sub>/<i>I</i
+                    ><sub>N</sub> ≈ 5.5～7.0
+                  </dd>
+                </div>
+              </dl>
+              <p class="point-note">倍数为 Y 系列三相异步电动机参考值。</p>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

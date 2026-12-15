@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>三相异步电动机的启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-motor-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson induction-starting-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动性能与启动方法</div>
+        <h1>三相异步电动机的启动</h1>
+        <p>转子从静止开始加速：既要带动负载，又不能让电流冲击超过允许范围。</p>
+      </header>
+
+      <section class="starting-overview" aria-label="启动问题与指标">
+        <article class="overview-card requirement-card">
+          <div class="overview-heading">
+            <span class="section-index">01</span>
+            <h2>电动机的启动指标</h2>
+          </div>
+          <div class="requirement-row">
+            <span>启动转矩足够大</span>
+            <strong>T<sub>ST</sub> &gt; T<sub>L</sub></strong>
+          </div>
+          <p>通常取 T<sub>ST</sub> ≥ (1.1～1.2) T<sub>L</sub></p>
+          <div class="requirement-row current-limit">
+            <span>启动电流不超过允许范围</span>
+            <strong>I<sub>ST</sub> ≤ I<sub>允许</sub></strong>
+          </div>
+        </article>
+
+        <article class="overview-card impact-card">
+          <div class="overview-heading">
+            <span class="section-index">02</span>
+            <h2>直接启动的典型冲击</h2>
+            <span class="condition-label">n = 0 · s = 1</span>
+          </div>
+          <div class="impact-values">
+            <div>
+              <span>启动电流大</span>
+              <strong>I<sub>ST</sub> = α<sub>SC</sub>I<sub>N</sub></strong>
+              <b>= (5.5～7) I<sub>N</sub></b>
+            </div>
+            <div>
+              <span>启动转矩</span>
+              <strong>T<sub>ST</sub> = α<sub>st</sub>T<sub>N</sub></strong>
+              <b>= (1.6～2.2) T<sub>N</sub></b>
+            </div>
+          </div>
+          <p class="capacity-check">
+            直接启动校核：α<sub>SC</sub> = I<sub>ST</sub>/I<sub>N</sub> ≤
+            <span class="fraction"><span>1</span><span>4</span></span>
+            [3 +
+            <span class="fraction wide"
+              ><span>电源总容量 (kV·A)</span><span>电动机容量 (kW)</span></span
+            >]
+          </p>
+        </article>
+
+        <article class="overview-card effects-card">
+          <div class="overview-heading">
+            <span class="section-index">03</span>
+            <h2>大电流的不利影响</h2>
+          </div>
+          <p>
+            <b>电网电压降低</b><span>影响电动机自身及其他负载正常工作。</span>
+          </p>
+          <p>
+            <b>频繁启动积累热量</b><span>绕组温升增加，易使电动机过热。</span>
+          </p>
+          <div class="question-strip">怎样限制冲击，又保留足够的启动转矩？</div>
+        </article>
+      </section>
+
+      <section class="starting-methods" aria-labelledby="methods-title">
+        <div class="methods-heading">
+          <h2 id="methods-title">五种启动方法 · 先看电路怎样改变</h2>
+          <div class="legend" aria-label="图例">
+            <span><i class="legend-line"></i>三相定子回路</span>
+            <span><i class="legend-box"></i>启动附加元件</span>
+            <span><i class="legend-dash"></i>运行切换／旁路</span>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card direct-method">
+            <div class="method-number">01 <span>小型鼠笼电机</span></div>
+            <h2>直接挂电网启动</h2>
+            <svg
+              viewBox="0 0 260 178"
+              role="img"
+              aria-labelledby="direct-title direct-desc"
+            >
+              <title id="direct-title">小型鼠笼异步电动机直接启动</title>
+              <desc id="direct-desc">
+                三相电源经三极开关直接连接鼠笼异步电动机，不串入降压元件。
+              </desc>
+              <text class="svg-label" x="8" y="24">三相电网</text>
+              <g class="phase-labels">
+                <text x="9" y="51">L1</text>
+                <text x="9" y="89">L2</text>
+                <text x="9" y="127">L3</text>
+              </g>
+              <g class="wire">
+                <path
+                  d="M34 47H66M96 47H164M34 85H66M96 85H164M34 123H66M96 123H164"
+                />
+              </g>
+              <g class="switch closed">
+                <path d="M66 47H96M66 85H96M66 123H96" />
+                <circle cx="66" cy="47" r="3" />
+                <circle cx="96" cy="47" r="3" />
+                <circle cx="66" cy="85" r="3" />
+                <circle cx="96" cy="85" r="3" />
+                <circle cx="66" cy="123" r="3" />
+                <circle cx="96" cy="123" r="3" />
+              </g>
+              <path class="switch-link" d="M80 38V132" />
+              <text class="component-label" x="81" y="153">Q</text>
+              <circle class="motor" cx="204" cy="85" r="43" />
+              <text class="motor-label" x="204" y="82">M</text>
+              <text class="motor-sub" x="204" y="105">3～</text>
+              <text class="method-caption" x="130" y="172">
+                全压直接加到定子绕组
+              </text>
+            </svg>
+            <p class="method-principle">
+              电路最简单，启动转矩较大；电流冲击也最直接。
+            </p>
+            <p class="method-condition">
+              常用于 P<sub>N</sub> ≤ 7.5 kW，或满足电源容量校核的电动机。
+            </p>
+          </article>
+
+          <article class="method-card impedance-method">
+            <div class="method-number">02 <span>鼠笼电机 · 定子侧</span></div>
+            <h2>串电阻或电抗降压启动</h2>
+            <svg
+              viewBox="0 0 260 178"
+              role="img"
+              aria-labelledby="impedance-title impedance-desc"
+            >
+              <title id="impedance-title">定子串电阻或电抗降压启动</title>
+              <desc id="impedance-desc">
+                三相电源经每相串联的启动电阻或电抗连接电动机，虚线表示启动后旁路这些元件。
+              </desc>
+              <text class="svg-label" x="8" y="24">三相电网</text>
+              <g class="phase-labels">
+                <text x="9" y="51">L1</text>
+                <text x="9" y="89">L2</text>
+                <text x="9" y="127">L3</text>
+              </g>
+              <g class="wire">
+                <path
+                  d="M34 47H70M134 47H164M34 85H70M134 85H164M34 123H70M134 123H164"
+                />
+              </g>
+              <g class="impedance">
+                <rect x="70" y="36" width="64" height="22" rx="3" />
+                <rect x="70" y="74" width="64" height="22" rx="3" />
+                <rect x="70" y="112" width="64" height="22" rx="3" />
+              </g>
+              <g class="bypass">
+                <path d="M70 47V25H134V47M70 85V65H134V85M70 123V105H134V123" />
+              </g>
+              <text class="component-label" x="102" y="18">
+                R
+                <tspan baseline-shift="sub" font-size="9">ST</tspan>
+                或 X
+                <tspan baseline-shift="sub" font-size="9">ST</tspan>
+              </text>
+              <circle class="motor" cx="204" cy="85" r="43" />
+              <text class="motor-label" x="204" y="82">M</text>
+              <text class="motor-sub" x="204" y="105">3～</text>
+              <text class="method-caption" x="130" y="172">
+                启动后旁路，恢复额定电压
+              </text>
+            </svg>
+            <p class="method-principle">
+              定子回路串入三相 R 或 X，降低定子端电压与启动电流。
+            </p>
+            <p class="method-condition">
+              设备简单；电阻耗能，电抗体积较大，转矩随电压平方下降。
+            </p>
+          </article>
+
+          <article class="method-card star-delta-method">
+            <div class="method-number">03 <span>鼠笼电机 · 六端子</span></div>
+            <h2>星—三角降压启动</h2>
+            <svg
+              viewBox="0 0 260 178"
+              role="img"
+              aria-labelledby="star-delta-title star-delta-desc"
+            >
+              <title id="star-delta-title">星三角降压启动</title>
+              <desc id="star-delta-desc">
+                具有六个定子端子的电动机，启动时接成星形，运行时切换为三角形，每相启动电压降为额定相电压的根号三分之一。
+              </desc>
+              <text class="svg-label" x="8" y="24">三相电网</text>
+              <g class="phase-labels">
+                <text x="8" y="55">L1</text>
+                <text x="8" y="85">L2</text>
+                <text x="8" y="115">L3</text>
+              </g>
+              <g class="wire">
+                <path
+                  d="M32 51H62M32 81H62M32 111H62M108 51H151M108 81H151M108 111H151"
+                />
+              </g>
+              <g class="switch">
+                <path d="M62 51L103 35M62 81L103 65M62 111L103 95" />
+                <circle cx="62" cy="51" r="3" />
+                <circle cx="108" cy="35" r="3" />
+                <circle cx="62" cy="81" r="3" />
+                <circle cx="108" cy="65" r="3" />
+                <circle cx="62" cy="111" r="3" />
+                <circle cx="108" cy="95" r="3" />
+              </g>
+              <g class="bypass">
+                <path d="M62 51L103 67M62 81L103 97M62 111L103 127" />
+                <circle cx="108" cy="67" r="3" />
+                <circle cx="108" cy="97" r="3" />
+                <circle cx="108" cy="127" r="3" />
+              </g>
+              <text class="start-state" x="85" y="19">Y 启动</text>
+              <text class="run-state" x="80" y="150">Δ 运行</text>
+              <path
+                class="wire"
+                d="M151 35H178M151 65H178M151 95H178M151 125H178"
+              />
+              <rect
+                class="motor-terminal"
+                x="178"
+                y="26"
+                width="67"
+                height="116"
+                rx="10"
+              />
+              <text class="motor-label small" x="211" y="67">M</text>
+              <text class="motor-sub" x="211" y="88">3～</text>
+              <text class="terminal-label" x="211" y="112">U1 V1 W1</text>
+              <text class="terminal-label" x="211" y="131">U2 V2 W2</text>
+              <text class="method-caption" x="130" y="172">
+                启动相电压 U
+                <tspan baseline-shift="sub" font-size="8">Y</tspan>
+                = U
+                <tspan baseline-shift="sub" font-size="8">Δ</tspan>
+                /√3
+              </text>
+            </svg>
+            <p class="method-principle">
+              先 Y 接启动，再换 Δ 接运行；电网线电流与启动转矩均降为直接启动的
+              1/3。
+            </p>
+            <p class="method-condition">
+              适用于正常运行定子为 Δ 接、六端子引出的电机，宜轻载启动。
+            </p>
+          </article>
+
+          <article class="method-card autotransformer-method">
+            <div class="method-number">04 <span>鼠笼电机 · 定子侧</span></div>
+            <h2>自耦变压器降压启动</h2>
+            <svg
+              viewBox="0 0 260 178"
+              role="img"
+              aria-labelledby="autotransformer-title autotransformer-desc"
+            >
+              <title id="autotransformer-title">自耦变压器降压启动</title>
+              <desc id="autotransformer-desc">
+                三相电源经三极开关接三相自耦变压器，电动机接在抽头输出端，启动后切至全压运行。
+              </desc>
+              <text class="svg-label" x="8" y="24">三相电网</text>
+              <g class="phase-labels">
+                <text x="8" y="51">L1</text>
+                <text x="8" y="89">L2</text>
+                <text x="8" y="127">L3</text>
+              </g>
+              <g class="wire">
+                <path
+                  d="M32 47H52M82 47H98M32 85H52M82 85H98M32 123H52M82 123H98M155 47H169M155 85H169M155 123H169"
+                />
+              </g>
+              <g class="switch closed">
+                <path d="M52 47H82M52 85H82M52 123H82" />
+              </g>
+              <rect
+                class="transformer-box"
+                x="98"
+                y="28"
+                width="57"
+                height="115"
+                rx="5"
+              />
+              <path
+                class="coil"
+                d="M108 47c0-12 14-12 14 0s14 12 14 0 14-12 14 0M108 85c0-12 14-12 14 0s14 12 14 0 14-12 14 0M108 123c0-12 14-12 14 0s14 12 14 0 14-12 14 0"
+              />
+              <g class="tap">
+                <path d="M127 47H155M127 85H155M127 123H155" />
+                <circle cx="127" cy="47" r="3" />
+                <circle cx="127" cy="85" r="3" />
+                <circle cx="127" cy="123" r="3" />
+              </g>
+              <text class="component-label" x="127" y="159">抽头降压</text>
+              <circle class="motor" cx="209" cy="85" r="40" />
+              <text class="motor-label" x="209" y="82">M</text>
+              <text class="motor-sub" x="209" y="104">3～</text>
+              <text class="method-caption" x="130" y="174">
+                选抽头，兼顾限流与转矩
+              </text>
+            </svg>
+            <p class="method-principle">
+              利用抽头降低定子电压；相同电网电流下，可比串阻抗获得更大转矩。
+            </p>
+            <p class="method-condition">
+              启动后切除变压器并接全压；设备较复杂，适合较大容量电机。
+            </p>
+          </article>
+
+          <article class="method-card rotor-method">
+            <div class="method-number">05 <span>绕线式电机 · 转子侧</span></div>
+            <h2>转子串电阻启动</h2>
+            <svg
+              viewBox="0 0 260 178"
+              role="img"
+              aria-labelledby="rotor-title rotor-desc"
+            >
+              <title id="rotor-title">绕线式异步电动机转子串电阻启动</title>
+              <desc id="rotor-desc">
+                三相电网直接接定子，转子经三个滑环连接三相对称外接电阻，电阻的另一端接成星形，启动过程中逐步切除。
+              </desc>
+              <text class="svg-label" x="7" y="23">三相电网</text>
+              <g class="phase-labels">
+                <text x="7" y="48">L1</text>
+                <text x="7" y="82">L2</text>
+                <text x="7" y="116">L3</text>
+              </g>
+              <g class="wire"><path d="M30 44H72M30 78H65M30 112H72" /></g>
+              <circle class="motor wound" cx="108" cy="78" r="45" />
+              <text class="motor-label" x="105" y="75">M</text>
+              <text class="motor-sub" x="105" y="96">3～</text>
+              <path class="shaft" d="M143 78H163" />
+              <g class="slip-rings">
+                <path d="M157 42V114M163 42V114M169 42V114" />
+              </g>
+              <g class="wire rotor-wire">
+                <path
+                  d="M147 48L157 48M169 48H184M147 78H163M169 78H184M147 108H169M169 108H184"
+                />
+              </g>
+              <g class="impedance rotor-resistors">
+                <rect x="184" y="37" width="43" height="22" rx="3" />
+                <rect x="184" y="67" width="43" height="22" rx="3" />
+                <rect x="184" y="97" width="43" height="22" rx="3" />
+              </g>
+              <path
+                class="wire rotor-wire"
+                d="M227 48H241V138M227 78H241M227 108H241M241 138H248"
+              />
+              <circle class="star-point" cx="241" cy="78" r="4" />
+              <text class="component-label" x="205" y="25">
+                R
+                <tspan baseline-shift="sub" font-size="9">ST</tspan>
+              </text>
+              <text class="component-label" x="236" y="155">Y</text>
+              <text class="method-caption" x="130" y="173">
+                逐级切除外串电阻
+              </text>
+            </svg>
+            <p class="method-principle">
+              增大转子回路电阻，既限制电流，又可提高启动转矩。
+            </p>
+            <p class="method-condition">
+              可重载、频繁启动；需滑环、电刷与外接电阻，维护较多。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="starting-footer">
+        <p>
+          <strong>共同思路：</strong
+          >鼠笼电机主要从定子侧降压；绕线式电机还可在转子侧串电阻。降压时 I<sub
+            >ST</sub
+          >
+          下降，但 T<sub>ST</sub> ∝ U<sub>1</sub><sup>2</sup>，必须同时校核
+          T<sub>ST</sub> &gt; T<sub>L</sub>。
+        </p>
+        <a href="/#dc-drives-starting" target="_parent"
+          >回顾关联页 · 直流拖动第 7 页：他励直流电动机的启动 <span>↗</span></a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

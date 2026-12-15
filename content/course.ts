@@ -348,9 +348,16 @@ export type Slide =
     }
   | {
       id: string;
+      kind: 'load-characteristic-summary';
+      title: string;
+      chapterId: string;
+    }
+  | {
+      id: string;
       kind:
         | 'speed-control'
         | 'constant-power-stability'
+        | 'induction-stability'
         | 'voltage-speed-control'
         | 'field-speed-control';
       title: string;
@@ -1663,16 +1670,6 @@ export const slides: Slide[] = [
       );
     }
 
-    if (chapter.id === 'induction-drives') {
-      chapterSlides.push({
-        id: 'induction-drives-reduced-voltage-starting',
-        kind: 'embed',
-        title: '定子串阻抗减压启动',
-        chapterId: chapter.id,
-        embedUrl: '/induction-reduced-voltage-starting.html',
-      });
-    }
-
     if (chapter.id === 'induction-machines') {
       chapterSlides.push({
         id: 'induction-machines-war-of-currents',
@@ -1981,6 +1978,168 @@ export const slides: Slide[] = [
           title: '例 3.8.5：用简化等效电路求电磁功率和电磁转矩',
           chapterId: chapter.id,
           embedUrl: '/induction-simplified-circuit-power-example.html',
+        },
+        {
+          id: 'induction-machines-reduced-voltage-starting',
+          kind: 'embed',
+          title: '定子串阻抗减压启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-reduced-voltage-starting.html',
+        },
+      );
+    }
+
+    if (chapter.id === 'induction-drives') {
+      chapterSlides.push(
+        {
+          id: 'induction-drives-electromagnetic-torque-flux',
+          kind: 'embed',
+          title: '异步电动机电磁转矩：主磁通与转子电流',
+          chapterId: chapter.id,
+          embedUrl: '/induction-electromagnetic-torque-flux.html',
+        },
+        {
+          id: 'induction-drives-electromagnetic-torque',
+          kind: 'embed',
+          title: '异步电动机：电磁转矩公式推导',
+          chapterId: chapter.id,
+          embedUrl: '/induction-electromagnetic-torque.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-parameters',
+          kind: 'embed',
+          title: '异步电动机机械特性的三个参数',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-parameters.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-derivation',
+          kind: 'embed',
+          title: '异步电动机机械特性实用公式的推导',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-derivation.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-intersections',
+          kind: 'embed',
+          title: '异步电动机机械特性：两个自由度',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-intersections.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-example',
+          kind: 'embed',
+          title: '例 4.1.1：由机械特性求负载转矩与转速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-example.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-natural',
+          kind: 'embed',
+          title: '异步电动机的固有特性',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-natural.html',
+        },
+        {
+          id: 'induction-drives-load-torque-example',
+          kind: 'embed',
+          title: '例 4.1.2：异步电动机的带载能力判断',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-load-example.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-voltage',
+          kind: 'embed',
+          title: '异步电动机的人为机械特性（一）：改变定子电压',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-voltage.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-rotor-resistance',
+          kind: 'embed',
+          title: '异步电动机的人为机械特性（二）：改变转子电阻',
+          chapterId: chapter.id,
+          embedUrl:
+            '/induction-mechanical-characteristic-rotor-resistance.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-frequency',
+          kind: 'embed',
+          title: '异步电动机的人为机械特性（三）：改变定子频率',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-frequency.html',
+        },
+        {
+          id: 'induction-drives-mechanical-characteristic-pole-changing',
+          kind: 'embed',
+          title: '异步电动机的人为机械特性（四）：改变磁场极对数',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-pole-changing.html',
+        },
+        {
+          id: 'induction-drives-review-torque-slip',
+          kind: 'embed',
+          title: '例 4.1.1：由转差率求转矩与反求转差率',
+          chapterId: chapter.id,
+          embedUrl:
+            '/induction-mechanical-characteristic-review-torque-slip.html',
+        },
+        {
+          id: 'induction-drives-review-speed',
+          kind: 'embed',
+          title: '例 4.1.2：四种工况下的稳态转速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-review-speed.html',
+        },
+        {
+          id: 'induction-drives-review-catalog',
+          kind: 'embed',
+          title: '例 4.1.3：由电动机产品目录求额定量与起动量',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-review-catalog.html',
+        },
+        {
+          id: 'induction-drives-review-voltage-torque',
+          kind: 'embed',
+          title: '例 4.1.4：降压前后的最大转矩与起动转矩',
+          chapterId: chapter.id,
+          embedUrl:
+            '/induction-mechanical-characteristic-review-voltage-torque.html',
+        },
+        {
+          id: 'induction-drives-review-load-starting',
+          kind: 'embed',
+          title: '例 4.1.5：带载运行与直接起动的校核',
+          chapterId: chapter.id,
+          embedUrl:
+            '/induction-mechanical-characteristic-review-load-starting.html',
+        },
+        {
+          id: 'induction-drives-review-maximum-torque',
+          kind: 'embed',
+          title: '例 4.1.6：电压与频率对最大转矩的影响',
+          chapterId: chapter.id,
+          embedUrl:
+            '/induction-mechanical-characteristic-review-maximum-torque.html',
+        },
+        {
+          id: 'induction-drives-load-characteristics',
+          kind: 'load-characteristic-summary',
+          title: '负载的机械特性：四类典型生产负载',
+          chapterId: chapter.id,
+        },
+        {
+          id: 'induction-drives-operating-point-stability',
+          kind: 'induction-stability',
+          title: '异步电动机的稳定与不稳定工作点',
+          chapterId: chapter.id,
+        },
+        {
+          id: 'induction-drives-starting',
+          kind: 'embed',
+          title: '三相异步电动机的启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-motor-starting.html',
         },
       );
     }

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的人为机械特性（二）：改变转子电阻</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-rotor-resistance.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-rotor-resistance.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson resistance-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机的人为机械特性（二）：改变转子电阻</h1>
+        <p>
+          绕线转子串入外接电阻，保持定子电压和频率不变。按忽略定子阻抗压降的简化模型，最大转矩
+          <i>T</i><sub>M</sub> 不变，峰值随电阻增大向右移。
+        </p>
+      </header>
+
+      <div class="resistance-layout">
+        <figure class="panel resistance-plot">
+          <figcaption>
+            <strong>转矩–转差率曲线</strong>
+            <div class="resistance-legend">
+              <span class="natural-key">固有特性</span>
+              <span>当前特性</span>
+            </div>
+          </figcaption>
+          <svg
+            viewBox="0 0 800 475"
+            role="img"
+            aria-labelledby="resistance-plot-title resistance-plot-description"
+          >
+            <title id="resistance-plot-title">转子电阻对转矩特性的影响</title>
+            <desc id="resistance-plot-description">
+              横轴为转差率 s，纵轴为电磁转矩与最大转矩之比。 M 为最大转矩点，S
+              为 s = 1 时的起动点。灰绿色虚线为不串电阻时的固有特性。
+            </desc>
+            <rect
+              class="reverse-region"
+              x="454"
+              y="74"
+              width="296"
+              height="342"
+            />
+            <path
+              class="plot-grid"
+              d="M84 254H750 M269 416V74 M639 416V74 M750 416V74"
+            />
+            <path class="peak-guide" d="M84 92H750" />
+            <path class="standstill-guide" d="M454 74V416" />
+            <path
+              class="plot-axes"
+              d="M84 62V416H770 M78 72l6-10 6 10 M760 410l10 6-10 6 M78 92h6 M78 254h6 M269 416v6 M454 416v6 M639 416v6 M750 416v6"
+            />
+            <text class="plot-variable" x="36" y="42">
+              T / T
+              <tspan baseline-shift="sub" font-size="70%">M</tspan>
+            </text>
+            <text x="71" y="99" text-anchor="end">1.0</text>
+            <text x="71" y="261" text-anchor="end">0.5</text>
+            <g text-anchor="middle">
+              <text x="84" y="445">0</text>
+              <text x="269" y="445">0.5</text>
+              <text class="standstill-label" x="454" y="445">1.0（堵转）</text>
+              <text x="639" y="445">1.5</text>
+              <text x="750" y="445">1.8</text>
+            </g>
+            <text class="plot-variable" x="784" y="423">s</text>
+            <text class="reverse-label" x="602" y="391" text-anchor="middle">
+              s &gt; 1 · 转子反转
+            </text>
+            <path id="critical-slip-guide" class="critical-slip-guide" />
+            <path id="natural-curve" class="natural-curve" />
+            <path id="resistance-curve" class="resistance-curve" />
+            <g id="peak-point" class="resistance-point">
+              <circle r="8" />
+              <text x="13" y="-14">M</text>
+            </g>
+            <g id="start-point" class="resistance-point">
+              <path d="M0-6 6 0 0 6-6 0Z" />
+              <text x="-15" y="-14" text-anchor="end">S</text>
+            </g>
+          </svg>
+          <p class="resistance-plot-note">
+            <b>M</b> 最大转矩点 <b>S</b> 起动点（<i>s</i> = 1）
+          </p>
+        </figure>
+
+        <section class="panel resistance-controls" aria-label="转子电阻调节">
+          <div class="resistance-setting">
+            <div class="resistance-setting-label">
+              <label for="rotor-resistance"
+                >转子总电阻 <i>R</i><sub>2</sub></label
+              >
+              <output for="rotor-resistance">
+                <span id="resistance-value"></span> <i>X</i><sub>2</sub>
+              </output>
+            </div>
+            <input
+              type="range"
+              id="rotor-resistance"
+              min="0.34"
+              max="1.66"
+              step="0.01"
+              value="0.65"
+              aria-describedby="resistance-definition"
+            />
+            <div class="resistance-limits" aria-hidden="true">
+              <span>0.34（无外接电阻）</span>
+              <span>1.00</span>
+              <span>1.66</span>
+            </div>
+            <p id="resistance-definition">
+              <i>R</i><sub>2</sub> 含绕组和外串电阻，<i>X</i
+              ><sub>2</sub> 为堵转时的转子漏抗。
+            </p>
+          </div>
+
+          <dl class="resistance-readouts">
+            <div>
+              <dt>临界转差率 <i>s</i><sub>M</sub></dt>
+              <dd id="critical-slip"></dd>
+              <dd class="resistance-equation">
+                <i>s</i><sub>M</sub> = <i>R</i><sub>2</sub>/<i>X</i><sub>2</sub>
+              </dd>
+            </div>
+            <div>
+              <dt>起动转矩 <i>T</i><sub>st</sub> / <i>T</i><sub>M</sub></dt>
+              <dd id="start-torque"></dd>
+              <dd class="resistance-equation">
+                2<i>s</i><sub>M</sub> / (1 + <i>s</i><sub>M</sub><sup>2</sup>)
+              </dd>
+            </div>
+          </dl>
+
+          <table class="resistance-cases">
+            <caption>
+              继续增大
+              <i>R</i
+              ><sub>2</sub>
+              时
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">电阻与电抗</th>
+                <th scope="col">峰值位置</th>
+                <th scope="col">起动转矩</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-case="below">
+                <th scope="row">
+                  <i>R</i><sub>2</sub> &lt; <i>X</i><sub>2</sub>
+                </th>
+                <td><i>s</i><sub>M</sub> &lt; 1</td>
+                <td>随电阻增大而上升 ↑</td>
+              </tr>
+              <tr data-case="equal">
+                <th scope="row"><i>R</i><sub>2</sub> = <i>X</i><sub>2</sub></th>
+                <td><i>s</i><sub>M</sub> = 1</td>
+                <td>达到最大值 <i>T</i><sub>M</sub></td>
+              </tr>
+              <tr data-case="above">
+                <th scope="row">
+                  <i>R</i><sub>2</sub> &gt; <i>X</i><sub>2</sub>
+                </th>
+                <td><i>s</i><sub>M</sub> &gt; 1</td>
+                <td>随电阻增大而下降 ↓</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

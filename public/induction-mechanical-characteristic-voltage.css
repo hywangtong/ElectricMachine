@@ -1,0 +1,246 @@
+.voltage-page {
+  --rated-color: #547a72;
+  --current-color: #a64f20;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+}
+
+.voltage-page .page-head h1 {
+  font-size: 40px;
+}
+
+.voltage-page .page-head p {
+  margin-top: 9px;
+  font-size: 22px;
+}
+
+.voltage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.voltage-plots {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 16px 12px;
+}
+
+.voltage-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  font-size: 20px;
+}
+
+.voltage-charts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.voltage-charts::before {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  background: #dce8e3;
+  content: '';
+}
+
+.voltage-plot {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.voltage-plot figcaption {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.voltage-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  margin-right: 8px;
+  border-top: 4px solid var(--current-color);
+  vertical-align: middle;
+}
+
+.voltage-legend .voltage-reference::before {
+  border-top: 4px dashed var(--rated-color);
+}
+
+.voltage-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.voltage-plot svg text {
+  fill: #365e55;
+  font-size: 21px;
+}
+
+.voltage-plot .variable {
+  font:
+    italic 25px Cambria,
+    serif;
+}
+
+.voltage-plot svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.voltage-grid {
+  stroke: #dce8e3;
+  stroke-width: 1.5;
+}
+
+.voltage-axes {
+  stroke: #53736c;
+  stroke-width: 2;
+}
+
+.voltage-critical line {
+  stroke: #36648a;
+  stroke-dasharray: 6 5;
+  stroke-width: 2;
+}
+
+.voltage-plot .voltage-critical text {
+  fill: #36648a;
+}
+
+.voltage-rated-curve {
+  stroke: var(--rated-color);
+  stroke-width: 4;
+  stroke-dasharray: 9 8;
+}
+
+.voltage-current-curve {
+  stroke: var(--current-color);
+  stroke-width: 5;
+}
+
+.voltage-point circle {
+  fill: #fff;
+  stroke: var(--current-color);
+  stroke-width: 3;
+}
+
+.voltage-point text {
+  font-family: Cambria, serif;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+
+.voltage-controls {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: 24px;
+}
+
+.voltage-setting > div,
+.voltage-readouts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.voltage-setting label {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.voltage-setting output {
+  color: var(--current-color);
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.voltage-setting input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 4px 0 0;
+  accent-color: var(--current-color);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.voltage-setting input:focus-visible {
+  outline: 2px solid var(--current-color);
+  outline-offset: 3px;
+}
+
+.voltage-limits,
+#voltage-unit {
+  color: #486961;
+  font-size: 18px;
+}
+
+#voltage-unit {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.voltage-law {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-left: 4px solid var(--current-color);
+  border-radius: 8px;
+  background: #fff5e8;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.voltage-equation {
+  color: #853d18;
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 28px;
+}
+
+.voltage-page sub,
+.voltage-page sup {
+  line-height: 0;
+}
+
+.voltage-readouts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: 22px;
+}
+
+.voltage-readouts > div {
+  padding-bottom: 9px;
+  border-bottom: 1px solid #dce8e3;
+}
+
+.voltage-readouts dd {
+  margin: 0;
+  color: #853d18;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.voltage-note {
+  color: #365e55;
+  font-size: 21px;
+  line-height: 1.45;
+}

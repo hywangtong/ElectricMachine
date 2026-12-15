@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.6：电压与频率对最大转矩的影响</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.1.6 · 电压与频率对最大转矩的影响</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">沿用例 4.1.5 的三相异步电动机</h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>15</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>2930</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.2</b></dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>逐项求最大转矩</strong>
+            <ol>
+              <li>只降压，<i>U</i><sub>1</sub> = 0.8<i>U</i><sub>N</sub>。</li>
+              <li>只升频，<i>f</i><sub>1</sub> = 1.25<i>f</i><sub>N</sub>。</li>
+              <li>
+                同时降压降频，<i>U</i><sub>1</sub> = 0.8<i>U</i><sub>N</sub>，<i
+                  >f</i
+                ><sub>1</sub> = 0.8<i>f</i><sub>N</sub>。
+              </li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.1.6 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <div class="solution-note">
+            <p>
+              额定电压、额定频率下的最大转矩约为 107.55
+              N·m。忽略定子阻抗压降时，<i>T</i><sub>M</sub> ∝ (<i>U</i
+              ><sub>1</sub>/<i>f</i><sub>1</sub>)<sup>2</sup>。
+            </p>
+          </div>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>只降压至额定值的 80%</h2>
+                <p>
+                  <i>T</i><sub>M</sub>&prime; = <i>T</i><sub>M</sub>(<i>U</i
+                  ><sub>1</sub>/<i>U</i><sub>N</sub>)<sup>2</sup> = 0.8<sup
+                    >2</sup
+                  ><i>T</i><sub>M</sub> ≈ <b>68.83 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>只升频至额定值的 125%</h2>
+                <p>
+                  <i>T</i><sub>M</sub>&prime; = <i>T</i><sub>M</sub>(<i>f</i
+                  ><sub>N</sub>/<i>f</i><sub>1</sub>)<sup>2</sup> = <i>T</i
+                  ><sub>M</sub>/1.25<sup>2</sup> ≈ <b>68.83 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>同时降压降频至额定值的 80%</h2>
+                <p>
+                  <i>T</i><sub>M</sub>&prime; = <i>T</i
+                  ><sub>M</sub>(0.8/0.8)<sup>2</sup> ≈ <b>107.55 N·m</b>
+                </p>
+                <p class="step-context">压频比保持恒定，最大转矩保持原值。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

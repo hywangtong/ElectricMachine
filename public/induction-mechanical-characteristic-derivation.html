@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机机械特性实用公式的推导</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-electromagnetic-torque.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-derivation.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-electromagnetic-torque.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson torque-derivation-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>机械特性实用公式的推导</h1>
+        <p>沿用忽略定子阻抗压降的模型，用临界转差率和最大转矩表示电磁转矩。</p>
+      </header>
+
+      <ol class="torque-steps" aria-label="机械特性实用公式推导步骤">
+        <li class="torque-step is-current" aria-current="step">
+          <div class="step-description">
+            <h2>写出已知公式</h2>
+            <p>电磁转矩、临界转差率与最大转矩。</p>
+          </div>
+          <div class="step-math">
+            <math>
+              <mi>T</mi><mo>=</mo
+              ><msub><mi>K</mi><mi mathvariant="normal">T</mi></msub>
+              <mfrac>
+                <mrow>
+                  <mi>s</mi><mi>p</mi><msub><mi>R</mi><mn>2</mn></msub>
+                  <msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup>
+                </mrow>
+                <mrow>
+                  <msub><mi>f</mi><mn>1</mn></msub
+                  ><mo>[</mo> <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn> </msup
+                  ><mo>]</mo>
+                </mrow>
+              </mfrac>
+            </math>
+            <math class="substitution">
+              <msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+              ><mo>=</mo>
+              <mfrac
+                ><msub><mi>R</mi><mn>2</mn></msub
+                ><msub><mi>X</mi><mn>2</mn></msub></mfrac
+              >
+            </math>
+            <math class="substitution">
+              <msub><mi>T</mi><mi mathvariant="normal">M</mi></msub>
+              <mo>=</mo><msub><mi>K</mi><mi mathvariant="normal">T</mi></msub>
+              <mfrac>
+                <mrow
+                  ><mi>p</mi
+                  ><msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup></mrow
+                >
+                <mrow
+                  ><mn>2</mn><msub><mi>f</mi><mn>1</mn></msub
+                  ><msub><mi>X</mi><mn>2</mn></msub></mrow
+                >
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>改写转矩式的分母</h2>
+            <p>
+              当 <i>s</i> ≠ 0 时，提出 <i>sR</i><sub>2</sub><i>X</i
+              ><sub>2</sub>。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+              ><mo>+</mo>
+              <msup>
+                <mrow
+                  ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                  ><mo>)</mo></mrow
+                >
+                <mn>2</mn> </msup
+              ><mo>=</mo>
+              <mrow class="substitution">
+                <mi>s</mi><msub><mi>R</mi><mn>2</mn></msub
+                ><msub><mi>X</mi><mn>2</mn></msub>
+              </mrow>
+              <mo>(</mo>
+              <mfrac>
+                <mrow
+                  ><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub></mrow
+                >
+                <msub><mi>R</mi><mn>2</mn></msub> </mfrac
+              ><mo>+</mo>
+              <mfrac>
+                <msub><mi>R</mi><mn>2</mn></msub>
+                <mrow
+                  ><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub></mrow
+                > </mfrac
+              ><mo>)</mo>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>约分并代入临界转差率</h2>
+            <p>
+              约去 <i>sR</i><sub>2</sub>，用 <i>s</i><sub>M</sub> 代替 <i>R</i
+              ><sub>2</sub>/<i>X</i><sub>2</sub>。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>=</mo>
+              <mrow class="substitution">
+                <msub><mi>K</mi><mi mathvariant="normal">T</mi></msub>
+                <mfrac>
+                  <mrow
+                    ><mi>p</mi
+                    ><msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup></mrow
+                  >
+                  <mrow
+                    ><msub><mi>f</mi><mn>1</mn></msub
+                    ><msub><mi>X</mi><mn>2</mn></msub></mrow
+                  >
+                </mfrac>
+              </mrow>
+              <mo>⋅</mo>
+              <mfrac>
+                <mn>1</mn>
+                <mrow>
+                  <mfrac
+                    ><mi>s</mi
+                    ><msub
+                      ><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                    ></mfrac
+                  >
+                  <mo>+</mo>
+                  <mfrac
+                    ><msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                    ><mi>s</mi></mfrac
+                  >
+                </mrow>
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>代入最大转矩</h2>
+            <p>
+              将第 1 步的最大转矩式两边乘以 2，得到上一式中标绿的系数为 2<i>T</i
+              ><sub>M</sub>。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <div class="torque-result">
+              <math>
+                <mi>T</mi><mo>=</mo>
+                <mfrac>
+                  <mrow
+                    ><mn>2</mn
+                    ><msub
+                      ><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                    ></mrow
+                  >
+                  <mrow>
+                    <mfrac
+                      ><mi>s</mi
+                      ><msub
+                        ><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                      ></mfrac
+                    >
+                    <mo>+</mo>
+                    <mfrac
+                      ><msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+                      ><mi>s</mi></mfrac
+                    >
+                  </mrow>
+                </mfrac>
+              </math>
+            </div>
+            <p class="synchronous-note">
+              同步转速时 <i>s</i> = 0，原式给出 <i>T</i> = 0。
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <footer class="torque-controls" aria-label="推导演示控制">
+        <span id="step-count" role="status">第 1 步 / 共 4 步</span>
+        <button id="previous-step" type="button" disabled>← 上一步</button>
+        <button id="next-step" type="button">下一步 →</button>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.1：由转差率求转矩与反求转差率</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.1.1 · 由转差率求转矩与反求转差率</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">一台三相异步电动机</h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>4</b> kW</dd>
+            </div>
+            <div>
+              <dt>同步转速</dt>
+              <dd><i>n</i><sub>0</sub> = <b>750</b> r/min</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>720</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.0</b></dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求解</strong>
+            <ol>
+              <li>当 <i>s</i> = 0.03 时，求电磁转矩 <i>T</i>。</li>
+              <li>当 <i>T</i> = 50 N·m 时，求稳定运行的转差率 <i>s</i>。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.1.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>求机械特性参数</h2>
+                <p>
+                  <i>s</i><sub>N</sub> = (750 − 720)/750 = 0.04，<i>T</i
+                  ><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) ≈ 53.05 N·m
+                </p>
+                <math display="block"
+                  ><msub><mi>s</mi><mtext>M</mtext></msub
+                  ><mo>=</mo><msub><mi>s</mi><mtext>N</mtext></msub
+                  ><mrow
+                    ><mo>(</mo><msub><mi>α</mi><mtext>MT</mtext></msub
+                    ><mo>+</mo
+                    ><msqrt
+                      ><mrow
+                        ><msup
+                          ><msub><mi>α</mi><mtext>MT</mtext></msub
+                          ><mn>2</mn></msup
+                        ><mo>−</mo><mn>1</mn></mrow
+                      ></msqrt
+                    ><mo>)</mo></mrow
+                  ><mo>≈</mo><mn>0.1493</mn></math
+                >
+                <p>
+                  <i>T</i><sub>M</sub> = <i>α</i><sub>MT</sub><i>T</i
+                  ><sub>N</sub> ≈ 106.10 N·m
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>已知转差率求转矩</h2>
+                <math display="block"
+                  ><mi>T</mi><mo>=</mo
+                  ><mfrac
+                    ><mrow
+                      ><mn>2</mn><msub><mi>T</mi><mtext>M</mtext></msub></mrow
+                    ><mrow
+                      ><mfrac
+                        ><mi>s</mi
+                        ><msub><mi>s</mi><mtext>M</mtext></msub></mfrac
+                      ><mo>+</mo
+                      ><mfrac
+                        ><msub><mi>s</mi><mtext>M</mtext></msub
+                        ><mi>s</mi></mfrac
+                      ></mrow
+                    ></mfrac
+                  ></math
+                >
+                <p>代入 <i>s</i> = 0.03，得 <i>T</i> ≈ <b>40.99 N·m</b>。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>已知转矩反求转差率</h2>
+                <math display="block"
+                  ><mi>s</mi><mo>=</mo><msub><mi>s</mi><mtext>M</mtext></msub
+                  ><mrow
+                    ><mo>[</mo
+                    ><mfrac
+                      ><msub><mi>T</mi><mtext>M</mtext></msub
+                      ><mi>T</mi></mfrac
+                    ><mo>−</mo
+                    ><msqrt
+                      ><mrow
+                        ><msup
+                          ><mrow
+                            ><mo>(</mo
+                            ><mfrac
+                              ><msub><mi>T</mi><mtext>M</mtext></msub
+                              ><mi>T</mi></mfrac
+                            ><mo>)</mo></mrow
+                          ><mn>2</mn></msup
+                        ><mo>−</mo><mn>1</mn></mrow
+                      ></msqrt
+                    ><mo>]</mo></mrow
+                  ></math
+                >
+                <p class="step-context">
+                  稳定支满足 <i>s</i> &lt; <i>s</i><sub>M</sub>，取较小根，得
+                  <i>s</i> ≈ <b>0.0374</b>。
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

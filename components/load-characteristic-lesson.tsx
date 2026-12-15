@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import type { LoadCharacteristicKind } from '@/content/course';
 
 type LoadCharacteristicData = {
@@ -91,6 +92,139 @@ const loadOrder: LoadCharacteristicKind[] = [
   'fan',
   'constant-power',
 ];
+
+const loadSummary: Array<{
+  load: LoadCharacteristicKind;
+  targetId: string;
+}> = [
+  {
+    load: 'resistive-constant-torque',
+    targetId: 'dc-drives-load-resistive-constant-torque',
+  },
+  {
+    load: 'potential-constant-torque',
+    targetId: 'dc-drives-load-potential-constant-torque',
+  },
+  { load: 'fan', targetId: 'dc-drives-load-fan' },
+  {
+    load: 'constant-power',
+    targetId: 'dc-drives-load-constant-power',
+  },
+];
+
+function LoadMiniChart({ load }: { load: LoadCharacteristicKind }) {
+  const data = loadData[load];
+  const centered = data.axisMode !== 'positive';
+  const originX =
+    data.axisMode === 'reaction'
+      ? 130
+      : data.axisMode === 'potential'
+        ? 55
+        : 28;
+  const originY = centered ? 85 : 150;
+  const curve = {
+    'resistive-constant-torque': 'M 83 94 V 143 M 177 76 V 27',
+    'potential-constant-torque': 'M 165 27 V 143',
+    fan: 'M 28 150 C 58 127 78 91 112 69 C 148 45 187 31 229 26',
+    'constant-power':
+      'M 55 27 C 67 70 88 105 122 123 C 153 139 188 145 229 146',
+  }[load];
+
+  return (
+    <svg
+      className="load-summary-chart"
+      viewBox="0 0 260 175"
+      aria-label={`${data.title}：${data.curveLabel}`}
+    >
+      <path
+        className="load-summary-axis"
+        d={`M 18 ${originY} H 241 M 232 ${originY - 6} L 241 ${originY} L 232 ${originY + 6} M ${originX} 158 V 15 M ${originX - 6} 24 L ${originX} 15 L ${originX + 6} 24`}
+      />
+      <path className="load-summary-curve" d={curve} />
+      <text className="load-summary-axis-label" x="244" y={originY + 5}>
+        Tₗ
+      </text>
+      <text className="load-summary-axis-label" x={originX - 5} y="12">
+        n
+      </text>
+      <text className="load-summary-origin" x={originX - 12} y={originY + 17}>
+        0
+      </text>
+      {load === 'resistive-constant-torque' && (
+        <>
+          <text className="load-summary-value" x="180" y="24">
+            +Tₗ₀
+          </text>
+          <text className="load-summary-value" x="48" y="157">
+            −Tₗ₀
+          </text>
+        </>
+      )}
+      {load === 'potential-constant-torque' && (
+        <text className="load-summary-value" x="169" y="24">
+          +Tₗ₀
+        </text>
+      )}
+    </svg>
+  );
+}
+
+export function LoadCharacteristicSummary({
+  onNavigate,
+}: {
+  onNavigate: (id: string) => void;
+}) {
+  return (
+    <div className="load-characteristic-body load-summary-body">
+      <div className="eyebrow">
+        <span />
+        异步拖动 <b>负载的机械特性 · 四类典型负载</b>
+      </div>
+      <div className="load-characteristic-heading load-summary-heading">
+        <div>
+          <h1>负载的机械特性</h1>
+          <p>认识 n = f(Tₗ)：负载转矩怎样随转速变化？</p>
+        </div>
+        <span>纵轴 n · 横轴 Tₗ</span>
+      </div>
+      <div className="load-summary-grid">
+        {loadSummary.map(({ load, targetId }, index) => {
+          const data = loadData[load];
+          return (
+            <section className="load-summary-card" key={load}>
+              <div className="load-summary-card-heading">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h2>{data.title}</h2>
+                <small>{data.tag}</small>
+              </div>
+              <div className="load-summary-card-content">
+                <LoadMiniChart load={load} />
+                <div className="load-summary-copy">
+                  <strong>{data.formula}</strong>
+                  <p>{data.lead}</p>
+                  <span>典型机械：{data.examples}</span>
+                </div>
+              </div>
+              <button
+                className="load-summary-link"
+                type="button"
+                onClick={() => onNavigate(targetId)}
+                aria-label={`前往直流电机电力拖动第 ${13 + index} 页：${data.title}`}
+              >
+                直流拖动 · 第 {13 + index} 页
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </section>
+          );
+        })}
+      </div>
+      <p className="load-summary-note">
+        实际负载可由基本特性组合：例如实际通风机负载常含空载转矩 T₀，可表示为 Tₗ
+        = T₀ + Kn²。
+      </p>
+    </div>
+  );
+}
 
 export function LoadCharacteristicLesson({
   load,

@@ -1,0 +1,104 @@
+.drive-review-example {
+  grid-template-rows: 72px minmax(0, 1fr);
+}
+
+.drive-review-example .given-grid {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.drive-review-example .given-grid dd {
+  white-space: normal;
+}
+
+.drive-review-example .given-grid-dense {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.drive-review-example .given-grid-dense div {
+  padding: 10px 12px;
+}
+
+.drive-review-example .given-grid-dense dd {
+  font-size: 20px;
+}
+
+.drive-review-example .given-grid-dense dd b {
+  font-size: 24px;
+}
+
+.drive-review-example.is-revealed .given-grid-dense {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drive-review-example.is-revealed .given-grid-dense div {
+  padding: 8px;
+}
+
+.drive-review-example.is-revealed .given-grid-dense dd {
+  font-size: 16px;
+}
+
+.drive-review-example.is-revealed .given-grid-dense dd b {
+  font-size: 18px;
+}
+
+.drive-review-example .question-tasks,
+.drive-review-example.is-revealed .question-tasks {
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: 8px;
+}
+
+.drive-review-example .solution-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+  gap: 10px;
+}
+
+.drive-review-example .solution-steps {
+  flex: 1;
+  grid-template-rows: none;
+  gap: 8px;
+}
+
+.drive-review-example .solution-steps li {
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: 8px 12px;
+  gap: 10px;
+}
+
+.drive-review-example .step-index {
+  width: 36px;
+  height: 36px;
+}
+
+.drive-review-example .solution-steps h2 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.drive-review-example .solution-steps p,
+.drive-review-example math {
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.drive-review-example math {
+  margin: 4px 0;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+}
+
+.drive-review-example .step-context {
+  font-family: inherit;
+  font-size: 18px;
+}
+
+.drive-review-example .solution-steps b {
+  color: #b25d3f;
+}
+
+.drive-review-example .solution-note {
+  font-size: 17px;
+}

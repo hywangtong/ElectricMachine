@@ -1,0 +1,59 @@
+.load-torque-example {
+  grid-template-rows: 72px minmax(0, 1fr);
+}
+
+.load-torque-example .given-grid,
+.load-torque-example.is-revealed .given-grid {
+  grid-template-columns: 1fr;
+}
+
+.load-torque-example .question-tasks,
+.load-torque-example.is-revealed .question-tasks {
+  grid-template-columns: 1fr;
+  align-content: center;
+}
+
+.load-torque-example.is-revealed .question-tasks ol {
+  font-size: 21px;
+}
+
+.load-torque-example .solution-panel {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.handbook-data {
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: #38594f;
+  background: #e8f3ee;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.handbook-data span {
+  display: inline-block;
+  margin-right: 22px;
+  color: #173b3b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.load-torque-example .solution-steps {
+  grid-template-rows: 1.35fr 1fr 1fr;
+}
+
+.load-torque-example .solution-steps h2 {
+  font-size: 22px;
+}
+
+.load-torque-example math {
+  margin: 3px 0 6px;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-size: 25px;
+}
+
+.load-torque-example .torque-verdict {
+  font-family: inherit;
+  font-size: 19px;
+}

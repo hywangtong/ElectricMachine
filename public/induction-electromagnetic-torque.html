@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机：电磁转矩公式推导</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-electromagnetic-torque.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-electromagnetic-torque.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson torque-derivation-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>电磁转矩公式推导</h1>
+        <p>从气隙电磁功率出发，将电磁转矩写成转差率、电压和电机参数的函数。</p>
+      </header>
+
+      <ol class="torque-steps" aria-label="电磁转矩推导步骤">
+        <li class="torque-step is-current" aria-current="step">
+          <div class="step-description">
+            <h2>展开气隙电磁功率</h2>
+            <p><i>p</i> 为极对数，<i>m</i><sub>2</sub> 为转子相数。</p>
+          </div>
+          <div class="step-math">
+            <math>
+              <mi>T</mi><mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><mi>p</mi><msub><mi>P</mi><mi>e</mi></msub></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><msub><mi>m</mi><mn>2</mn></msub
+                  ><mi>p</mi></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <msub><mi>E</mi><mn>2</mn></msub>
+              <msub><mi>I</mi><mn>2</mn></msub>
+              <mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>代入转子电流与功率因数</h2>
+            <p>
+              转子运行时的电动势为 <i>sE</i><sub>2</sub>，漏抗为 <i>sX</i
+              ><sub>2</sub>。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><msub><mi>m</mi><mn>2</mn></msub
+                  ><mi>p</mi></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <msub><mi>E</mi><mn>2</mn></msub>
+              <mfrac class="substitution">
+                <mrow
+                  ><mi>s</mi><msub><mi>E</mi><mn>2</mn></msub></mrow
+                >
+                <msqrt>
+                  <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn>
+                  </msup>
+                </msqrt>
+              </mfrac>
+              <mfrac class="substitution">
+                <msub><mi>R</mi><mn>2</mn></msub>
+                <msqrt>
+                  <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn>
+                  </msup>
+                </msqrt>
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>合并两个根式分母</h2>
+            <p>将相同的根式相乘，将两个 <i>E</i><sub>2</sub> 合为平方。</p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><msub><mi>m</mi><mn>2</mn></msub
+                  ><mi>p</mi></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <mfrac>
+                <mrow>
+                  <mi>s</mi><msub><mi>R</mi><mn>2</mn></msub>
+                  <msubsup><mi>E</mi><mn>2</mn><mn>2</mn></msubsup>
+                </mrow>
+                <mrow>
+                  <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn>
+                  </msup>
+                </mrow>
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>用主磁通表示转子电动势</h2>
+            <p><i>E</i><sub>2</sub> 为转子静止时的每相感应电动势。</p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><msub><mi>m</mi><mn>2</mn></msub
+                  ><mi>p</mi></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <mfrac>
+                <mrow
+                  ><mi>s</mi><msub><mi>R</mi><mn>2</mn></msub></mrow
+                >
+                <mrow>
+                  <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn>
+                  </msup>
+                </mrow>
+              </mfrac>
+              <msup class="substitution">
+                <mrow>
+                  <mo>(</mo><mn>4.44</mn><msub><mi>f</mi><mn>1</mn></msub>
+                  <msub><mi>k</mi><mi>w2</mi></msub
+                  ><msub><mi>N</mi><mn>2</mn></msub>
+                  <msub><mi>Φ</mi><mi>m</mi></msub
+                  ><mo>)</mo>
+                </mrow>
+                <mn>2</mn>
+              </msup>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>用定子相电压求主磁通</h2>
+            <p>
+              忽略定子电阻 <i>R</i><sub>1</sub> 与漏抗 <i>X</i
+              ><sub>1</sub> 的压降。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <msub><mi>U</mi><mn>1</mn></msub
+              ><mo>≈</mo> <msub><mi>E</mi><mn>1</mn></msub
+              ><mo>=</mo> <mn>4.44</mn><msub><mi>f</mi><mn>1</mn></msub>
+              <msub><mi>k</mi><mi>w1</mi></msub
+              ><msub><mi>N</mi><mn>1</mn></msub>
+              <msub><mi>Φ</mi><mi>m</mi></msub>
+            </math>
+            <math class="substitution">
+              <msub><mi>Φ</mi><mi>m</mi></msub
+              ><mo>≈</mo>
+              <mfrac>
+                <msub><mi>U</mi><mn>1</mn></msub>
+                <mrow>
+                  <mn>4.44</mn><msub><mi>f</mi><mn>1</mn></msub>
+                  <msub><mi>k</mi><mi>w1</mi></msub
+                  ><msub><mi>N</mi><mn>1</mn></msub>
+                </mrow>
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>代回主磁通并约分</h2>
+            <p>
+              括号内的
+              <span class="substitution">4.44<i>f</i><sub>1</sub></span>
+              在分子与分母各出现一次。
+            </p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>≈</mo>
+              <mfrac>
+                <mrow
+                  ><msub><mi>m</mi><mn>2</mn></msub
+                  ><mi>p</mi></mrow
+                >
+                <mrow
+                  ><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub></mrow
+                >
+              </mfrac>
+              <mfrac>
+                <mrow
+                  ><mi>s</mi><msub><mi>R</mi><mn>2</mn></msub></mrow
+                >
+                <mrow>
+                  <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn>
+                  </msup>
+                </mrow>
+              </mfrac>
+              <msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow class="substitution"
+                    ><mn>4.44</mn><msub><mi>f</mi><mn>1</mn></msub></mrow
+                  >
+                  <msub><mi>k</mi><mi>w2</mi></msub
+                  ><msub><mi>N</mi><mn>2</mn></msub>
+                  <mfrac>
+                    <msub><mi>U</mi><mn>1</mn></msub>
+                    <mrow>
+                      <mrow class="substitution"
+                        ><mn>4.44</mn><msub><mi>f</mi><mn>1</mn></msub></mrow
+                      >
+                      <msub><mi>k</mi><mi>w1</mi></msub
+                      ><msub><mi>N</mi><mn>1</mn></msub>
+                    </mrow>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mn>2</mn>
+              </msup>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>整理绕组系数项</h2>
+            <p>提出两侧绕组系数与匝数乘积之比的平方。</p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <mi>T</mi><mo>≈</mo>
+              <mfrac
+                ><msub><mi>m</mi><mn>2</mn></msub
+                ><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+              >
+              <msup class="substitution">
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mrow
+                      ><msub><mi>k</mi><mi>w2</mi></msub
+                      ><msub><mi>N</mi><mn>2</mn></msub></mrow
+                    >
+                    <mrow
+                      ><msub><mi>k</mi><mi>w1</mi></msub
+                      ><msub><mi>N</mi><mn>1</mn></msub></mrow
+                    >
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mn>2</mn>
+              </msup>
+              <mfrac>
+                <mrow>
+                  <mi>s</mi><mi>p</mi><msub><mi>R</mi><mn>2</mn></msub>
+                  <msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup>
+                </mrow>
+                <mrow>
+                  <msub><mi>f</mi><mn>1</mn></msub
+                  ><mo>[</mo> <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                  ><mo>+</mo>
+                  <msup>
+                    <mrow
+                      ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                      ><mo>)</mo></mrow
+                    >
+                    <mn>2</mn> </msup
+                  ><mo>]</mo>
+                </mrow>
+              </mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>定义 <i>K</i><sub>T</sub>，写出参数公式</h2>
+            <p>橙框为忽略定子阻抗压降时的电磁转矩。</p>
+          </div>
+          <div class="step-math" hidden>
+            <math>
+              <msub><mi>K</mi><mi mathvariant="normal">T</mi></msub
+              ><mo>=</mo>
+              <mfrac
+                ><msub><mi>m</mi><mn>2</mn></msub
+                ><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+              >
+              <msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mrow
+                      ><msub><mi>k</mi><mi>w2</mi></msub
+                      ><msub><mi>N</mi><mn>2</mn></msub></mrow
+                    >
+                    <mrow
+                      ><msub><mi>k</mi><mi>w1</mi></msub
+                      ><msub><mi>N</mi><mn>1</mn></msub></mrow
+                    >
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mn>2</mn>
+              </msup>
+            </math>
+            <div class="torque-result">
+              <math>
+                <mi>T</mi><mo>=</mo
+                ><msub><mi>K</mi><mi mathvariant="normal">T</mi></msub>
+                <mfrac>
+                  <mrow>
+                    <mi>s</mi><mi>p</mi><msub><mi>R</mi><mn>2</mn></msub>
+                    <msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup>
+                  </mrow>
+                  <mrow>
+                    <msub><mi>f</mi><mn>1</mn></msub
+                    ><mo>[</mo> <msubsup><mi>R</mi><mn>2</mn><mn>2</mn></msubsup
+                    ><mo>+</mo>
+                    <msup>
+                      <mrow
+                        ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                        ><mo>)</mo></mrow
+                      >
+                      <mn>2</mn> </msup
+                    ><mo>]</mo>
+                  </mrow>
+                </mfrac>
+              </math>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <footer class="torque-controls" aria-label="推导演示控制">
+        <span id="step-count" role="status">第 1 步 / 共 8 步</span>
+        <button id="previous-step" type="button" disabled>← 上一步</button>
+        <button id="next-step" type="button">下一步 →</button>
+      </footer>
+    </main>
+  </body>
+</html>

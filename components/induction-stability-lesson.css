@@ -1,0 +1,551 @@
+.slide-induction-stability {
+  padding: 28px 54px 0;
+  background:
+    radial-gradient(circle at 84% 16%, #edf6f1 0, transparent 31%), #fff;
+}
+.slide-induction-stability .slide-footer {
+  left: 54px;
+  right: 54px;
+  bottom: 14px;
+}
+.induction-stability-body {
+  padding-top: 9px;
+}
+.induction-stability-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+.induction-stability-heading h1 {
+  margin: 8px 0 4px;
+  color: #193d36;
+  font-size: 39px;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+.induction-stability-heading p {
+  margin: 0;
+  color: #72827d;
+  font-size: 19px;
+}
+.induction-stability-heading > span {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border: 1px solid #d8e3dc;
+  border-radius: 999px;
+  background: #f7faf7;
+  color: #648073;
+  font-size: 15px;
+}
+.induction-stability-criterion {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 13px;
+  padding: 10px 22px;
+  border: 1px solid #d5e3d9;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #edf5ef, #fafbf7);
+  color: #365f4d;
+}
+.induction-stability-criterion > div {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.induction-stability-criterion > div:first-child {
+  justify-content: center;
+  min-height: 48px;
+  padding: 5px 13px;
+  border: 2px solid #d2a15d;
+  border-radius: 10px;
+  background: #fff8e9;
+  box-shadow: 0 3px 10px #9a733015;
+  color: #7b572b;
+}
+.induction-stability-criterion > div:first-child strong {
+  color: #725027;
+}
+.induction-stability-criterion b {
+  font-size: 20px;
+  font-weight: 600;
+}
+.induction-stability-criterion strong {
+  font:
+    27px 'Cambria Math',
+    Georgia,
+    serif;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.induction-stability-criterion p {
+  margin: 0;
+  color: #6d7e74;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.induction-stability-criterion p b {
+  color: #3e6a53;
+  font-size: 18px;
+}
+.induction-stability-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 16px;
+  margin-top: 14px;
+}
+.induction-stability-plot-panel,
+.induction-stability-panel {
+  height: 520px;
+  border: 1px solid #d9e3dd;
+  border-radius: 15px;
+  background: #ffffffd9;
+}
+.induction-stability-plot-panel {
+  padding: 11px 17px 8px;
+}
+.induction-stability-plot-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #385f50;
+  font-size: 18px;
+}
+.induction-stability-plot-heading span {
+  color: #819087;
+  font-size: 14px;
+}
+.induction-stability-chart {
+  display: block;
+  width: 100%;
+  height: 452px;
+  overflow: visible;
+  user-select: none;
+}
+.induction-stability-chart text {
+  font-family: var(--font-sans);
+}
+.induction-stability-grid {
+  fill: none;
+  stroke: #dfe8e1;
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+.induction-stability-stable-region {
+  fill: #eaf5ed;
+}
+.induction-stability-unstable-region {
+  fill: #fcf0ec;
+}
+.induction-stability-region-label {
+  font-size: 18px;
+  font-weight: 600;
+}
+.induction-stability-region-label.stable {
+  fill: #4d8063;
+}
+.induction-stability-region-label.unstable {
+  fill: #ad7465;
+}
+.induction-stability-critical {
+  stroke: #9aab9e;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 6;
+}
+.induction-stability-axis {
+  fill: none;
+  stroke: #536f64;
+  stroke-width: 1.8;
+}
+.induction-stability-axis-label {
+  fill: #5c7569;
+  font-size: 19px;
+  font-style: italic;
+}
+.induction-stability-tick-label {
+  fill: #71877b;
+  font-size: 16px;
+}
+.induction-stability-motor-curve {
+  fill: none;
+  stroke: #c44f45;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.induction-stability-load-line {
+  stroke: #4d6094;
+  stroke-width: 2.4;
+}
+.induction-stability-curve-label {
+  fill: #b34841;
+  font-size: 18px;
+  font-weight: 600;
+}
+.induction-stability-load-label {
+  fill: #4d6094;
+  font-size: 20px;
+  font-style: italic;
+}
+.induction-stability-trail {
+  fill: none;
+  stroke: #d59a49;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.induction-stability-anchor circle {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.induction-stability-anchor.a circle {
+  fill: #36a269;
+}
+.induction-stability-anchor.b circle {
+  fill: #d95c50;
+}
+.induction-stability-anchor text {
+  font-size: 22px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5;
+}
+.induction-stability-anchor.a text {
+  fill: #278353;
+}
+.induction-stability-anchor.b text {
+  fill: #bd493f;
+}
+.induction-stability-live {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.induction-stability-live:active {
+  cursor: grabbing;
+}
+.induction-stability-live .hit-area {
+  fill: transparent;
+  stroke: none;
+}
+.induction-stability-live .point-core {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.induction-stability-live.a .point-core {
+  fill: #2e9e62;
+}
+.induction-stability-live.b .point-core {
+  fill: #d85449;
+}
+.induction-stability-live .point-halo {
+  fill: none;
+  stroke-width: 3;
+  opacity: 0.45;
+  animation: induction-point-pulse 1.8s ease-in-out infinite;
+}
+.induction-stability-live.a .point-halo {
+  stroke: #42a873;
+}
+.induction-stability-live.b .point-halo {
+  stroke: #dc695d;
+}
+.induction-stability-live:focus-visible .point-halo {
+  stroke: #b57b2e;
+  stroke-width: 5;
+  opacity: 1;
+}
+.induction-stability-drag-label {
+  fill: #8a7047;
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.induction-stability-guide {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 5;
+  animation: induction-guide-flow 1.4s linear infinite;
+}
+.induction-stability-guide.stable {
+  stroke: #4b9b70;
+}
+.induction-stability-guide.unstable {
+  stroke: #cc6c5e;
+}
+.induction-stability-motion-arrow {
+  fill: none;
+  stroke: #bd7a2d;
+  stroke-width: 3;
+}
+.induction-stability-motion-label {
+  fill: #a66a25;
+  font-size: 18px;
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.induction-stability-stalled-label {
+  fill: #b54c42;
+  font-size: 20px;
+  font-weight: 650;
+}
+.induction-stability-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  color: #73867b;
+  font-size: 14px;
+}
+.induction-stability-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.induction-stability-legend i {
+  width: 24px;
+  height: 4px;
+  border-radius: 4px;
+  background: #c44f45;
+}
+.induction-stability-legend i.load {
+  height: 3px;
+  background: #4d6094;
+}
+.induction-stability-legend i.point {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d59a49;
+}
+.induction-stability-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+.induction-stability-point-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.induction-stability-point-tabs button {
+  display: grid;
+  gap: 3px;
+  padding: 9px 7px;
+  border: 1px solid #dce4de;
+  border-radius: 9px;
+  background: #f8faf7;
+  color: #738279;
+  text-align: left;
+}
+.induction-stability-point-tabs button b {
+  font-size: 18px;
+  font-weight: 650;
+}
+.induction-stability-point-tabs button small {
+  font-size: 13px;
+}
+.induction-stability-point-tabs button[aria-pressed='true'].a {
+  border-color: #74af8c;
+  background: #ebf5ed;
+  color: #32734f;
+}
+.induction-stability-point-tabs button[aria-pressed='true'].b {
+  border-color: #d89a8e;
+  background: #fcf0ec;
+  color: #a84f45;
+}
+.induction-stability-dynamics-card {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #cfddd2;
+  border-radius: 11px;
+  background: #f8faf7;
+  box-shadow: 0 3px 10px #345c4c0a;
+}
+.induction-stability-equation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #dfe8e0;
+  color: #446554;
+}
+.induction-stability-equation strong {
+  font:
+    24px 'Cambria Math',
+    Georgia,
+    serif;
+  font-weight: 500;
+}
+.induction-stability-equation span {
+  color: #7b8b80;
+  font-size: 13px;
+}
+.induction-stability-readouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 7px;
+  padding: 10px 10px 0;
+}
+.induction-stability-readouts > div {
+  padding: 8px 5px;
+  border: 1px solid #e0e7e1;
+  border-radius: 8px;
+  text-align: center;
+  color: #7c8b82;
+  font-size: 13px;
+}
+.induction-stability-readouts b {
+  display: block;
+  margin-top: 3px;
+  color: #385d4c;
+  font:
+    22px 'Cambria Math',
+    Georgia,
+    serif;
+  font-weight: 600;
+}
+.induction-stability-direction {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 66px;
+  margin: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #edf5ee;
+  color: #397052;
+}
+.induction-stability-direction.decelerate,
+.induction-stability-direction.stalled {
+  background: #fcf0e9;
+  color: #a95a3f;
+}
+.induction-stability-direction.balanced {
+  background: #eff2f4;
+  color: #5c7180;
+}
+.induction-stability-direction > span {
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+.induction-stability-direction > div {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.induction-stability-direction b {
+  display: block;
+  font:
+    25px 'Cambria Math',
+    Georgia,
+    serif;
+  font-weight: 600;
+}
+.induction-stability-direction small {
+  display: inline;
+  margin: 0;
+  font-size: 15px;
+}
+.induction-stability-feedback {
+  min-height: 58px;
+  margin: 11px 2px 0;
+  color: #5e7468;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.induction-stability-chain {
+  display: grid;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.induction-stability-chain li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 8px;
+  color: #718178;
+  font-size: 14px;
+}
+.induction-stability-chain li > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #edf2ed;
+  color: #66806f;
+  font-size: 12px;
+}
+.induction-stability-chain b {
+  color: #456553;
+  font-weight: 600;
+}
+.induction-stability-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.induction-stability-actions button {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border: 1px solid #bfcfc2;
+  border-radius: 7px;
+  background: #f6f9f4;
+  color: #4f7059;
+  font-size: 15px;
+}
+.induction-stability-actions span {
+  color: #87948c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.induction-stability-note {
+  margin: 9px 0 0;
+  color: #829087;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.induction-stability-body button:focus-visible {
+  outline: 3px solid #b9833f;
+  outline-offset: 3px;
+}
+@keyframes induction-point-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    r: 17px;
+  }
+  50% {
+    opacity: 0.75;
+    r: 23px;
+  }
+}
+@keyframes induction-guide-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .induction-stability-live .point-halo,
+  .induction-stability-guide {
+    animation: none;
+  }
+}

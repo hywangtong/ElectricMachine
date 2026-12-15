@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的人为机械特性（一）：改变定子电压</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-voltage.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-voltage.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson voltage-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机的人为机械特性（一）：改变定子电压</h1>
+        <p>保持额定频率、绕组接法和等效电路参数，只改变定子电压。</p>
+      </header>
+
+      <div class="voltage-layout">
+        <div class="panel voltage-plots">
+          <div class="voltage-legend">
+            <span class="voltage-reference">固有特性（额定电压）</span>
+            <span>当前电压曲线</span>
+          </div>
+
+          <div class="voltage-charts">
+            <figure class="voltage-plot">
+              <figcaption>转矩–转差率</figcaption>
+              <svg
+                id="voltage-slip-plot"
+                viewBox="0 0 410 430"
+                role="img"
+                aria-labelledby="voltage-slip-title"
+              >
+                <title id="voltage-slip-title">
+                  转矩随转差率变化。改变电压时，两条曲线的峰值始终对应同一临界转差率。
+                </title>
+                <path
+                  class="voltage-grid"
+                  d="M57 107H377 M57 239H377 M217 56V371 M377 56V371"
+                />
+                <path
+                  class="voltage-axes"
+                  d="M57 43V371H390 M51 53l6-10 6 10 M380 365l10 6-10 6 M51 107h6 M51 239h6 M217 371v6 M377 371v6"
+                />
+                <g text-anchor="end">
+                  <text x="45" y="114">2</text>
+                  <text x="45" y="246">1</text>
+                </g>
+                <g text-anchor="middle">
+                  <text x="57" y="398">0</text>
+                  <text x="217" y="398">0.5</text>
+                  <text x="377" y="398">1</text>
+                </g>
+                <text x="57" y="28">
+                  电磁转矩
+                  <tspan class="variable">T/T</tspan>
+                  <tspan baseline-shift="sub" font-size="70%">N</tspan>
+                </text>
+                <text x="390" y="422" text-anchor="end">
+                  转差率
+                  <tspan class="variable">s</tspan>
+                </text>
+                <g class="voltage-critical">
+                  <line y1="-315" y2="6" />
+                  <text y="49" text-anchor="middle">
+                    <tspan class="variable">s</tspan>
+                    <tspan baseline-shift="sub" font-size="70%">M</tspan>
+                    =
+                    <tspan id="critical-slip"></tspan>
+                  </text>
+                </g>
+                <path class="voltage-rated-curve" />
+                <path class="voltage-current-curve" />
+                <g class="voltage-point peak-point">
+                  <circle r="6" />
+                  <text x="12" y="-10">M</text>
+                </g>
+                <g class="voltage-point start-point">
+                  <circle r="6" />
+                  <text x="-12" y="-10" text-anchor="end">S</text>
+                </g>
+              </svg>
+            </figure>
+
+            <figure class="voltage-plot">
+              <figcaption>转速–转矩</figcaption>
+              <svg
+                id="voltage-speed-plot"
+                viewBox="0 0 410 430"
+                role="img"
+                aria-labelledby="voltage-speed-title"
+              >
+                <title id="voltage-speed-title">
+                  转速随电磁转矩变化。改变电压时，两条曲线的最大转矩点始终对应同一临界转速。
+                </title>
+                <path
+                  class="voltage-grid"
+                  d="M57 56H377 M123 56V371 M189 56V371 M255 56V371 M321 56V371"
+                />
+                <path
+                  class="voltage-axes"
+                  d="M57 43V371H390 M51 53l6-10 6 10 M380 365l10 6-10 6 M51 56h6 M123 371v6 M189 371v6 M255 371v6 M321 371v6"
+                />
+                <text x="45" y="63" text-anchor="end">1</text>
+                <g text-anchor="middle">
+                  <text x="57" y="398">0</text>
+                  <text x="123" y="398">0.5</text>
+                  <text x="189" y="398">1.0</text>
+                  <text x="255" y="398">1.5</text>
+                  <text x="321" y="398">2.0</text>
+                </g>
+                <text x="57" y="28">
+                  转速
+                  <tspan class="variable">n/n₀</tspan>
+                </text>
+                <text x="390" y="422" text-anchor="end">
+                  电磁转矩
+                  <tspan class="variable">T/T</tspan>
+                  <tspan baseline-shift="sub" font-size="70%">N</tspan>
+                </text>
+                <g class="voltage-critical">
+                  <line x1="-6" x2="320" />
+                  <text
+                    x="-12"
+                    y="7"
+                    text-anchor="end"
+                    id="critical-speed"
+                  ></text>
+                </g>
+                <path class="voltage-rated-curve" />
+                <path class="voltage-current-curve" />
+                <g class="voltage-point peak-point">
+                  <circle r="6" />
+                  <text x="12" y="-10">M</text>
+                </g>
+                <g class="voltage-point start-point">
+                  <circle r="6" />
+                  <text y="-15" text-anchor="middle">S</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </div>
+
+        <section class="panel voltage-controls" aria-label="定子电压调节">
+          <div class="voltage-setting">
+            <div>
+              <label for="stator-voltage">定子电压</label>
+              <output for="stator-voltage" id="voltage-value">80%</output>
+            </div>
+            <input
+              type="range"
+              id="stator-voltage"
+              min="40"
+              max="100"
+              step="1"
+              value="80"
+              aria-describedby="voltage-unit"
+            />
+            <div class="voltage-limits" aria-hidden="true">
+              <span>40%</span>
+              <span>100%</span>
+            </div>
+            <p id="voltage-unit">以额定电压为 100%</p>
+          </div>
+
+          <div class="voltage-law">
+            <p class="voltage-equation">
+              <i>T</i>(<i>n</i>) = (<i>U</i><sub>1</sub>/<i>U</i
+              ><sub>1N</sub>)<sup>2</sup> <i>T</i><sub>固有</sub>(<i>n</i>)
+            </p>
+            <p>
+              按简化模型，同一转速下的转矩为额定电压时的
+              <strong id="torque-percent"></strong>。
+            </p>
+          </div>
+
+          <dl class="voltage-readouts">
+            <div>
+              <dt>最大转矩 <b>M</b></dt>
+              <dd><span id="peak-torque"></span> <i>T</i><sub>N</sub></dd>
+            </div>
+            <div>
+              <dt>起动转矩 <b>S</b></dt>
+              <dd><span id="start-torque"></span> <i>T</i><sub>N</sub></dd>
+            </div>
+          </dl>
+
+          <p class="voltage-note">
+            降压后，左图纵向压低，右图横向收窄。临界转差率和对应的临界转速保持不变。
+            电压回到 100% 时，每张图中的两条曲线重合。
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

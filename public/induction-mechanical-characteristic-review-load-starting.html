@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.5：带载运行与直接起动的校核</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.1.5 · 带载运行与直接起动的校核</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">一台三相异步电动机</h2>
+          <dl class="given-grid given-grid-dense">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>15</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定电压</dt>
+              <dd><i>U</i><sub>N</sub> = <b>380</b> V</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>2930</b> r/min</dd>
+            </div>
+            <div>
+              <dt>额定效率</dt>
+              <dd><i>η</i><sub>N</sub> = <b>88.2</b> %</dd>
+            </div>
+            <div>
+              <dt>额定功率因数</dt>
+              <dd><i>λ</i><sub>N</sub> = <b>0.88</b></dd>
+            </div>
+            <div>
+              <dt>起动电流倍数</dt>
+              <dd><i>α</i><sub>SC</sub> = <b>7</b></dd>
+            </div>
+            <div>
+              <dt>起动转矩倍数</dt>
+              <dd><i>α</i><sub>ST</sub> = <b>2</b></dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.2</b></dd>
+            </div>
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = <b>60</b> N·m</dd>
+            </div>
+            <div>
+              <dt>允许起动电流</dt>
+              <dd><i>I</i><sub>max</sub> = <b>150</b> A</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求解</strong>
+            <ol>
+              <li>判断能否带此负载长期运行、短时运行和直接起动。</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.1.5 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>长期运行</h2>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) ≈ 48.9 N·m &lt; <i>T</i><sub>L</sub>
+                </p>
+                <p class="step-context">
+                  <b>不能长期运行</b>，负载转矩超过额定转矩。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>短时运行</h2>
+                <p>
+                  <i>T</i><sub>M</sub> = <i>α</i><sub>MT</sub><i>T</i
+                  ><sub>N</sub> ≈ 107.55 N·m &gt; <i>T</i><sub>L</sub>
+                </p>
+                <p class="step-context">按转矩校核，<b>可以短时运行</b>。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>直接起动</h2>
+                <p>
+                  <i>T</i><sub>S</sub> = <i>α</i><sub>ST</sub><i>T</i
+                  ><sub>N</sub> ≈ 97.8 N·m &gt; <i>T</i><sub>L</sub>
+                </p>
+                <p>
+                  <i>P</i><sub>1N</sub> = <i>P</i><sub>N</sub>/<i>η</i
+                  ><sub>N</sub> ≈ 17.01 kW
+                </p>
+                <p>
+                  <i>I</i><sub>N</sub> = <i>P</i><sub>1N</sub>/(√3<i>U</i
+                  ><sub>N</sub><i>λ</i><sub>N</sub>) ≈ 29.36 A
+                </p>
+                <p>
+                  <i>I</i><sub>S</sub> = 7<i>I</i><sub>N</sub> ≈ 205.54 A &gt;
+                  150 A
+                </p>
+                <p class="step-context">起动电流超限，<b>不能直接起动</b>。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

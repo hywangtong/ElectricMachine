@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交流异步电机的变极调速｜Dahlander 接线图解</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142a3e;
+      --muted: #465c6b;
+      --line: #cddae0;
+      --paper: #f4f7f8;
+      --teal: #00766e;
+      --orange: #a34823;
+      --blue: #235d9f;
+      --navy: #102c42;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      scroll-padding-top: 1rem;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.75; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    header { background: var(--navy); color: #fff; padding: 52px 0 34px; }
+    .eyebrow { color: #a5ded7; font-weight: 700; margin: 0 0 8px; }
+    h1, h2, h3 { line-height: 1.26; text-wrap: balance; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 5.8vw, 4.1rem); }
+    header .lead { max-width: 48em; margin: 0; color: #e0ebf2; font-size: 1.12rem; }
+    header strong { color: #fff; }
+    nav { display: flex; gap: 10px 22px; flex-wrap: wrap; margin-top: 25px; }
+    nav a { color: #b7e7df; }
+    a { color: #006b65; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    header :focus-visible { outline-color: #b7e7df; }
+    main { padding: 28px 0 58px; }
+    section + section { margin-top: 48px; padding-top: 33px; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 .55em; font-size: clamp(1.5rem, 3.35vw, 2.2rem); }
+    h3 { margin: 0 0 .55em; font-size: 1.16rem; }
+    p { margin: .55em 0 .95em; }
+    .intro { color: var(--muted); max-width: 66em; }
+    .duo, .trio { display: grid; gap: 14px; margin: 18px 0; }
+    .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .panel { min-width: 0; margin: 0; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .panel > :last-child { margin-bottom: 0; }
+    figcaption, .fine { color: var(--muted); font-size: .91rem; }
+    .takeaway { padding: 12px 16px; background: #e5f2ef; border-left: 4px solid var(--teal); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px 20px; color: var(--muted); font-size: .94rem; }
+    .tags span { white-space: nowrap; }
+    .a-label { color: var(--teal); font-weight: 700; }
+    .b-label { color: var(--orange); font-weight: 700; }
+    .formula, .path { font-family: "Cambria Math", Cambria, "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums; }
+    .formula { font-size: 1.12em; }
+    .path { margin: .4em 0; }
+    .math-block { padding: 10px 14px; background: #edf3f6; border-radius: 8px; }
+    .refs { padding-left: 1.5em; }
+    .refs li { padding-left: .25em; margin-bottom: .65em; }
+    .caption-source { font-size: .85em; white-space: nowrap; }
+    .schematic, .field, .chart { display: block; width: 100%; height: auto; }
+    .field { max-width: 365px; margin: 0 auto; }
+    svg text { fill: var(--ink); font: 600 13px system-ui, "Microsoft YaHei", sans-serif; }
+    svg .wire, svg .coil, svg .slot, svg .current { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+    svg .wire { stroke: #587180; }
+    svg .coil, svg .current { stroke: currentColor; }
+    svg .polarity-dot { fill: currentColor; }
+    svg .half-a { color: var(--teal); }
+    svg .half-b { color: var(--orange); }
+    svg .half-a text, svg .half-b text { fill: currentColor; }
+    svg .slot, svg .slot-mark { stroke: currentColor; }
+    svg .slot { fill: white; }
+    svg .slot-mark { fill: currentColor; stroke-width: 2; }
+    svg .node { fill: var(--ink); }
+    svg .tap { fill: white; stroke: var(--ink); stroke-width: 1.8; }
+    svg .pole { font-size: 20px; text-anchor: middle; }
+    svg .north text { fill: #993c26; }
+    svg .south text { fill: #1d5497; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 490px; background: white; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .45em; }
+    th, td { padding: 9px 12px; text-align: left; border: 1px solid var(--line); vertical-align: top; }
+    thead th { background: #e8f0f3; }
+    .curve-panel { margin-top: 18px; }
+    .curve-panel fieldset, .stator-controls fieldset { border: 0; padding: 0; margin: 0 0 8px; }
+    .curve-panel legend, .stator-controls legend { font-weight: 700; margin-bottom: 7px; }
+    button { font: inherit; color: var(--ink); background: #fff; padding: 5px 14px; margin: 0 6px 6px 0; border: 1px solid #a6bac7; border-radius: 6px; cursor: pointer; }
+    button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .stator-demo { margin: 20px 0; }
+    .stator-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 16px 26px; }
+    .stator-diagram { margin: 0; }
+    .stator-view { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+    .stator-axis { color: #617987; }
+    .stator-axis.is-phase-a { color: var(--teal); }
+    .stator-axis.is-phase-b { color: var(--orange); }
+    .stator-axis line { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .stator-axis.is-phase-a line, .stator-axis.is-phase-b line { stroke-width: 2.7; }
+    .stator-axis text { fill: currentColor; font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+    .stator-sector[data-polarity="north"] { fill: #c85438; }
+    .stator-sector[data-polarity="south"] { fill: #427cba; }
+    .stator-pole, .stator-center { text-anchor: middle; dominant-baseline: central; }
+    svg .stator-pole { font-size: 18px; font-weight: 800; }
+    svg .stator-center { font-size: 21px; font-weight: 800; }
+    .stator-selectors { display: flex; flex-wrap: wrap; gap: 0 20px; }
+    .stator-controls { min-width: 0; }
+    .stator-controls input[type="range"] { display: block; width: 100%; margin: 6px 0 13px; accent-color: var(--teal); }
+    .stator-controls output { font-variant-numeric: tabular-nums; }
+    .stator-readout { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; }
+    .stator-readout dt { font-weight: 700; }
+    .stator-readout dd { margin: 0; }
+    .stator-legend { margin: 0; }
+    .stator-legend b:first-child { color: #913c28; }
+    .stator-legend b:nth-child(2) { color: var(--blue); }
+    .chart { max-width: 670px; margin-inline: auto; }
+    .chart .grid { stroke: var(--line); stroke-dasharray: 4 5; }
+    .chart .axis { stroke: #637d8e; stroke-width: 1.4; fill: none; }
+    .chart .curve { fill: none; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; }
+    .chart .low-line { stroke: var(--orange); }
+    .chart .high-line { stroke: var(--teal); }
+    .chart .low-text { fill: var(--orange); }
+    .chart .high-text { fill: var(--teal); }
+    .chart .peak { stroke: #fff; stroke-width: 1.4; }
+    [hidden] { display: none !important; }
+    @media (max-width: 790px) {
+      .trio { grid-template-columns: 1fr; }
+      .schematic { max-width: 410px; margin-inline: auto; }
+      .stator-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 28px); }
+      .duo { grid-template-columns: 1fr; }
+      header { padding: 34px 0 26px; }
+      .panel { padding: 13px; }
+      section + section { margin-top: 34px; padding-top: 26px; }
+    }
+    @media print {
+      body, header { color: #142a3e; background: white; }
+      header { padding: 0; }
+      header .lead, header strong, .eyebrow { color: #142a3e; }
+      nav, .curve-panel fieldset, .stator-controls { display: none; }
+      .stator-layout { display: block; }
+      .wrap { width: 100%; }
+      main { padding: 14px 0; }
+      figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="into-page">
+        <circle class="slot" r="11"/>
+        <path class="slot-mark" d="M-4.5-4.5L4.5 4.5M4.5-4.5L-4.5 4.5"/>
+      </g>
+      <g id="out-of-page">
+        <circle class="slot" r="11"/>
+        <circle class="slot-mark" r="3.4"/>
+      </g>
+      <g id="coil">
+        <path class="coil" d="M0 0h8q4-15 8 0q4-15 8 0q4-15 8 0q4-15 8 0h8"/>
+        <circle class="polarity-dot" cx="2" cy="-10" r="3.6"/>
+      </g>
+      <path id="current-arrow" class="current" d="M0 0h18m-6-4 6 4-6 4"/>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">三相笼型异步电机 · Dahlander 双速绕组</p>
+      <h1>交流异步电机的变极调速</h1>
+      <p class="lead">把电源接到绕组的<strong>串联中点</strong>，让其中半组的电流相对反向。气隙圆周上的 N/S 分布由此重组。以图 1 为例，定子场由四极变为两极，50 Hz 下同步转速从 <strong>1500 升至 3000 r/min</strong>。</p>
+      <nav aria-label="报告目录">
+        <a href="#field">看懂磁极</a>
+        <a href="#connections">追踪三种接线</a>
+        <a id="stator-jump" href="#stator-animation" hidden>看定子动画</a>
+        <a href="#characteristics">读转速与转矩曲线</a>
+        <a href="#sources">查阅资料</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="field" aria-labelledby="field-heading">
+      <h2 id="field-heading">绕组位置固定，气隙磁极怎样减半？</h2>
+      <p class="intro">先只看图 1 的 U 相。四个圆点是两组线圈的四条有效边，<b>U₁～U₄ 是槽中导体标号</b>。沿轴看，⊗ 表示电流流入纸面，⊙ 表示流出纸面。一组线圈的两条有效边必然一入一出。<a class="caption-source" href="#ref-winding">[1]</a></p>
+      <div class="tags" aria-label="线圈组颜色">
+        <span class="a-label">青色 Uₐ＝U₁、U₂</span>
+        <span class="b-label">橙色 Uᵦ＝U₃、U₄</span>
+      </div>
+      <div class="duo">
+        <figure class="panel">
+          <h3>低速 · 四极，两对极</h3>
+          <svg class="field" viewBox="0 0 340 247" role="img" aria-label="U1入纸面、U2出纸面、U3入纸面、U4出纸面。四个象限磁极从右上顺时针为N、S、N、S。">
+            <circle cx="170" cy="120" r="99" fill="#e3ebef" stroke="#9bb1be"/>
+            <circle cx="170" cy="120" r="73" fill="#fff" stroke="#9bb1be"/>
+            <g class="north">
+              <path fill="#f4dcd4" d="M170 120V48a72 72 0 0 1 72 72ZM170 120v72a72 72 0 0 1-72-72Z"/>
+              <text class="pole" x="205" y="92">N</text><text class="pole" x="135" y="162">N</text>
+            </g>
+            <g class="south">
+              <path fill="#dce9f8" d="M170 120h72a72 72 0 0 1-72 72ZM170 120H98a72 72 0 0 1 72-72Z"/>
+              <text class="pole" x="205" y="162">S</text><text class="pole" x="135" y="92">S</text>
+            </g>
+            <g class="half-a">
+              <use href="#into-page" x="170" y="35"/><text x="186" y="39">U₁</text>
+              <use href="#out-of-page" x="255" y="120"/><text x="272" y="125">U₂</text>
+            </g>
+            <g class="half-b">
+              <use href="#into-page" x="170" y="205"/><text x="186" y="210">U₃</text>
+              <use href="#out-of-page" x="85" y="120"/><text x="56" y="125">U₄</text>
+            </g>
+          </svg>
+          <figcaption>从上方沿圆周顺时针读电流为 ⊗、⊙、⊗、⊙。沿气隙从右上方读磁极为 N、S、N、S。</figcaption>
+        </figure>
+        <figure class="panel">
+          <h3>高速 · 两极，一对极</h3>
+          <svg class="field" viewBox="0 0 340 247" role="img" aria-label="U1入纸面、U2出纸面保持原方向，U3改为出纸面，U4改为入纸面。右上为N，左下为S。">
+            <circle cx="170" cy="120" r="99" fill="#e3ebef" stroke="#9bb1be"/>
+            <circle cx="170" cy="120" r="73" fill="#fff" stroke="#9bb1be"/>
+            <g class="north">
+              <path fill="#f4dcd4" d="M119.1 69.1a72 72 0 0 1 101.8 101.8Z"/>
+              <text class="pole" x="205" y="92">N</text>
+            </g>
+            <g class="south">
+              <path fill="#dce9f8" d="M220.9 170.9a72 72 0 0 1-101.8-101.8Z"/>
+              <text class="pole" x="135" y="162">S</text>
+            </g>
+            <path d="M119.1 69.1L220.9 170.9" stroke="#8092a4" stroke-dasharray="4 4"/>
+            <g class="half-a">
+              <use href="#into-page" x="170" y="35"/><text x="186" y="39">U₁</text>
+              <use href="#out-of-page" x="255" y="120"/><text x="272" y="125">U₂</text>
+            </g>
+            <g class="half-b">
+              <use href="#out-of-page" x="170" y="205"/><text x="186" y="210">U₃</text>
+              <use href="#into-page" x="85" y="120"/><text x="56" y="125">U₄</text>
+            </g>
+          </svg>
+          <figcaption>只翻转橙色 Uᵦ。现在 U₂、U₃ 同为 ⊙，U₄、U₁ 同为 ⊗。气隙主磁场只剩右上 N、左下 S 一对。</figcaption>
+        </figure>
+      </div>
+      <p>用安培环路定律可把这一步看得更清楚。把每条有效边简化为相同大小的集中安匝，沿圆周跨过 ⊗ 时给磁动势加一格，跨过 ⊙ 时减一格。扣除圆周平均值后，从右上顺时针读四个象限，低速为 <strong>+½、−½、+½、−½</strong>，高速为 <strong>+1、0、−1、0</strong>。这一步只用来数正负磁动势区。实际分布绕组的空间波形比这张集中导体示意图平滑。</p>
+      <p>V、W 两相也按各自的槽位作同样的换接。三相相电流在时间上相差 120°，与对应极数下的空间相位一起形成旋转磁场。笼型转子的导条和端环感应出与定子旋转场对应的电流分布。正常稳态电动运行时，转子与磁场同向，转速低于该档的同步转速。<a class="caption-source" href="#ref-winding">[1]</a></p>
+    </section>
+
+    <section id="connections" aria-labelledby="connections-heading">
+      <h2 id="connections-heading">Y、Δ、YY 分别怎么连？</h2>
+      <p class="intro">每个线圈符号代表半组绕组，线圈旁的 <b>● 标出同名端</b>，以四极接法的绕组极性为参考。无点的一端为异名端。同名端标记随绕组固定，导线上的实心节点表示电气连接。彩色箭头标出 U 相两段绕组在所选时刻的电流方向。</p>
+      <p>以 U 相为例，<b>A<sub>U</sub> 是 Uₐ 的同名端</b>，<b>M<sub>U</sub> 把 Uₐ 的无点端与 Uᵦ 的同名端接在一起</b>。V、W 两组也按这个极性约定标点。</p>
+      <div class="trio">
+        <figure class="panel">
+          <h3>Y · 低速串联星形</h3>
+          <svg class="schematic" viewBox="0 0 300 188" role="img" aria-label="三相电源接三个A点。每相从a段同名端进线，a段无点端接b段同名端，b段无点端汇到内部星点N0。U相电流流入两段的同名端。">
+            <path class="wire" d="M33 53H73m48 0h27m48 0h61M33 96h40m48 0h27m48 0h61M33 139h40m48 0h27m48 0h61m0-86v86"/>
+            <g class="half-a"><use href="#coil" x="73" y="53"/><use href="#current-arrow" x="48" y="53"/><text x="86" y="73">Uₐ</text></g>
+            <g class="half-b"><use href="#coil" x="148" y="53"/><use href="#current-arrow" x="208" y="53"/><text x="162" y="73">Uᵦ</text></g>
+            <g color="#587180"><use href="#coil" x="73" y="96"/><use href="#coil" x="148" y="96"/><use href="#coil" x="73" y="139"/><use href="#coil" x="148" y="139"/></g>
+            <circle class="node" cx="33" cy="53" r="3.5"/><circle class="node" cx="33" cy="96" r="3.5"/><circle class="node" cx="33" cy="139" r="3.5"/>
+            <circle class="tap" cx="134" cy="53" r="4"/><circle class="tap" cx="134" cy="96" r="4"/><circle class="tap" cx="134" cy="139" r="4"/>
+            <circle class="node" cx="257" cy="96" r="3.5"/>
+            <text x="23" y="37">A<tspan baseline-shift="sub" font-size="10">U</tspan></text><text x="23" y="83">A<tspan baseline-shift="sub" font-size="10">V</tspan></text><text x="23" y="126">A<tspan baseline-shift="sub" font-size="10">W</tspan></text>
+            <text x="124" y="33">M<tspan baseline-shift="sub" font-size="10">U</tspan></text><text x="266" y="101">N₀</text>
+          </svg>
+          <figcaption>三根相线接三个 A 点，各接一段 a 绕组的 ● 端。三段 b 绕组的无点端汇成内部星点 N₀。三个 M 点在低速档悬空于外部。</figcaption>
+        </figure>
+        <figure class="panel">
+          <h3>Δ · 低速串联三角形</h3>
+          <svg class="schematic" viewBox="0 0 300 188" role="img" aria-label="a段无点端接b段同名端，两段串联组成三角形的一条边。三相电源接角点。U边从AU到AV的参考电流依次流入两段的同名端。">
+            <path class="wire" d="M52 46H83m48 0h38m48 0h31M248 46L235.2 61.2m-31.1 36.6l-10.2 12.1m-31.1 36.6L150 162M150 162l-12.8-15.2m-31.1-36.6L95.9 98.1M64.8 61.5L52 46"/>
+            <g class="half-a"><use href="#coil" x="83" y="46"/><use href="#current-arrow" x="58" y="46"/><text x="94" y="69">Uₐ</text></g>
+            <g class="half-b"><use href="#coil" x="169" y="46"/><use href="#current-arrow" x="223" y="46"/><text x="180" y="69">Uᵦ</text></g>
+            <g color="#587180">
+              <use href="#coil" transform="translate(235.2 61.2) rotate(130.2)"/>
+              <use href="#coil" transform="translate(193.9 109.9) rotate(130.2)"/>
+              <use href="#coil" transform="translate(137.2 146.8) rotate(-130.2)"/>
+              <use href="#coil" transform="translate(95.9 98.1) rotate(-130.2)"/>
+            </g>
+            <circle class="node" cx="52" cy="46" r="3.5"/><circle class="node" cx="248" cy="46" r="3.5"/><circle class="node" cx="150" cy="162" r="3.5"/>
+            <circle class="tap" cx="150" cy="46" r="4"/><circle class="tap" cx="199" cy="104" r="4"/><circle class="tap" cx="101" cy="104" r="4"/>
+            <text x="43" y="31">A<tspan baseline-shift="sub" font-size="10">U</tspan></text><text x="239" y="31">A<tspan baseline-shift="sub" font-size="10">V</tspan></text><text x="141" y="182">A<tspan baseline-shift="sub" font-size="10">W</tspan></text>
+            <text x="140" y="31">M<tspan baseline-shift="sub" font-size="10">U</tspan></text><text x="215" y="111">M<tspan baseline-shift="sub" font-size="10">V</tspan></text><text x="59" y="111">M<tspan baseline-shift="sub" font-size="10">W</tspan></text>
+          </svg>
+          <figcaption>每条边从 a 段的 ● 端开始，到 b 段的无点端结束。把一条边的末端接到下一条边的 ● 端，首尾闭合为 Δ。三根相线接三个 A 角点，三个 M 点外部悬空。</figcaption>
+        </figure>
+        <figure class="panel">
+          <h3>YY · 高速双星形</h3>
+          <svg class="schematic" viewBox="0 0 300 188" role="img" aria-label="三相从三个M中点接入。每个M点连a段无点端和b段同名端。所示时刻，汇向MU的电流流入U的a段同名端和b段无点端。">
+            <path class="wire" d="M32 53h26m48 0h88m48 0h26M32 96h26m48 0h88m48 0h26M32 139h26m48 0h88m48 0h26M32 53v86m236-86v86"/>
+            <g class="half-a"><use href="#coil" x="58" y="53"/><use href="#current-arrow" x="36" y="53"/><text x="69" y="72">Uₐ</text></g>
+            <g class="half-b"><use href="#coil" x="194" y="53"/><use href="#current-arrow" transform="translate(264 53) scale(-1 1)"/><text x="207" y="72">Uᵦ</text></g>
+            <g color="#587180"><use href="#coil" x="58" y="96"/><use href="#coil" x="194" y="96"/><use href="#coil" x="58" y="139"/><use href="#coil" x="194" y="139"/></g>
+            <path class="wire" d="M150 53v-12m0 55V84m0 55v-12"/>
+            <circle class="node" cx="150" cy="53" r="3.5"/><circle class="node" cx="150" cy="96" r="3.5"/><circle class="node" cx="150" cy="139" r="3.5"/>
+            <circle class="node" cx="32" cy="96" r="3.5"/><circle class="node" cx="268" cy="96" r="3.5"/>
+            <text x="140" y="35">M<tspan baseline-shift="sub" font-size="10">U</tspan></text><text x="140" y="79">M<tspan baseline-shift="sub" font-size="10">V</tspan></text><text x="140" y="122">M<tspan baseline-shift="sub" font-size="10">W</tspan></text>
+            <text x="17" y="162">Nₛ</text><text x="252" y="162">Nᵦ</text>
+          </svg>
+          <figcaption>把相线移到三个 M 点，再把三个 A 点短接成星点 Nₛ。每根相线同时接一段 a 绕组的无点端和一段 b 绕组的 ● 端。a 段的 ● 端汇到 Nₛ，b 段的无点端汇到 Nᵦ。</figcaption>
+        </figure>
+      </div>
+      <div class="duo">
+        <div class="panel">
+          <h3>Y → YY，保留原内部星点</h3>
+          <p class="path">低速　A<sub>U</sub> → <span class="a-label">●Uₐ</span> → M<sub>U</sub> → <span class="b-label">●Uᵦ</span> → N₀</p>
+          <p class="path">高速　Nₛ → <span class="a-label">●Uₐ</span> → <b>M<sub>U</sub></b> ← <span class="b-label">●Uᵦ</span> ← N₀</p>
+          <p>高速图右边的 Nᵦ 就是原内部星点 N₀，左边的 Nₛ 由三个 A 点短接而成。两组星形共用三个相线端。两星点在理想平衡下同电位，可画成图 2 的共星点等效图。</p>
+        </div>
+        <div class="panel">
+          <h3>Δ → YY，三个原角点合成星点</h3>
+          <p class="path">低速　A<sub>U</sub> → <span class="a-label">●Uₐ</span> → M<sub>U</sub> → <span class="b-label">●Uᵦ</span> → A<sub>V</sub></p>
+          <p class="path">高速　Nₛ → <span class="a-label">●Uₐ</span> → <b>M<sub>U</sub></b> ← <span class="b-label">●Uᵦ</span> ← Nₛ</p>
+          <p>低速的另外两条边依次跨 A<sub>V</sub>—A<sub>W</sub>、A<sub>W</sub>—A<sub>U</sub>。原三个角点短接后，Uₐ 和 Uᵦ 的远端都落在 Nₛ。高速图中的 Nᵦ 与 Nₛ 是同一节点。</p>
+        </div>
+      </div>
+      <p class="takeaway"><strong>直接看电流从带点端流入，还是从带点端流出。</strong> 图示低速时，Uₐ 和 Uᵦ 的电流均从 ● 端流入，对应图 1 左侧的 U₁、U₃ 均为 ⊗。图示高速时，两路电流汇向 M<sub>U</sub>，Uₐ 的电流仍从 ● 端流入，Uᵦ 的电流从 ● 端流出，于是 U₃、U₄ 的入纸面和出纸面方向互换，主磁场由四极变为两极。过半周后两个箭头都会反向，绕组之间的相对关系保持不变。</p>
+      <div id="stator-animation" class="panel stator-demo" hidden>
+        <h3>定子圆环上的单相磁场</h3>
+        <p>六条虚线是六个半绕组的中心轴线。选一相后，该相的 a、b 两条轴线高亮。气隙色带从外到内依次显示 <b>a 段、b 段、两段合成</b>的磁动势，内侧同时标出 N/S 极。</p>
+        <div class="stator-layout">
+          <figure class="stator-diagram">
+            <svg class="stator-view" viewBox="0 0 420 420" role="img" aria-label="定子外环标有六条半绕组中心轴线。外、中、内三条色带依次为所选相的a段、b段和合成磁动势。">
+              <circle cx="210" cy="210" r="153" fill="#e4edf0" stroke="#9bb1be"/>
+              <circle cx="210" cy="210" r="113" fill="#fff" stroke="#9bb1be"/>
+              <g aria-hidden="true" fill="none" stroke="#edf2f4">
+                <circle cx="210" cy="210" r="103" stroke-width="12"/>
+                <circle cx="210" cy="210" r="87" stroke-width="12"/>
+                <circle cx="210" cy="210" r="62" stroke-width="28"/>
+              </g>
+              <g id="stator-sectors" aria-hidden="true"></g>
+              <g id="stator-axes" aria-hidden="true"></g>
+              <g id="stator-poles" aria-hidden="true"></g>
+              <text id="stator-pole-count" class="stator-center" x="210" y="210">4 极</text>
+            </svg>
+            <figcaption class="stator-legend"><b>红色 N 向</b>、<b>蓝色 S 向</b>。颜色越深，磁动势幅值越大。灰色表示瞬时磁动势为零。</figcaption>
+          </figure>
+          <div class="stator-controls">
+            <div class="stator-selectors">
+              <fieldset>
+                <legend>选择一相</legend>
+                <button type="button" data-stator-phase="U" aria-pressed="true">U 相</button>
+                <button type="button" data-stator-phase="V" aria-pressed="false">V 相</button>
+                <button type="button" data-stator-phase="W" aria-pressed="false">W 相</button>
+              </fieldset>
+              <fieldset>
+                <legend>绕组联结</legend>
+                <button type="button" data-stator-mode="Y" aria-pressed="true">Y</button>
+                <button type="button" data-stator-mode="delta" aria-pressed="false">Δ</button>
+                <button type="button" data-stator-mode="YY" aria-pressed="false">YY</button>
+              </fieldset>
+            </div>
+            <label for="stator-angle">所选相的电流相位</label>
+            <output id="stator-angle-text" for="stator-angle" aria-live="off">0°</output>
+            <input id="stator-angle" type="range" min="0" max="360" step="1" value="0">
+            <button id="stator-play" type="button">播放</button>
+            <p id="stator-summary" class="fine" role="status"></p>
+            <dl class="stator-readout" aria-label="按同名端读取电流方向">
+              <dt id="stator-a-name" class="a-label">Uₐ ● 端</dt><dd id="stator-a-current"></dd>
+              <dt id="stator-b-name" class="b-label">Uᵦ ● 端</dt><dd id="stator-b-current"></dd>
+            </dl>
+          </div>
+        </div>
+        <p class="fine">这里让所选相单独通电，显示其脉振磁场。Y 和 Δ 在同样的归一化支路电流下有相同的空间极性，YY 则翻转 b 段。角度以所选相的支路电流为参考，色带采用图 1 的集中导体模型。</p>
+      </div>
+      <p>普通单速电机的 Y–Δ 起动只改变三相绕组的连接和相电压。同一相各线圈组的相对极性保持原样，所以磁场极数保持原样。Dahlander 电机的双速功能来自专门布置的绕组和换接后半组电流的反向。实际端子编号、两档同向所需相序和换接方式以该电机的制造商图纸为准。<a class="caption-source" href="#ref-abb">[2]</a> <a class="caption-source" href="#ref-siemens">[3]</a> <a class="caption-source" href="#ref-weg">[4]</a></p>
+    </section>
+
+    <section id="characteristics" aria-labelledby="characteristics-heading">
+      <h2 id="characteristics-heading">两档的转速与转矩怎样变化？</h2>
+      <p>令 <span class="formula">q</span> 为当前极对数，<span class="formula">P = 2q</span> 为总极数。同步转速 <span class="formula">n<sub>s</sub> = 60f/q = 120f/P</span>。图 2–4 用 <span class="formula">p</span> 表示少极档的极对数，所以 <span class="formula">2p → p</span> 是极对数减半。图 1 的 <span class="formula">p = 2 → 1</span> 则直接给出两档的极对数。轴转速还取决于转差率 <span class="formula">s</span>，满足 <span class="formula">n = (1 − s)n<sub>s</sub></span>。因此严格翻倍的是同步转速。</p>
+      <div class="table-wrap" role="region" aria-label="三种接法的参数对照表" tabindex="0">
+        <table>
+          <caption>同一线电压 U<sub>L</sub>，每段绕组 N<sub>g</sub> 匝</caption>
+          <thead><tr><th scope="col">接法</th><th scope="col">极对数</th><th scope="col">每支路串联匝数</th><th scope="col">每支路电压 U<sub>φ</sub></th><th scope="col">每半组电压</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">低速 Y</th><td>2p</td><td>2N<sub>g</sub></td><td>U<sub>L</sub>/√3</td><td>U<sub>L</sub>/(2√3)</td></tr>
+            <tr><th scope="row">低速 Δ</th><td>2p</td><td>2N<sub>g</sub></td><td>U<sub>L</sub></td><td>U<sub>L</sub>/2</td></tr>
+            <tr><th scope="row">高速 YY</th><td>p</td><td>N<sub>g</sub></td><td>U<sub>L</sub>/√3</td><td>U<sub>L</sub>/√3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">表中低速半组电压按两段对称、均分支路电压估算。图 3 和图 4 的 U₁ 对应这里的 U<sub>φ</sub>。</p>
+      <h3>复算图 3 和图 4 的最大转矩</h3>
+      <p>沿用课件的简化模型，忽略定子阻抗压降，比较两档时把转子侧参数、绕组系数等视为不变。课件的折算系数 <span class="formula">K<sub>T</sub> ∝ 1/N<sub>1</sub><sup>2</sup></span>，而最大转矩 <span class="formula">T<sub>M</sub> = K<sub>T</sub>qU<sub>φ</sub><sup>2</sup>/(2fX<sub>2</sub>)</span>。改接后，支路串联匝数减半使 <span class="formula">K<sub>T</sub></span> 乘 4，极对数减半再乘 <span class="formula">½</span>。</p>
+      <div class="duo">
+        <div class="panel">
+          <h3>图 3 · Y → YY</h3>
+          <p>两档的支路电压均为 U<sub>L</sub>/√3。</p>
+          <p class="math-block formula">T<sub>M,YY</sub>/T<sub>M,Y</sub> = 4 × ½ × 1 = <strong>2</strong></p>
+        </div>
+        <div class="panel">
+          <h3>图 4 · Δ → YY</h3>
+          <p>支路电压由 U<sub>L</sub> 降到 U<sub>L</sub>/√3，平方项乘 ⅓。</p>
+          <p class="math-block formula">T<sub>M,YY</sub>/T<sub>M,Δ</sub> = 4 × ½ × ⅓ = <strong>⅔</strong></p>
+        </div>
+      </div>
+      <p>同一近似下，临界转差率 <span class="formula">s<sub>M</sub> ≈ R<sub>2</sub>/X<sub>2</sub></span> 不变，峰值转矩对应的转速降 <span class="formula">Δn = s<sub>M</sub>n<sub>s</sub></span> 随同步转速翻倍。堵转在 <span class="formula">n = 0、s = 1</span>，如果两档都沿用同一条归一化转矩–转差率曲线，模型中的堵转转矩也按 2 倍和 ⅔ 倍变化。</p>
+      <figure id="curve-panel" class="panel curve-panel" hidden>
+        <fieldset>
+          <legend>切换课件曲线</legend>
+          <button type="button" data-mode="y" aria-pressed="true">Y → YY</button>
+          <button type="button" data-mode="delta" aria-pressed="false">Δ → YY</button>
+        </fieldset>
+        <svg class="chart" viewBox="0 0 490 270" role="img" aria-labelledby="curve-title curve-desc">
+          <title id="curve-title">变极前后的转速–转矩曲线</title>
+          <desc id="curve-desc"></desc>
+          <path class="grid" d="M67 38H435M67 74.8H435M67 130H435M67 148.4H435"/>
+          <path class="axis" d="M67 28V222H443"/>
+          <path class="axis" d="M231 222v5m164-5v5"/>
+          <text x="9" y="20">n (r/min)</text>
+          <text x="25" y="43">3000</text><text x="25" y="135">1500</text><text x="45" y="226">0</text>
+          <text x="226" y="244">1</text><text x="390" y="244">2</text><text x="327" y="263">T / 低速最大转矩</text>
+          <path id="curve-low" class="curve low-line"/><path id="curve-high" class="curve high-line"/>
+          <circle id="peak-low" class="peak" r="5" fill="#a34823"/><circle id="peak-high" class="peak" r="5" fill="#00766e"/>
+          <text id="label-low" class="low-text"></text><text id="label-high" class="high-text"></text>
+        </svg>
+        <figcaption id="curve-caption" aria-live="polite"></figcaption>
+      </figure>
+      <p><strong>过载峰值和额定转矩要分开读。</strong> 上面的 2 和 ⅔ 来自简化电磁模型。厂家按连续负载的电流、发热和冷却能力确定两档额定功率。ABB、Siemens 的典型选型把 Y/YY 用于风机类变转矩负载，把 Δ/YY 用于近似恒转矩负载。具体机型可分别用两档铭牌值计算 <span class="formula">T<sub>N</sub> ≈ 9550 P<sub>N</sub>/n<sub>N</sub></span>，其中功率用 kW、转速用 r/min、转矩用 N·m。<a class="caption-source" href="#ref-abb">[2]</a> <a class="caption-source" href="#ref-siemens">[3]</a></p>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">参考资料</h2>
+      <ol class="refs">
+        <li id="ref-winding">Pyrhönen、Jokinen、Hrabovcová 说明同一套槽内绕组如何通过分段换接产生两种极数。沈阳工程学院图书馆收录的中文资料展示了单相线圈电流翻转。<a href="https://www.iqytechnicalcollege.com/BAE%20662-Design%20of%20Rotating%20Electrical%20Machines.pdf#page=148">《Design of Rotating Electrical Machines》§2.14、图 2.43</a>；<a href="https://www.lib.sie.edu.cn/lib-file/wendang/zijian/xkzyk/dianli/dianji/djxajd.pdf#page=116">中文电机讲义图 13-8a、13-11a</a></li>
+        <li id="ref-abb">ABB 技术指南并列给出两种 Dahlander 方案在低、高速的绕组图、端子图与典型负载。<a href="https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf#page=56">《Low Voltage Motors Motor Guide》§4.12、图 4.7</a></li>
+        <li id="ref-siemens">Siemens 电机目录给出 4/2、8/4、12/6 极的两种接线及相线分配。<a href="https://cache.industry.siemens.com/dl/files/838/109754838/att_938821/v1/loher-motors-catalog-d83-1-en-2016.pdf#page=104">《LOHER Motors D 83.1》印刷页 1/96</a></li>
+        <li id="ref-weg">WEG 手册按电机接线图编号区分普通六端子与 Dahlander 六端子的接线。<a href="https://static.weg.net/medias/downloadcenter/h8d/hb8/WEG-three-phase-induction-motors-t-line-squirrel-cage-rotor-12364818-manual-english.pdf#page=24">《Three-phase induction motors》§4.5.2.1</a></li>
+      </ol>
+      <p class="fine">文中图 1–4 指随问题给出的四张课件截图。磁极图和电路图按上述编号重绘，交互曲线由课件对应的简化模型计算。</p>
+    </section>
+  </main>
+  <script>
+    const stator = document.querySelector('#stator-animation');
+    const statorCenter = 210;
+    const phaseAxes = { U: -45, V: 75, W: 195 };
+    const statorModes = {
+      Y: { label: 'Y 串联星形', bSign: 1, poles: 4 },
+      delta: { label: 'Δ 串联三角形', bSign: 1, poles: 4 },
+      YY: { label: 'YY 双星形', bSign: -1, poles: 2 },
+    };
+    const phaseButtons = stator.querySelectorAll('[data-stator-phase]');
+    const modeButtons = stator.querySelectorAll('[data-stator-mode]');
+    const axisGroup = stator.querySelector('#stator-axes');
+    const sectorGroup = stator.querySelector('#stator-sectors');
+    const poleGroup = stator.querySelector('#stator-poles');
+    const poleCount = stator.querySelector('#stator-pole-count');
+    const angleSlider = stator.querySelector('#stator-angle');
+    const angleText = stator.querySelector('#stator-angle-text');
+    const playButton = stator.querySelector('#stator-play');
+    const statorSummary = stator.querySelector('#stator-summary');
+    const currentA = stator.querySelector('#stator-a-current');
+    const currentB = stator.querySelector('#stator-b-current');
+    let statorPhase = 'U';
+    let statorMode = 'Y';
+    let electricalAngle = Number(angleSlider.value);
+    let statorFrame = null;
+    let lastFrameTime = null;
+
+    function svgElement(tag, attributes) {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+      return element;
+    }
+
+    function statorPoint(radius, degrees) {
+      const radians = degrees * Math.PI / 180;
+      return [statorCenter + radius * Math.cos(radians), statorCenter + radius * Math.sin(radians)];
+    }
+
+    function bandSector(innerRadius, outerRadius, degrees) {
+      const start = degrees - 44;
+      const end = degrees + 44;
+      const outerArc = `M${statorPoint(outerRadius, start).join(' ')} A${outerRadius} ${outerRadius} 0 0 1 ${statorPoint(outerRadius, end).join(' ')}`;
+      const innerArc = `L${statorPoint(innerRadius, end).join(' ')} A${innerRadius} ${innerRadius} 0 0 0 ${statorPoint(innerRadius, start).join(' ')}`;
+      return svgElement('path', { class: 'stator-sector', d: `${outerArc} ${innerArc} Z` });
+    }
+
+    const statorAxes = Object.entries(phaseAxes).flatMap(([phase, aAxis]) => {
+      return [['a', 'ₐ', aAxis], ['b', 'ᵦ', aAxis + 180]].map(([side, subscript, degrees]) => {
+        const group = svgElement('g', { class: 'stator-axis' });
+        const [x1, y1] = statorPoint(113, degrees);
+        const [x2, y2] = statorPoint(154, degrees);
+        const [x, y] = statorPoint(176, degrees);
+        const label = svgElement('text', { x, y });
+        label.textContent = `${phase}${subscript}`;
+        group.append(svgElement('line', { x1, y1, x2, y2 }), label);
+        axisGroup.append(group);
+        return { group, phase, side };
+      });
+    });
+
+    const statorSectors = [0, 90, 180, 270].map((degrees) => {
+      const a = bandSector(97, 109, degrees);
+      const b = bandSector(81, 93, degrees);
+      const total = bandSector(48, 76, degrees);
+      const label = svgElement('text', { class: 'stator-pole' });
+      sectorGroup.append(a, b, total);
+      poleGroup.append(label);
+      return { degrees, a, b, total, label };
+    });
+
+    function windingCurrents(angle, bSign) {
+      const a = Math.cos(angle * Math.PI / 180);
+      return Math.abs(a) < 1e-10 ? [0, 0] : [a, bSign * a];
+    }
+
+    function sectorMmf(index, aCurrent, bCurrent) {
+      // The coil spans one quadrant. Subtract its circumferential mean on all four quadrants.
+      const a = aCurrent * ((index === 0 ? 1 : 0) - 0.25);
+      const b = bCurrent * ((index === 2 ? 1 : 0) - 0.25);
+      return [a, b, a + b];
+    }
+
+    function paintMmf(path, mmf) {
+      path.dataset.polarity = mmf > 0 ? 'north' : 'south';
+      path.setAttribute('fill-opacity', Math.abs(mmf) * 0.66);
+    }
+
+    function formatWindingCurrent(current) {
+      if (current === 0) return '瞬时电流为零';
+      const direction = current > 0 ? '流入同名端' : '流出同名端';
+      return `${direction}（${Math.abs(current).toFixed(2)} 倍峰值）`;
+    }
+
+    function drawStatorFrame() {
+      const [aCurrent, bCurrent] = windingCurrents(electricalAngle, statorModes[statorMode].bSign);
+      for (const [index, sector] of statorSectors.entries()) {
+        const [a, b, total] = sectorMmf(index, aCurrent, bCurrent);
+        paintMmf(sector.a, a);
+        paintMmf(sector.b, b);
+        paintMmf(sector.total, total);
+        sector.label.textContent = total === 0 ? '' : total > 0 ? 'N' : 'S';
+      }
+      angleSlider.value = Math.round(electricalAngle);
+      angleText.value = `${angleSlider.value}°`;
+      currentA.textContent = formatWindingCurrent(aCurrent);
+      currentB.textContent = formatWindingCurrent(bCurrent);
+    }
+
+    function updateStatorSelection() {
+      const axis = phaseAxes[statorPhase];
+      const mode = statorModes[statorMode];
+      sectorGroup.setAttribute('transform', `rotate(${axis} ${statorCenter} ${statorCenter})`);
+      for (const { degrees, label } of statorSectors) {
+        const [x, y] = statorPoint(62, degrees + axis);
+        label.setAttribute('x', x);
+        label.setAttribute('y', y);
+      }
+      for (const { group, phase, side } of statorAxes) {
+        group.classList.toggle(`is-phase-${side}`, phase === statorPhase);
+      }
+      for (const button of phaseButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.statorPhase === statorPhase));
+      }
+      for (const button of modeButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.statorMode === statorMode));
+      }
+      poleCount.textContent = `${mode.poles} 极`;
+      stator.querySelector('#stator-a-name').textContent = `${statorPhase}ₐ ● 端`;
+      stator.querySelector('#stator-b-name').textContent = `${statorPhase}ᵦ ● 端`;
+      statorSummary.textContent = `${statorPhase} 相 · ${mode.label} · 两段电流相对同名端${mode.bSign === 1 ? '同向' : '反向'}`;
+      drawStatorFrame();
+    }
+
+    function playStatorFrame(time) {
+      if (lastFrameTime !== null) {
+        electricalAngle = (electricalAngle + Math.min(time - lastFrameTime, 100) * 360 / 8000) % 360;
+      }
+      lastFrameTime = time;
+      drawStatorFrame();
+      statorFrame = requestAnimationFrame(playStatorFrame);
+    }
+
+    function pauseStator() {
+      if (statorFrame !== null) cancelAnimationFrame(statorFrame);
+      statorFrame = null;
+      lastFrameTime = null;
+      playButton.textContent = '播放';
+    }
+
+    for (const button of phaseButtons) {
+      button.addEventListener('click', () => {
+        statorPhase = button.dataset.statorPhase;
+        updateStatorSelection();
+      });
+    }
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => {
+        statorMode = button.dataset.statorMode;
+        updateStatorSelection();
+      });
+    }
+    angleSlider.addEventListener('input', () => {
+      pauseStator();
+      electricalAngle = Number(angleSlider.value);
+      drawStatorFrame();
+    });
+    playButton.addEventListener('click', () => {
+      if (statorFrame !== null) {
+        pauseStator();
+        return;
+      }
+      playButton.textContent = '暂停';
+      statorFrame = requestAnimationFrame(playStatorFrame);
+    });
+
+    updateStatorSelection();
+    stator.hidden = false;
+    document.querySelector('#stator-jump').hidden = false;
+  </script>
+  <script>
+    const peakSlip = 0.2;
+    const torqueToX = (torque) => 67 + 164 * torque;
+    const speedToY = (speed) => 222 - (184 * speed) / 3000;
+    const chartModes = {
+      y: { lowLabel: 'Y', ratio: 2, ratioLabel: '2' },
+      delta: { lowLabel: 'Δ', ratio: 2 / 3, ratioLabel: '⅔' },
+    };
+    const curvePanel = document.querySelector('#curve-panel');
+    const curveButtons = curvePanel.querySelectorAll('button[data-mode]');
+
+    function plotCurve(id, maxTorque, syncSpeed, label, labelOffset) {
+      const points = Array.from({ length: 101 }, (_, index) => {
+        const slip = index / 100;
+        const slipRatio = slip / peakSlip;
+        const torque = (maxTorque * 2 * slipRatio) / (1 + slipRatio ** 2);
+        return `${torqueToX(torque).toFixed(2)} ${speedToY(syncSpeed * (1 - slip)).toFixed(2)}`;
+      });
+      curvePanel.querySelector(`#curve-${id}`).setAttribute('d', `M${points.join(' L')}`);
+
+      const peakX = torqueToX(maxTorque);
+      const peakY = speedToY(syncSpeed * (1 - peakSlip));
+      const peak = curvePanel.querySelector(`#peak-${id}`);
+      peak.setAttribute('cx', peakX);
+      peak.setAttribute('cy', peakY);
+
+      const annotation = curvePanel.querySelector(`#label-${id}`);
+      annotation.setAttribute('x', peakX + labelOffset);
+      annotation.setAttribute('y', peakY - 11);
+      annotation.textContent = label;
+    }
+
+    function showCurves(modeName) {
+      const mode = chartModes[modeName];
+      plotCurve('low', 1, 1500, `${mode.lowLabel} 峰值`, 8);
+      plotCurve('high', mode.ratio, 3000, 'YY 峰值', mode.ratio > 1 ? -63 : 8);
+      curveButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === modeName));
+      });
+      curvePanel.querySelector('#curve-desc').textContent =
+        `低速 ${mode.lowLabel} 同步转速 1500 r/min，最大转矩归一为 1。高速 YY 同步转速 3000 r/min，最大转矩为 ${mode.ratioLabel}。`;
+      curvePanel.querySelector('#curve-caption').textContent =
+        `50 Hz，sₘ 取 0.20 作示意。以低速 ${mode.lowLabel} 的峰值为 1，高速 YY 的峰值为 ${mode.ratioLabel}。两档峰值比各自同步转速分别低 300、600 r/min。`;
+    }
+
+    curveButtons.forEach((button) => {
+      button.addEventListener('click', () => showCurves(button.dataset.mode));
+    });
+    showCurves('y');
+    curvePanel.hidden = false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+.induction-starting-page {
+  grid-template-rows: 72px 128px minmax(0, 1fr) 58px;
+  gap: 10px;
+}
+
+.induction-starting-page .page-head h1 {
+  margin-block: 2px;
+  font-size: 32px;
+}
+
+.induction-starting-page .page-head p {
+  font-size: 16px;
+}
+
+.starting-overview {
+  display: grid;
+  grid-template-columns: 0.96fr 1.65fr 1.08fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.overview-card {
+  min-width: 0;
+  padding: 11px 15px;
+  border: 1px solid #c8d9d4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.overview-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.overview-heading h2 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.section-index {
+  color: #718b82;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.requirement-card {
+  border-left: 4px solid #287f70;
+  background: #f4faf5;
+}
+
+.requirement-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.requirement-row strong {
+  color: #216f60;
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.requirement-card > p {
+  margin: 1px 0 5px;
+  color: #58746b;
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 14px;
+}
+
+.requirement-row.current-limit {
+  padding-top: 5px;
+  border-top: 1px solid #d9e6df;
+}
+
+.requirement-row.current-limit strong {
+  color: #a64f20;
+}
+
+.impact-card {
+  border-color: #e3c99b;
+  background: #fff9ed;
+}
+
+.condition-label {
+  margin-left: auto;
+  color: #9a6531;
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 14px;
+}
+
+.impact-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.impact-values > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.impact-values span {
+  grid-column: 1 / -1;
+  color: #785a35;
+  font-size: 12px;
+}
+
+.impact-values strong,
+.impact-values b {
+  font-family: 'Cambria Math', Cambria, serif;
+  white-space: nowrap;
+}
+
+.impact-values strong {
+  font-size: 18px;
+}
+
+.impact-values b {
+  color: #b04f2d;
+  font-size: 20px;
+}
+
+.capacity-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 7px;
+  color: #745733;
+  font-family: 'Cambria Math', Cambria, 'Microsoft YaHei', serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.fraction > span:first-child {
+  border-bottom: 1px solid currentColor;
+}
+
+.fraction.wide {
+  margin-inline: 2px;
+  font-size: 11px;
+}
+
+.effects-card {
+  background: #fff;
+}
+
+.effects-card > p {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.effects-card > p b {
+  color: #9d4a31;
+  font-size: 13px;
+}
+
+.effects-card > p span {
+  color: #536f65;
+}
+
+.question-strip {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #e4eae5;
+  color: #8d632b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.starting-methods {
+  display: grid;
+  grid-template-rows: 27px minmax(0, 1fr);
+  gap: 7px;
+  min-height: 0;
+}
+
+.methods-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.methods-heading h2 {
+  font-size: 20px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #617b72;
+  font-size: 12px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+}
+
+.legend-line {
+  border-top: 2px solid #426a62;
+}
+
+.legend-box {
+  border: 1px solid #aa7044;
+  border-radius: 2px;
+  background: #fff1de;
+}
+
+.legend-dash {
+  border-top: 2px dashed #9b7aad;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+  min-height: 0;
+}
+
+.method-card {
+  display: grid;
+  grid-template-rows: 18px 43px 155px minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 12px 11px;
+  border: 1px solid #c8d9d4;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(34 69 57 / 4%);
+}
+
+.method-card:nth-child(2),
+.method-card:nth-child(4) {
+  border-color: #d9c9ac;
+  background: #fffdf8;
+}
+
+.method-card:nth-child(3) {
+  border-color: #c9bad8;
+  background: #fdfaff;
+}
+
+.method-card:nth-child(5) {
+  border-color: #b9cfc3;
+  background: #f9fcf7;
+}
+
+.method-number {
+  color: #39796f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.method-number span {
+  float: right;
+  color: #71847c;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.method-card h2 {
+  align-self: center;
+  padding-block: 3px;
+  color: #173b3b;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.method-card svg {
+  display: block;
+  width: 100%;
+  height: 155px;
+  overflow: visible;
+}
+
+.method-card svg text {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.wire,
+.switch,
+.bypass,
+.coil,
+.tap,
+.slip-rings {
+  fill: none;
+  stroke: #426a62;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.switch circle,
+.tap circle {
+  fill: #fff;
+}
+
+.switch-link {
+  fill: none;
+  stroke: #82978f;
+  stroke-dasharray: 3 4;
+  stroke-width: 1.4;
+}
+
+.bypass {
+  stroke: #9b7aad;
+  stroke-dasharray: 5 4;
+  stroke-width: 1.6;
+}
+
+.svg-label,
+.phase-labels,
+.component-label,
+.method-caption,
+.terminal-label {
+  text-anchor: middle;
+}
+
+.svg-label {
+  fill: #547269;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phase-labels {
+  fill: #426a62;
+  font-family: 'Cambria Math', Cambria, serif !important;
+  font-size: 11px;
+}
+
+.component-label {
+  fill: #8c6238;
+  font-size: 12px;
+}
+
+.motor {
+  fill: #eff8f1;
+  stroke: #287f70;
+  stroke-width: 2.5;
+}
+
+.motor.wound {
+  fill: #f3f8ec;
+  stroke: #698b54;
+}
+
+.motor-terminal {
+  fill: #f5eff9;
+  stroke: #82639b;
+  stroke-width: 2;
+}
+
+.motor-label {
+  fill: #245e52;
+  text-anchor: middle;
+  font-family: Cambria, serif !important;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.motor-label.small {
+  fill: #6f5285;
+  font-size: 25px;
+}
+
+.motor-sub {
+  fill: #39796f;
+  text-anchor: middle;
+  font-size: 16px;
+}
+
+.impedance rect {
+  fill: #fff0dc;
+  stroke: #b57a45;
+  stroke-width: 1.8;
+}
+
+.rotor-resistors rect {
+  fill: #f4e9d5;
+  stroke: #94723d;
+}
+
+.start-state,
+.run-state {
+  text-anchor: middle;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.start-state {
+  fill: #76558f;
+}
+
+.run-state {
+  fill: #39796f;
+}
+
+.terminal-label {
+  fill: #70557f;
+  font-size: 9px;
+}
+
+.transformer-box {
+  fill: #fff7e9;
+  stroke: #b2854d;
+  stroke-width: 1.8;
+}
+
+.coil,
+.tap {
+  stroke: #9a6b35;
+  stroke-width: 1.7;
+}
+
+.tap circle {
+  fill: #fff7e9;
+}
+
+.shaft {
+  fill: none;
+  stroke: #7b8c83;
+  stroke-width: 5;
+}
+
+.slip-rings {
+  stroke: #aa793c;
+  stroke-width: 2.4;
+}
+
+.rotor-wire {
+  stroke: #8c6a39;
+}
+
+.star-point {
+  fill: #8c6a39;
+}
+
+.method-caption {
+  fill: #668078;
+  font-size: 11px;
+}
+
+.method-principle {
+  align-self: start;
+  padding-top: 9px;
+  border-top: 1px solid #e2eae5;
+  color: #365c51;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.method-condition {
+  margin-top: 7px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  color: #6d603f;
+  background: #f6f3e9;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.starting-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #eaf4eb;
+  color: #365b4e;
+}
+
+.starting-footer p {
+  max-width: 930px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.starting-footer strong {
+  color: #216f60;
+}
+
+.starting-footer a {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #b6cfc3;
+  border-radius: 8px;
+  color: #245f52;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.starting-footer a:hover {
+  border-color: #287f70;
+  background: #f4faf5;
+}
+
+.starting-footer a:focus-visible {
+  outline: 3px solid #b88232;
+  outline-offset: 2px;
+}
+
+.starting-footer a span {
+  margin-left: 5px;
+  color: #a36b2c;
+}
+
+.induction-starting-page sub,
+.induction-starting-page sup {
+  line-height: 0;
+}
