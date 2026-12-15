@@ -1,0 +1,374 @@
+.reduced-voltage-starting-page {
+  grid-template-rows: 79px 32px 1fr 56px 16px;
+  gap: 8px;
+  padding: 16px 24px;
+}
+.conditions,
+.panel-head,
+.share-head,
+.control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.conditions {
+  color: #55736d;
+  font-size: 16px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #bbd0c8;
+  border-radius: 7px;
+  padding: 7px 14px;
+  background: #fff;
+  color: #285d50;
+}
+button:hover {
+  background: #edf6f1;
+}
+[data-action='play'] {
+  background: #287f70;
+  color: #fff;
+  border-color: #287f70;
+}
+[data-action='play']:hover {
+  background: #216d60;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ce9b40;
+  outline-offset: 2px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(390px, 0.9fr);
+  gap: 18px;
+  min-height: 0;
+}
+.panel,
+.control-panel {
+  border: 1px solid #c8d9d4;
+  border-radius: 15px;
+  background: #fff;
+}
+.circuit-panel {
+  display: grid;
+  grid-template-rows: 40px 1fr;
+  gap: 4px;
+  padding: 12px 18px;
+  min-width: 0;
+  min-height: 0;
+}
+.panel-head h2 {
+  font-size: 24px;
+}
+.panel-head > span {
+  color: #688278;
+  font-size: 16px;
+}
+.circuit-host {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+.circuit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.wire,
+.main-switch,
+.bypass-switch,
+.bypass-wire {
+  fill: none;
+  stroke: #526e65;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.main-switch,
+.bypass-switch {
+  stroke: #b05d4e;
+  stroke-width: 3;
+  transition: stroke 0.2s;
+}
+.main-switch.closed,
+.bypass-switch.closed {
+  stroke: #287f70;
+  stroke-width: 4;
+}
+.fuse {
+  fill: #f7f3e9;
+  stroke: #a88b52;
+  stroke-width: 2;
+}
+.external rect {
+  fill: #f5eefa;
+  stroke: #9471ad;
+  stroke-width: 2;
+}
+.external .reactor {
+  fill: none;
+  stroke: #9471ad;
+  stroke-width: 2.5;
+}
+.external.cut {
+  opacity: 0.36;
+}
+.circuit text {
+  font:
+    14px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  text-anchor: middle;
+  fill: #335a50;
+}
+.circuit .external-text {
+  fill: #82549e;
+}
+.circuit .emf-text {
+  fill: #287f70;
+}
+.circuit .switch-text {
+  fill: #9a5044;
+  font-size: 16px;
+  font-weight: 700;
+}
+.circuit .small {
+  font-size: 12px;
+}
+.source-box {
+  fill: #f2f6f2;
+  stroke: #89afa2;
+  stroke-width: 2;
+}
+.emf-opposition {
+  fill: none;
+  stroke: #287f70;
+  stroke-width: 2.5;
+}
+.current-flow {
+  fill: none;
+  stroke: #2e9b87;
+  stroke-width: 3.2;
+  stroke-dasharray: 3 13;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.motor-shell {
+  fill: #edf5f2;
+  stroke: #426d63;
+  stroke-width: 3;
+}
+.motor-rotor {
+  fill: #fff7e8;
+  stroke: #bb8739;
+  stroke-width: 2;
+}
+.rotor-bar {
+  stroke: #bd8536;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.control-panel {
+  display: grid;
+  grid-template-rows: 140px 118px 28px 62px 32px;
+  gap: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.readouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-height: 0;
+}
+.readouts > div {
+  min-height: 0;
+  background: #f2f6f2;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+.readouts .speed-readout {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.readouts span {
+  display: block;
+  font-size: 12px;
+  color: #698077;
+  white-space: nowrap;
+}
+.readouts strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.speed-readout strong {
+  margin-top: 0;
+  color: #173b3b;
+  font-size: 22px;
+}
+.emf-readout strong,
+[data-value='current'] {
+  color: #287f70;
+}
+.external-readout strong {
+  color: #82549e;
+}
+.voltage-share {
+  padding: 6px 10px;
+  border: 1px solid #dbe6df;
+  border-radius: 9px;
+  background: #fafcf9;
+}
+.share-head h2 {
+  font-size: 16px;
+}
+.share-head > span {
+  color: #71867c;
+  font-size: 12px;
+}
+.voltage-bar {
+  display: flex;
+  height: 16px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e1e8e3;
+}
+.voltage-bar span {
+  display: block;
+  width: 0;
+  transition: width 0.08s linear;
+}
+[data-bar='emf'] {
+  background: #3c9a89;
+}
+[data-bar='external'] {
+  background: #a17ab9;
+}
+.share-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.share-legend > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.share-legend span {
+  color: #55736d;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.share-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.emf-share i {
+  background: #3c9a89;
+}
+.external-share i {
+  background: #a17ab9;
+}
+.share-legend strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.emf-share strong {
+  color: #287f70;
+}
+.external-share strong {
+  color: #82549e;
+}
+.share-note {
+  margin-top: 4px;
+  color: #71867c;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.balance {
+  align-self: center;
+  color: #55736d;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.controls {
+  display: grid;
+  grid-template-rows: 32px 20px;
+  gap: 8px;
+}
+.control-buttons {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.control-buttons button {
+  padding: 4px 12px;
+}
+.control-buttons [data-action='play'] {
+  min-width: 130px;
+}
+.controls input {
+  width: 100%;
+  min-width: 0;
+  accent-color: #287f70;
+}
+.phase {
+  align-self: center;
+  color: #55736d;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.explanation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.explanation > div {
+  border-left: 3px solid #89afa2;
+  padding: 5px 10px;
+  background: #f0f4ed;
+  border-radius: 4px;
+}
+.explanation b {
+  font-size: 16px;
+}
+.explanation p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.explanation em {
+  color: #287f70;
+  font-style: normal;
+}
+.explanation i {
+  color: #ab7228;
+  font-style: normal;
+}
+.explanation p span {
+  color: #82549e;
+}
+.explanation u {
+  text-decoration: none;
+}
+footer {
+  font-size: 12px;
+  color: #7b8d82;
+}

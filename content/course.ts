@@ -1663,6 +1663,16 @@ export const slides: Slide[] = [
       );
     }
 
+    if (chapter.id === 'induction-drives') {
+      chapterSlides.push({
+        id: 'induction-drives-reduced-voltage-starting',
+        kind: 'embed',
+        title: '定子串阻抗减压启动',
+        chapterId: chapter.id,
+        embedUrl: '/induction-reduced-voltage-starting.html',
+      });
+    }
+
     if (chapter.id === 'induction-machines') {
       chapterSlides.push({
         id: 'induction-machines-war-of-currents',

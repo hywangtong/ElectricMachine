@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>定子串阻抗减压启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-reduced-voltage-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-reduced-voltage-starting.js"></script>
+  </head>
+  <body>
+    <main class="lesson reduced-voltage-starting-page">
+      <header class="page-head">
+        <div class="eyebrow">异步拖动 / 9.2 · 三相异步电动机启动</div>
+        <h1>定子串阻抗减压启动</h1>
+        <p>
+          Q₁ 闭合后限流升速；等效反电势 E<sub>b</sub> 达到 150 V 时，Q₂
+          自动闭合并短接启动阻抗。
+        </p>
+      </header>
+      <div class="conditions">
+        <span>三相 380 V · 50 Hz · 4 极 · n₀ = 1500 r/min</span>
+        <span
+          >Z<sub>s</sub> = R<sub>s</sub> + jX<sub>s</sub> = 1.2 + j1.5 Ω /
+          相</span
+        >
+        <span>教学等效量　E<sub>b</sub> = 202 × n / 1478 V</span>
+      </div>
+      <section
+        class="workspace"
+        id="starting-demo"
+        aria-label="定子串阻抗减压启动交互演示"
+      >
+        <article class="panel circuit-panel">
+          <header class="panel-head">
+            <h2>定子三相串阻抗启动电路</h2>
+            <span>Q₂ 与启动阻抗并联</span>
+          </header>
+          <div class="circuit-host"></div>
+        </article>
+        <aside class="control-panel">
+          <div class="readouts">
+            <div>
+              <span>电机相电压 U<sub>M</sub></span>
+              <strong data-value="terminal">0.0 V</strong>
+            </div>
+            <div class="emf-readout">
+              <span>等效反电势 E<sub>b</sub></span
+              ><strong data-value="emf">0.0 V</strong>
+            </div>
+            <div class="external-readout">
+              <span>启动阻抗压降 U<sub>s</sub></span
+              ><strong data-value="external">0.0 V</strong>
+            </div>
+            <div>
+              <span>定子电流 I₁</span
+              ><strong data-value="current">0.0 A</strong>
+            </div>
+            <div class="speed-readout">
+              <span>转速 n</span><strong data-value="speed">0 r/min</strong>
+            </div>
+          </div>
+          <section class="voltage-share" aria-labelledby="share-title">
+            <div class="share-head">
+              <h2 id="share-title">端电压组成</h2>
+              <span>实时幅值占比</span>
+            </div>
+            <div class="voltage-bar" aria-label="反电势与启动阻抗压降占比">
+              <span data-bar="emf"></span><span data-bar="external"></span>
+            </div>
+            <div class="share-legend">
+              <div class="emf-share">
+                <span><i></i>等效反电势 E<sub>b</sub></span>
+                <strong data-value="emf-share">0.0%</strong>
+              </div>
+              <div class="external-share">
+                <span><i></i>启动阻抗压降 U<sub>s</sub></span>
+                <strong data-value="external-share">0.0%</strong>
+              </div>
+            </div>
+            <p class="share-note">
+              按两项幅值归一化为 100%；Q₂ 闭合后，反电势占 100%。
+            </p>
+          </section>
+          <p class="balance" data-value="balance">
+            待启动：Q₁、Q₂ 均断开，启动阻抗全部串入
+          </p>
+          <div class="controls">
+            <div class="control-buttons">
+              <button type="button" data-action="play">启动电机</button>
+              <button type="button" data-action="reset">复位</button>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="15"
+              step="0.001"
+              value="0"
+              aria-label="串阻抗启动演示进度"
+            />
+          </div>
+          <p class="phase" data-value="phase" role="status">
+            待启动 · Q₁、Q₂ 断开 · Z<sub>s</sub> 全部串入
+          </p>
+        </aside>
+      </section>
+      <section class="explanation">
+        <div>
+          <b>每相简化相量平衡</b>
+          <p>
+            <u>U̇₁</u> = <em>Ė<sub>b</sub></em> + <i>İ₁(R₁ + jX₁)</i> +
+            <span>İ₁Z<sub>s</sub></span>
+          </p>
+        </div>
+        <div>
+          <b>定子电流与 Q₂ 短接</b>
+          <p>
+            I₁ = |U̇₁ − Ė<sub>b</sub>| / |Z₁ + Z<sub>s</sub>|；Q₂ 闭合后 Z<sub
+              >s</sub
+            >
+            = 0，电流短暂增大后回落。
+          </p>
+        </div>
+      </section>
+      <footer>
+        准稳态教学慢放：E<sub>b</sub> = 202 × n /
+        1478，按简化相量回路计算定子电流；E<sub>b</sub>
+        为转速教学等效量，区别于 T 形等效电路的气隙电动势
+        E₁，横条仅表示两项幅值的归一化占比。
+      </footer>
+    </main>
+  </body>
+</html>
