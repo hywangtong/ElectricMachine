@@ -2155,6 +2155,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-autotransformer-starting.html',
         },
+        {
+          id: 'induction-drives-rotor-resistance-starting',
+          kind: 'embed',
+          title: '绕线式异步电动机：转子串电阻无级启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-resistance-starting.html',
+        },
       );
     }
 

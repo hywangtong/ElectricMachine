@@ -1,0 +1,386 @@
+.rotor-start-page {
+  grid-template-rows: 65px minmax(0, 1fr) 107px 22px;
+  gap: 12px;
+  background: #f5f8f5;
+  --ink: #1c3c42;
+  --accent: #176d68;
+  --red: #a53333;
+  --red-series: #c8493f;
+}
+
+.rotor-start-page .page-head h1 {
+  margin: 0 0 6px;
+  font-size: 36px;
+}
+
+.rotor-start-workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 14px;
+}
+
+.rotor-start-workspace .panel {
+  min-height: 0;
+  padding: 14px 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.start-panel {
+  grid-template-rows: 27px minmax(0, 1fr) 57px 37px 22px;
+}
+
+.calculation-panel {
+  grid-template-rows: 27px 23px minmax(0, 1fr) 41px;
+}
+
+.rotor-start-page h2 {
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.rotor-start-page svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rotor-start-page svg text {
+  stroke: none;
+  fill: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.circuit {
+  background: #f5f9f8;
+  border-radius: 10px;
+  stroke: #42646b;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit .center,
+.tick-label {
+  text-anchor: middle;
+}
+
+.circuit .symbol,
+.characteristics .axis-label {
+  font:
+    italic 21px Georgia,
+    serif;
+}
+
+.terminals circle,
+.rotor-outline {
+  fill: #fff;
+}
+
+.circuit .blades {
+  stroke: #b85539;
+  stroke-width: 4;
+}
+
+.circuit .linkage {
+  stroke: #728b8d;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.rotor-motion {
+  stroke: #80aaa3;
+  stroke-width: 3;
+  stroke-dasharray: 4 9;
+}
+
+.circuit .junction,
+.brush-block {
+  fill: #42646b;
+}
+
+.rotor-circuit use[href='#resistor'] {
+  fill: #e5eceb;
+  stroke-width: 1.6;
+}
+
+.circuit .inserted-resistance {
+  stroke: #aa5624;
+  stroke-width: 9;
+  stroke-linecap: butt;
+}
+
+.circuit .wipers {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.circuit .wiper-link {
+  stroke: var(--accent);
+}
+
+.circuit[data-powered='true'] .stator {
+  stroke: var(--accent);
+}
+
+.start-readings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.start-readings > div {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #edf4f2;
+}
+
+.start-readings span,
+.start-readings strong {
+  display: block;
+}
+
+.start-readings span {
+  color: #41605e;
+  font-size: 15px;
+}
+
+.start-readings strong {
+  color: var(--ink);
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+}
+
+.start-actions,
+.target-control,
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.rotor-start-page button {
+  align-self: stretch;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#play-start {
+  min-width: 106px;
+  color: #fff;
+  background: var(--accent);
+}
+
+.rotor-start-page :is(button, input):focus-visible {
+  outline: 3px solid #c17c25;
+  outline-offset: 3px;
+}
+
+.rotor-start-page input[type='range'] {
+  min-width: 0;
+  height: 27px;
+  flex: 1;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.start-actions label,
+.start-status,
+.chart-legend,
+.model-note {
+  font-size: 15px;
+}
+
+.start-status,
+.model-note {
+  color: #46645e;
+}
+
+.chart-legend {
+  gap: 18px;
+  color: #46645e;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend sub {
+  align-self: end;
+  margin-left: -6px;
+}
+
+.chart-legend i {
+  width: 24px;
+  border-top: 3px solid var(--red);
+}
+
+.chart-legend span + span i {
+  border-top-style: dashed;
+}
+
+.characteristics {
+  overflow: visible;
+}
+
+.characteristics path {
+  fill: none;
+}
+
+.chart-axes {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart-guides {
+  stroke: #789694;
+  stroke-width: 1.1;
+  stroke-dasharray: 4 5;
+}
+
+.target-guide {
+  stroke: var(--accent);
+}
+
+.characteristics .line {
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.natural-line {
+  stroke: var(--red);
+}
+
+.series-line {
+  stroke: var(--red-series);
+}
+
+.characteristics .extension {
+  stroke-width: 2.3;
+  stroke-dasharray: 6 5;
+}
+
+.characteristics .point {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.rated-point,
+.characteristics .rated-label,
+.characteristics .natural-label {
+  fill: var(--red);
+}
+
+.target-point,
+.characteristics .target-label {
+  fill: var(--accent);
+}
+
+.characteristics .series-label {
+  fill: var(--red-series);
+}
+
+.target-control {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #edf4f2;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.target-control output {
+  min-width: 82px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.resistance-calculation {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border: 1px solid #c6d9d1;
+  border-radius: 12px;
+  background: #eaf3ee;
+}
+
+.calculation-inputs p {
+  margin-top: 5px;
+  color: #365451;
+  font-size: 16px;
+}
+
+.resistance-equation {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-left: 21px;
+  border-left: 1px solid #bfd4cc;
+}
+
+.equation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font:
+    27px Georgia,
+    'Times New Roman',
+    serif;
+  white-space: nowrap;
+}
+
+.equation > sub {
+  align-self: center;
+  margin: 13px 2px 0 -5px;
+  font-size: 15px;
+}
+
+.equation .paren {
+  font-size: 43px;
+}
+
+.fraction {
+  display: inline-grid;
+  grid-template-rows: 1fr 1fr;
+  text-align: center;
+  font-size: 23px;
+}
+
+.fraction span {
+  padding: 0 5px;
+  line-height: 1.1;
+}
+
+.fraction span:first-child {
+  border-bottom: 1.5px solid currentColor;
+}
+
+.result {
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result strong {
+  color: var(--accent);
+  font-size: 27px;
+}

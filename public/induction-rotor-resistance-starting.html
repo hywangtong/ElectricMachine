@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>绕线式异步电动机：转子串电阻无级启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-resistance-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-rotor-resistance-starting.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson rotor-start-page">
+      <header class="page-head">
+        <h1>绕线式异步电动机：转子串电阻无级启动</h1>
+        <p>
+          合上 Q
+          后，转子带外串电阻起步；随着转速升高，三相滑片同步移动，直到外串电阻为零。
+        </p>
+      </header>
+
+      <div class="rotor-start-workspace">
+        <section class="panel start-panel" aria-labelledby="circuit-heading">
+          <h2 id="circuit-heading">启动回路与滑片行程</h2>
+          <svg
+            class="circuit"
+            viewBox="0 0 680 292"
+            role="img"
+            aria-labelledby="circuit-title circuit-description"
+          >
+            <title id="circuit-title">定子开关、绕线转子与三相联动变阻器</title>
+            <desc id="circuit-description">
+              定子由三极开关接入三相电源，转子三相绕组经滑环和电刷接到星形变阻器。三只滑片同步向右移动以减小串入的电阻。
+            </desc>
+            <defs>
+              <path id="resistor" d="M0 -9H126V9H0Z" />
+              <g id="brush">
+                <ellipse cx="0" cy="0" rx="6" ry="13" />
+                <rect
+                  class="brush-block"
+                  x="10"
+                  y="-6"
+                  width="12"
+                  height="12"
+                  rx="2"
+                />
+              </g>
+            </defs>
+            <g class="stator">
+              <text x="113" y="26" class="center">三相电源</text>
+              <path
+                d="M63 42V59M113 42V59M163 42V59M63 92V202M113 92V123M163 92V202"
+              />
+              <g class="terminals">
+                <circle cx="63" cy="40" r="4" />
+                <circle cx="113" cy="40" r="4" />
+                <circle cx="163" cy="40" r="4" />
+                <path d="M63 59h0m50 0h0m50 0h0" />
+              </g>
+              <g class="blades">
+                <path d="M63 92L47 61M113 92L97 61M163 92L147 61" />
+              </g>
+              <path class="linkage" d="M54 76H160" />
+              <text x="34" y="84" class="symbol">Q</text>
+              <path
+                d="M113 123L100 143q-9 -6 -14 2t4 12q-9 -6 -14 2t4 12q-9 -6 -14 2t4 12L63 202M113 123l13 20q9 -6 14 2t-4 12q9 -6 14 2t-4 12q9 -6 14 2t-4 12l7 17M63 202h22q0 -10 9 -10t9 10q0 -10 10 -10t10 10q0 -10 9 -10t9 10h22"
+              />
+              <text x="113" y="257" class="center">定子</text>
+            </g>
+            <g class="rotor">
+              <circle class="rotor-outline" cx="244" cy="148" r="62" />
+              <circle class="rotor-motion" cx="244" cy="148" r="54" />
+              <path
+                d="M214 148L227 130q-6 -6 -1 -11t11 -2q-6 -6 -1 -11t11 -2l14 -20h84M214 148h15q0 -9 7 -9t7 9q0 -9 7 -9t7 9q0 -9 7 -9t7 9h74M214 148l13 18q-6 6 -1 11t11 2q-6 6 -1 11t11 2l14 20h84"
+              />
+              <circle class="junction" cx="214" cy="148" r="3" />
+              <text x="244" y="257" class="center">绕线转子</text>
+            </g>
+            <g class="rotor-circuit">
+              <text x="364" y="55" class="center">滑环 · 电刷</text>
+              <path d="M352 65V232" class="linkage" />
+              <use href="#brush" x="352" y="84" />
+              <use href="#brush" x="352" y="148" />
+              <use href="#brush" x="352" y="212" />
+              <path
+                d="M374 84H412V106M374 148H412V170M374 212H412V234M592 84H619V212H592M592 148H619"
+              />
+              <circle class="junction" cx="619" cy="148" r="3" />
+              <use href="#resistor" x="466" y="84" />
+              <use href="#resistor" x="466" y="148" />
+              <use href="#resistor" x="466" y="212" />
+              <path class="inserted-resistance" />
+              <path class="wiper-link linkage" />
+              <path class="wipers" />
+              <text x="529" y="257" class="center">三相联动滑动变阻器</text>
+            </g>
+          </svg>
+          <div class="start-readings" aria-label="启动动画实时读数">
+            <div>
+              <span>每相外串电阻</span
+              ><strong id="live-resistance">1.88 Ω</strong>
+            </div>
+            <div>
+              <span>转速 <i>n</i></span
+              ><strong id="live-speed">0 r/min</strong>
+            </div>
+            <div>
+              <span>电磁转矩 <i>T</i></span
+              ><strong id="live-torque">0.0 N·m</strong>
+            </div>
+          </div>
+          <div class="start-actions">
+            <button type="button" id="play-start">合闸启动</button>
+            <button type="button" id="reset-start">复位</button>
+            <label for="start-progress">启动进度</label>
+            <input
+              type="range"
+              id="start-progress"
+              min="0"
+              max="1000"
+              value="0"
+            />
+          </div>
+          <p class="start-status" id="start-status" role="status">
+            Q 断开 · 滑片位于初始位置
+          </p>
+        </section>
+
+        <section
+          class="panel calculation-panel"
+          aria-labelledby="chart-heading"
+        >
+          <h2 id="chart-heading">由机械特性估算起始电阻</h2>
+          <div class="chart-legend">
+            <span><i></i>正常工作区（s &lt; s<sub>m</sub>）的线性近似</span>
+            <span><i></i>求交点用的延长线</span>
+          </div>
+          <svg
+            class="characteristics"
+            viewBox="0 0 620 286"
+            role="img"
+            aria-labelledby="chart-title chart-description"
+          >
+            <title id="chart-title">固有特性与串电阻特性的线性近似</title>
+            <desc id="chart-description">
+              纵轴为转速，横轴为转矩。两线从同步转速出发，固有特性经过额定点
+              N，串电阻直线与零转速轴交于启动转矩 T₁。
+            </desc>
+            <path
+              class="chart-axes"
+              d="M65 247V21l-5 8m5 -8l5 8M65 247H592l-8 -5m8 5l-8 5"
+            />
+            <path class="chart-guides" id="rated-guide" />
+            <path class="chart-guides target-guide" id="target-guide" />
+            <path class="line natural-line" id="natural-line" />
+            <path class="line natural-line extension" id="natural-extension" />
+            <path class="line series-line" id="series-line" />
+            <path class="line series-line extension" id="series-extension" />
+            <circle class="point rated-point" id="rated-point" r="5" />
+            <circle class="point target-point" id="target-point" r="6" />
+            <text x="29" y="19" class="axis-label">n</text>
+            <text x="600" y="254" class="axis-label">T</text>
+            <text x="33" y="253" class="axis-label">0</text>
+            <text x="37" y="45" class="axis-label">n₀</text>
+            <text x="36" y="73" class="axis-label">
+              n
+              <tspan baseline-shift="sub" font-size="12">N</tspan>
+            </text>
+            <text class="rated-label" id="rated-point-label">N</text>
+            <text
+              class="rated-label tick-label"
+              id="rated-torque-label"
+              y="275"
+            >
+              T
+              <tspan baseline-shift="sub" font-size="12">N</tspan>
+            </text>
+            <text
+              class="target-label tick-label"
+              id="target-torque-label"
+              y="275"
+            >
+              T₁
+            </text>
+            <text class="target-label" id="intercept-label" y="233">a</text>
+            <text x="405" y="32" class="natural-label">固有特性</text>
+            <text class="series-label" id="series-label">串电阻特性</text>
+          </svg>
+          <div class="target-control">
+            <label for="target-torque">目标启动转矩 <i>T</i>₁</label>
+            <input
+              type="range"
+              id="target-torque"
+              min="36"
+              max="60"
+              step="1"
+              value="45"
+            />
+            <output id="target-value" for="target-torque">45 N·m</output>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="resistance-calculation"
+        aria-labelledby="resistance-heading"
+      >
+        <div class="calculation-inputs">
+          <h2 id="resistance-heading">求每相起始外串电阻</h2>
+          <p>
+            示例参数　<i>T</i><sub>N</sub> = 30 N·m，<i>s</i><sub>N</sub> =
+            0.04，<i>R</i>₂ = 0.12 Ω
+          </p>
+          <p>
+            斜率绝对值之比　(<i>n</i>₀/<i>T</i>₁) ÷ [(<i>n</i>₀ − <i>n</i
+            ><sub>N</sub>)/<i>T</i><sub>N</sub>] = (<i>R</i>₂ + <i>R</i
+            ><sub>ST</sub>)/<i>R</i>₂
+          </p>
+        </div>
+        <div class="resistance-equation">
+          <span class="equation"
+            ><i>R</i><sub>ST</sub> = <span class="paren">(</span
+            ><span class="fraction"
+              ><span><i>T</i><sub>N</sub></span
+              ><span><i>s</i><sub>N</sub><i>T</i>₁</span></span
+            >
+            − 1<span class="paren">)</span> <i>R</i>₂</span
+          >
+          <span class="result"
+            ><span id="resistance-substitution"
+              >(30 / (0.04 × 45) − 1) × 0.12</span
+            ><strong id="calculated-resistance">≈ 1.88 Ω / 相</strong></span
+          >
+        </div>
+      </section>
+      <p class="model-note">
+        设 <i>n</i>₀ = 1500 r/min，负载转矩为 <i>T</i
+        ><sub>N</sub
+        >。右图用直线估算；左侧按简化非线性转矩模型慢放，起步转矩可能与目标值略有差异。
+      </p>
+    </main>
+  </body>
+</html>
