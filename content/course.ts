@@ -2176,6 +2176,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-starting-resistance-example.html',
         },
+        {
+          id: 'induction-drives-rotor-resistance-starting-calculation',
+          kind: 'embed',
+          title: '绕线式异步电机：转子有级串电阻启动计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-resistance-starting-calculation.html',
+        },
       );
     }
 

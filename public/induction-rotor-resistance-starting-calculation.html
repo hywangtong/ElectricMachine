@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>绕线式异步电机：转子有级串电阻启动计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-resistance-starting-calculation.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson rotor-starting-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动方法</div>
+        <h1>绕线式异步电机：转子有级串电阻启动计算</h1>
+        <p>
+          全串电阻起步。每当电磁转矩降至下限，就切除一段电阻，使转矩回到上限。
+        </p>
+      </header>
+
+      <div class="rotor-starting-layout">
+        <figure class="panel rotor-starting-figure" aria-labelledby="two-stage">
+          <h2 id="two-stage">两级启动的机械特性</h2>
+          <svg
+            class="starting-chart"
+            viewBox="0 0 530 372"
+            role="img"
+            aria-labelledby="chart-title chart-description"
+          >
+            <title id="chart-title">两级串电阻启动的转速—转矩图</title>
+            <desc id="chart-description">
+              横轴为电磁转矩，纵轴为转速。转子从全串电阻曲线的 a1 点静止起步，
+              加速至 a2 后等速切换到 b1，再由 b2 等速切换到固有特性上的 c1，
+              最后沿固有特性加速到负载转矩对应的 p 点。
+            </desc>
+            <defs>
+              <marker
+                id="axis-arrow"
+                viewBox="0 0 8 8"
+                refX="7"
+                refY="4"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+                markerUnits="userSpaceOnUse"
+              >
+                <path d="M0 0L8 4L0 8Z" fill="#385453" />
+              </marker>
+              <marker
+                id="step-arrow"
+                viewBox="0 0 8 8"
+                refX="7"
+                refY="4"
+                markerWidth="10"
+                markerHeight="10"
+                orient="auto"
+                markerUnits="userSpaceOnUse"
+              >
+                <path d="M0 0L8 4L0 8Z" fill="#632f66" />
+              </marker>
+              <marker
+                id="rise-arrow"
+                viewBox="0 0 8 8"
+                refX="7"
+                refY="4"
+                markerWidth="10"
+                markerHeight="10"
+                orient="auto"
+                markerUnits="userSpaceOnUse"
+              >
+                <path d="M0 0L8 4L0 8Z" fill="context-stroke" />
+              </marker>
+            </defs>
+
+            <path
+              class="chart-guide"
+              d="M62 42H466M192 42V318M322 42V318M410 42V318"
+            />
+            <path class="chart-load" d="M138 62V318" />
+            <path
+              class="chart-axis"
+              d="M62 318H500"
+              marker-end="url(#axis-arrow)"
+            />
+            <path
+              class="chart-axis"
+              d="M62 318V16"
+              marker-end="url(#axis-arrow)"
+            />
+
+            <path class="chart-curve curve-a" d="M62 42L322 318" />
+            <path
+              class="chart-curve curve-b"
+              d="M62 42L322 180C372 207 410 241 410 263C410 278 397 293 380 303"
+            />
+            <path
+              class="chart-curve curve-c"
+              d="M62 42L322 111C372 124 410 141 410 159C410 174 397 185 380 194"
+            />
+
+            <path
+              class="chart-rise curve-a"
+              d="M289 283L260 252"
+              marker-end="url(#rise-arrow)"
+            />
+            <path
+              class="chart-rise curve-b"
+              d="M298 167L263 149"
+              marker-end="url(#rise-arrow)"
+            />
+            <path
+              class="chart-rise curve-c"
+              d="M292 103L250 92"
+              marker-end="url(#rise-arrow)"
+            />
+            <path
+              class="chart-step"
+              d="M198 180H314"
+              marker-end="url(#step-arrow)"
+            />
+            <path
+              class="chart-step"
+              d="M198 111H314"
+              marker-end="url(#step-arrow)"
+            />
+
+            <circle cx="138" cy="62" r="5" class="point-load" />
+            <circle cx="322" cy="318" r="6" class="point-a" />
+            <circle cx="192" cy="180" r="6" class="point-a" />
+            <circle cx="322" cy="180" r="6" class="point-b" />
+            <circle cx="192" cy="111" r="6" class="point-b" />
+            <circle cx="322" cy="111" r="6" class="point-c" />
+            <circle cx="192" cy="76.5" r="5" class="point-c" />
+
+            <g class="chart-labels">
+              <text x="45" y="28">n</text>
+              <text x="28" y="49">n₀</text>
+              <text x="43" y="343">O</text>
+              <text x="505" y="326">T</text>
+              <text x="138" y="345" text-anchor="middle" class="label-load">
+                T
+                <tspan baseline-shift="sub">L</tspan>
+              </text>
+              <text x="192" y="345" text-anchor="middle">T₂</text>
+              <text x="322" y="345" text-anchor="middle">T₁</text>
+              <text x="410" y="345" text-anchor="middle">
+                T
+                <tspan baseline-shift="sub">M</tspan>
+              </text>
+              <text x="133" y="53" class="label-load">p</text>
+              <text x="334" y="311" class="label-a">a₁</text>
+              <text x="167" y="201" class="label-a">a₂</text>
+              <text x="327" y="175" class="label-b">b₁</text>
+              <text x="167" y="130" class="label-b">b₂</text>
+              <text x="326" y="99" class="label-c">c₁</text>
+              <text x="199" y="74" class="label-c">c₂</text>
+              <text x="231" y="306" class="label-a">a (R₂₂)</text>
+              <text x="420" y="270" class="label-b">b (R₂₁)</text>
+              <text x="420" y="165" class="label-c">c (R₂)</text>
+            </g>
+          </svg>
+          <figcaption>
+            <p class="stage-path" aria-label="启动工作点的移动顺序">
+              <span class="label-a">a₁ → a₂</span>
+              <span class="shift-caption">切一段 →</span>
+              <span class="label-b">b₁ → b₂</span>
+              <span class="shift-caption">再切一段 →</span>
+              <span class="label-c">c₁ → p</span>
+            </p>
+            <p>
+              <i>T</i><sub>1</sub>、<i>T</i
+              ><sub>2</sub> 分别为每级的起始转矩和切换前转矩。 取 <i>T</i
+              ><sub>L</sub> &lt; <i>T</i><sub>2</sub> &lt; <i>T</i
+              ><sub>1</sub> &lt; <i>T</i><sub>M</sub>。
+            </p>
+            <p>
+              <i>R</i><sub>2</sub> 为转子绕组每相电阻，<i>R</i><sub>21</sub>、<i
+                >R</i
+              ><sub>22</sub> 为串入一段、两段后的每相总电阻。
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="rotor-starting-steps" aria-label="分级启动电阻的计算步骤">
+          <section class="panel calculation-step">
+            <h2>1. 由等速切换求转矩比</h2>
+            <p>
+              定子电压、频率恒定。在线性段 <i>T</i>/<i>T</i><sub>M</sub> ≈
+              <i>s</i>/<i>s</i><sub>M</sub>， 且 <i>s</i><sub>M</sub> ∝
+              转子每相总电阻。 切换瞬间转差率不变，<i>s</i><sub>a2</sub> =
+              <i>s</i><sub>b1</sub>， <i>s</i><sub>b2</sub> = <i>s</i
+              ><sub>c1</sub>。
+            </p>
+            <div class="calculation-formula">
+              <math>
+                <mi>β</mi><mo>=</mo>
+                <mfrac
+                  ><msub><mi>T</mi><mn>1</mn></msub
+                  ><msub><mi>T</mi><mn>2</mn></msub></mfrac
+                >
+                <mo>≈</mo>
+                <mfrac
+                  ><msub><mi>s</mi><mi>Ma</mi></msub
+                  ><msub><mi>s</mi><mi>Mb</mi></msub></mfrac
+                >
+                <mo>=</mo>
+                <mfrac
+                  ><msub><mi>s</mi><mi>Mb</mi></msub
+                  ><msub><mi>s</mi><mi>Mc</mi></msub></mfrac
+                >
+                <mo>=</mo>
+                <mfrac
+                  ><msub><mi>R</mi><mn>22</mn></msub
+                  ><msub><mi>R</mi><mn>21</mn></msub></mfrac
+                >
+                <mo>=</mo>
+                <mfrac
+                  ><msub><mi>R</mi><mn>21</mn></msub
+                  ><msub><mi>R</mi><mn>2</mn></msub></mfrac
+                >
+              </math>
+            </div>
+          </section>
+
+          <section class="panel calculation-step">
+            <h2>2. 由静止起步求全串时的总电阻</h2>
+            <p>
+              静止时 <i>s</i> = 1。起步点与 <i>c</i><sub>1</sub> 同为 <i>T</i
+              ><sub>1</sub>，转差率之比等于总电阻之比。 再用固有特性上的额定点
+              (<i>s</i><sub>N</sub>, <i>T</i><sub>N</sub>) 换算。
+            </p>
+            <div class="calculation-formula">
+              <math>
+                <msub><mi>s</mi><mi>c1</mi></msub
+                ><mo>=</mo>
+                <mfrac
+                  ><msub><mi>R</mi><mn>2</mn></msub
+                  ><msub
+                    ><mi>R</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub
+                  ></mfrac
+                >
+                <mo>,</mo><mspace width=".6em" />
+                <mfrac
+                  ><msub><mi>T</mi><mn>1</mn></msub
+                  ><msub><mi>T</mi><mi mathvariant="normal">N</mi></msub></mfrac
+                >
+                <mo>≈</mo>
+                <mfrac
+                  ><msub><mi>s</mi><mi>c1</mi></msub
+                  ><msub><mi>s</mi><mi mathvariant="normal">N</mi></msub></mfrac
+                >
+                <mo>⇒</mo>
+                <mfrac
+                  ><msub
+                    ><mi>R</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub
+                  ><msub><mi>R</mi><mn>2</mn></msub></mfrac
+                >
+                <mo>≈</mo>
+                <mfrac
+                  ><msub><mi>T</mi><mi mathvariant="normal">N</mi></msub
+                  ><mrow
+                    ><msub><mi>s</mi><mi mathvariant="normal">N</mi></msub
+                    ><msub><mi>T</mi><mn>1</mn></msub></mrow
+                  ></mfrac
+                >
+              </math>
+            </div>
+          </section>
+
+          <section class="panel calculation-step">
+            <h2>3. 估算启动级数，取整后重算 β</h2>
+            <div class="calculation-formula">
+              <math>
+                <msub
+                  ><mi>R</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub
+                >
+                <mo>=</mo><msup><mi>β</mi><mi>m</mi></msup
+                ><msub><mi>R</mi><mn>2</mn></msub>
+              </math>
+              <math>
+                <msub><mi>m</mi><mtext>估</mtext></msub
+                ><mo>≈</mo>
+                <mfrac>
+                  <mrow
+                    ><mi mathvariant="normal">lg</mi><mo>(</mo
+                    ><msub><mi>T</mi><mi mathvariant="normal">N</mi></msub
+                    ><mo>/</mo><mo>(</mo
+                    ><msub><mi>s</mi><mi mathvariant="normal">N</mi></msub
+                    ><msub><mi>T</mi><mn>1</mn></msub
+                    ><mo>)</mo><mo>)</mo></mrow
+                  >
+                  <mrow
+                    ><mi mathvariant="normal">lg</mi
+                    ><msub><mi>β</mi><mtext>初</mtext></msub></mrow
+                  >
+                </mfrac>
+              </math>
+              <span class="formula-emphasis">
+                <math>
+                  <mi>β</mi><mo>=</mo>
+                  <mroot>
+                    <mfrac>
+                      <msub
+                        ><mi>R</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub
+                      >
+                      <msub><mi>R</mi><mn>2</mn></msub>
+                    </mfrac>
+                    <mi>m</mi>
+                  </mroot>
+                </math>
+              </span>
+            </div>
+            <p>
+              先按预选的转矩比 <i>β</i><sub>初</sub> 估算级数。取整数
+              <i>m</i> 后，重算 <i>β</i> 并校验其允许范围，同时复核 <i>T</i
+              ><sub>2</sub>。
+            </p>
+          </section>
+
+          <section class="panel calculation-step">
+            <h2>4. 求各段每相外接启动电阻</h2>
+            <div class="calculation-formula">
+              <span class="formula-emphasis"
+                ><math>
+                  <msub
+                    ><mi>R</mi
+                    ><mrow
+                      ><mi mathvariant="normal">ST</mi><mi>i</mi></mrow
+                    ></msub
+                  ><mo>=</mo>
+                  <msub
+                    ><mi>R</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub
+                  ><mo>−</mo
+                  ><msub
+                    ><mi>R</mi
+                    ><mrow
+                      ><mn>2</mn><mo>(</mo><mi>i</mi><mo>−</mo><mn>1</mn
+                      ><mo>)</mo></mrow
+                    ></msub
+                  ><mo>=</mo> <mo>(</mo><msup><mi>β</mi><mi>i</mi></msup
+                  ><mo>−</mo
+                  ><msup
+                    ><mi>β</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup
+                  ><mo>)</mo><msub><mi>R</mi><mn>2</mn></msub>
+                </math></span
+              >
+            </div>
+            <p>
+              全串时 <i>R</i><sub>2<i>m</i></sub> = <i>R</i><sub>2</sub> +
+              <i>R</i><sub>ST1</sub> + ⋯ + <i>R</i><sub>ST<i>m</i></sub
+              >。 <i>i</i> = 1, …, <i>m</i>，其中 <i>R</i><sub>20</sub> =
+              <i>R</i><sub>2</sub>。 实际从第 <i>m</i> 段切到第 1 段。
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
