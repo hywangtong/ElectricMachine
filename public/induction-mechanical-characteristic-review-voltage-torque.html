@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.4：降压前后的最大转矩与起动转矩</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.1.4 · 降压前后的最大转矩与起动转矩</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">一台三相异步电动机</h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>30</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>980</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.2</b></dd>
+            </div>
+            <div>
+              <dt>起动转矩倍数</dt>
+              <dd><i>α</i><sub>ST</sub> = <b>2.0</b></dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求解</strong>
+            <ol>
+              <li>
+                当定子线电压 <i>U</i><sub>1L</sub> = <i>U</i><sub>N</sub> 时，求
+                <i>T</i><sub>M</sub>、<i>T</i><sub>S</sub>。
+              </li>
+              <li>
+                当 <i>U</i><sub>1L</sub> = 0.8<i>U</i><sub>N</sub> 时，求
+                <i>T</i><sub>M</sub>&prime;、<i>T</i><sub>S</sub>&prime;。
+              </li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.1.4 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>求额定转矩</h2>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) = 60 × 30000/(2π × 980) ≈ 292.3 N·m
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>额定电压下的最大转矩和起动转矩</h2>
+                <p>
+                  <i>T</i><sub>M</sub> = <i>α</i><sub>MT</sub><i>T</i
+                  ><sub>N</sub> ≈ <b>643.1 N·m</b>
+                </p>
+                <p>
+                  <i>T</i><sub>S</sub> = <i>α</i><sub>ST</sub><i>T</i
+                  ><sub>N</sub> ≈ <b>584.7 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>电压降至额定值的 80%</h2>
+                <p class="step-context">
+                  频率和绕组接法不变，两种转矩都降至原值的 0.8² = 0.64 倍。
+                </p>
+                <p>
+                  <i>T</i><sub>M</sub>&prime; = 0.64<i>T</i><sub>M</sub> ≈
+                  <b>411.6 N·m</b>
+                </p>
+                <p>
+                  <i>T</i><sub>S</sub>&prime; = 0.64<i>T</i><sub>S</sub> ≈
+                  <b>374.2 N·m</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

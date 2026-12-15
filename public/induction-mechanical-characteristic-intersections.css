@@ -1,0 +1,289 @@
+.intersections-page {
+  --curve-color: #187263;
+  --load-color: #9a4d1b;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 18px;
+}
+
+.intersections-page .page-head h1 {
+  font-size: 38px;
+}
+
+.intersections-page .page-head p {
+  margin-top: 7px;
+  font-size: 20px;
+}
+
+.intersections-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.intersections-plot {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 18px 16px;
+}
+
+.intersections-plot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-inline: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.intersections-plot figcaption > :first-child {
+  margin-right: auto;
+}
+
+.plot-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--curve-color);
+  font-size: 17px;
+}
+
+.plot-legend::before {
+  width: 26px;
+  border-top: 3px solid;
+  content: '';
+}
+
+.load-legend {
+  color: var(--load-color);
+}
+
+.load-legend::before {
+  border-top-style: dashed;
+}
+
+.intersections-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intersections-plot path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plot-grid {
+  stroke: #dce6e1;
+  stroke-width: 1.5;
+}
+
+.plot-beyond-stall {
+  fill: #f4f6f5;
+}
+
+.plot-axes {
+  stroke: #496965;
+  stroke-width: 2;
+}
+
+.plot-ticks {
+  fill: #55736d;
+  font-size: 18px;
+}
+
+.plot-axis-labels {
+  fill: #173b3b;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.variable {
+  font-family: 'Cambria Math', Cambria, serif;
+  font-style: italic;
+}
+
+.torque-curve {
+  stroke: var(--curve-color);
+  stroke-width: 5;
+}
+
+.peak-guides {
+  stroke: var(--curve-color);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  opacity: 0.6;
+}
+
+.load-line {
+  stroke: var(--load-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 6;
+}
+
+.peak,
+.root {
+  fill: var(--curve-color);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.root {
+  fill: var(--load-color);
+}
+
+.peak circle,
+.root circle {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.peak text,
+.root text {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.root[hidden] {
+  display: none;
+}
+
+.root line {
+  stroke: var(--load-color);
+  stroke-width: 1.5;
+}
+
+.root-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding-inline: 8px;
+  border: 1px solid #e3cbb1;
+  border-radius: 8px;
+  color: var(--load-color);
+  background: #fff8ee;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.root-equation math {
+  font-family: 'Cambria Math', math;
+  font-size: 18px;
+  font-weight: 400;
+  math-style: compact;
+}
+
+.peak-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.peak-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 11px 16px;
+  border: 1px solid #d4e4dd;
+  border-radius: 10px;
+  background: #f3f8f4;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.peak-control output {
+  color: var(--curve-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.peak-control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  accent-color: var(--curve-color);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.intersections-explanation {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.formula-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 20px;
+}
+
+.formula-card:first-child {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.formula-card h2 {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.formula-card math {
+  font-family: 'Cambria Math', math;
+  font-size: 29px;
+  math-style: compact;
+}
+
+.formula-card .torque-formula {
+  font-size: 32px;
+  math-style: normal;
+}
+
+.formula-card p {
+  color: #3e605a;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.formula-card sub {
+  line-height: 0;
+}
+
+.load-control {
+  border-color: #e3cbb1;
+  color: var(--load-color);
+  background: #fff8ee;
+}
+
+.load-control output {
+  color: var(--load-color);
+}
+
+.load-control input {
+  accent-color: var(--load-color);
+}
+
+.rated-card {
+  padding-block: 8px;
+  border-color: #e3cbb1;
+  background: #fff8ee;
+}
+
+.rated-card h2,
+.rated-card strong {
+  color: var(--load-color);
+}
+
+.rated-card[hidden] {
+  display: none;
+}

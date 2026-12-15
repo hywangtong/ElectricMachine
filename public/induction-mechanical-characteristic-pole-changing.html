@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机的人为机械特性（四）：改变磁场极对数</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-pole-changing.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-pole-changing.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson pole-changing-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机的人为机械特性（四）：改变磁场极对数</h1>
+        <p>改变两段绕组的相对电流方向，极对数随之改变，同步转速分档切换。</p>
+      </header>
+
+      <div class="pole-changing-layout">
+        <section
+          class="panel connection-panel"
+          aria-labelledby="connection-label"
+        >
+          <div class="pole-panel-heading">
+            <label id="connection-label" for="winding-connection"
+              >绕组联结</label
+            >
+            <select id="winding-connection">
+              <option value="y">Y（2p）· 串联星形</option>
+              <option value="delta">Δ（2p）· 串联三角形</option>
+              <option value="yy">YY（p）· 双星形</option>
+            </select>
+          </div>
+
+          <svg id="connection-diagram" viewBox="0 0 620 350" role="img">
+            <defs>
+              <g id="dotted-coil">
+                <path
+                  d="M-36 0 a6 9 0 0 1 12 0 a6 9 0 0 1 12 0 a6 9 0 0 1 12 0 a6 9 0 0 1 12 0 a6 9 0 0 1 12 0 a6 9 0 0 1 12 0"
+                />
+                <circle class="polarity-dot" cx="-30" cy="-19" r="4.5" />
+              </g>
+              <marker
+                id="current-arrow"
+                markerWidth="4"
+                markerHeight="4"
+                refX="8"
+                refY="5"
+                viewBox="0 0 10 10"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="context-stroke" />
+              </marker>
+            </defs>
+            <g id="connection-wiring"></g>
+          </svg>
+
+          <div class="pole-panel-note">
+            <p class="pole-key">
+              <b>●</b> 同名端（1、3 号端）
+              <span id="series-tap-key"><b>○</b> 串联中点（外部悬空）</span>
+            </p>
+            <p id="connection-note" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section
+          class="panel stator-panel"
+          aria-labelledby="pole-stator-heading"
+        >
+          <div class="pole-panel-heading">
+            <h2 id="pole-stator-heading">定子截面 · U 相瞬时磁场</h2>
+          </div>
+          <svg id="pole-stator" viewBox="-285 -215 570 430" role="img">
+            <defs>
+              <marker
+                id="flux-arrow"
+                markerWidth="4.5"
+                markerHeight="4.5"
+                refX="5"
+                refY="5"
+                viewBox="0 0 10 10"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="#527b82" />
+              </marker>
+              <g id="quadrant-flux">
+                <path d="M-76 -106Q-38 -71 0 -67Q38 -71 76 -106" />
+                <path d="M-99 -84Q-44 -44 0 -40Q44 -44 99 -84" />
+              </g>
+            </defs>
+
+            <circle class="stator-iron" r="177" />
+            <circle class="stator-lamination" r="170" />
+            <circle class="stator-lamination" r="162" />
+            <circle class="stator-bore" r="131" />
+
+            <g id="four-pole-flux" class="stator-flux">
+              <use href="#quadrant-flux" />
+              <use href="#quadrant-flux" transform="rotate(180)" />
+              <use href="#quadrant-flux" transform="rotate(90) scale(-1 1)" />
+              <use href="#quadrant-flux" transform="rotate(-90) scale(-1 1)" />
+            </g>
+            <g id="two-pole-flux" class="stator-flux" transform="rotate(-45)">
+              <path d="M-120 -46Q-61 -63 0 -63Q61 -63 120 -46" />
+              <path d="M-128 0H0H128" />
+              <path d="M-120 46Q-61 63 0 63Q61 63 120 46" />
+            </g>
+            <g id="stator-winding-sides"></g>
+            <g id="stator-poles"></g>
+          </svg>
+          <div class="pole-panel-note">
+            <p class="pole-key"><b>⊙</b> 电流出纸面 <b>⊗</b> 电流入纸面</p>
+            <p>
+              每相两段，共六段。高亮
+              <span class="winding-a">U<sub>a</sub>（U₁–U₂）</span>、
+              <span class="winding-b">U<sub>b</sub>（U₃–U₄）</span>。
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <dl class="panel pole-changing-readouts" aria-live="polite">
+        <div>
+          <dt>绕组两段的电流</dt>
+          <dd id="winding-directions"></dd>
+        </div>
+        <div>
+          <dt>示例极对数</dt>
+          <dd id="winding-pole-pairs"></dd>
+        </div>
+        <div>
+          <dt>
+            同步转速 <i>n</i><sub>0</sub> = 60<i>f</i><sub>1</sub> /
+            <i>p</i>（50 Hz）
+          </dt>
+          <dd id="winding-sync-speed"></dd>
+        </div>
+      </dl>
+    </main>
+  </body>
+</html>

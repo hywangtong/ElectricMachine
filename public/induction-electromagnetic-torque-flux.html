@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机电磁转矩：主磁通与转子电流</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-power-torque-formulas.css" />
+    <link rel="stylesheet" href="/induction-electromagnetic-torque-flux.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script src="/induction-electromagnetic-torque.js" defer></script>
+  </head>
+  <body>
+    <main class="lesson torque-derivation-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>电磁转矩推导：主磁通与转子电流</h1>
+        <p>从转子功率转换出发，得到磁通与转子电流表示的电磁转矩。</p>
+      </header>
+
+      <ol class="torque-steps" aria-label="电磁转矩推导步骤">
+        <li class="torque-step is-current" aria-current="step">
+          <div class="step-description">
+            <h2>从总机械功率出发</h2>
+            <p><i>P</i><sub>m</sub> 为总机械功率，Ω 为转子角速度。</p>
+          </div>
+          <div class="step-math equation">
+            <span>
+              <i>T</i> =
+              <span class="fraction"
+                ><span><i>P</i><sub>m</sub></span
+                ><span>Ω</span></span
+              >
+            </span>
+          </div>
+        </li>
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>换成气隙电磁功率</h2>
+            <p>总机械功率与转子角速度各含一个因子 1 − <i>s</i>。</p>
+          </div>
+          <div class="step-math equation" hidden>
+            <span>
+              <i>P</i><sub>m</sub> = (1 − <i>s</i>)<i>P</i><sub>e</sub>， Ω = (1
+              − <i>s</i>)Ω<sub>0</sub>
+            </span>
+            <span>
+              <i>T</i> =
+              <span class="fraction">
+                <span
+                  ><span class="cancel-factor">(1 − <i>s</i>)</span><i>P</i
+                  ><sub>e</sub></span
+                >
+                <span
+                  ><span class="cancel-factor">(1 − <i>s</i>)</span>Ω<sub
+                    >0</sub
+                  ></span
+                >
+              </span>
+              =
+              <span class="fraction"
+                ><span><i>P</i><sub>e</sub></span
+                ><span>Ω<sub>0</sub></span></span
+              >
+            </span>
+          </div>
+        </li>
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>展开同步角速度</h2>
+            <p>
+              <i>n</i><sub>0</sub> = 60<i>f</i><sub>1</sub>/<i>p</i>，<i>p</i>
+              为极对数。
+            </p>
+          </div>
+          <div class="step-math equation" hidden>
+            <span>
+              <i>T</i> =
+              <span class="fraction"
+                ><span><i>P</i><sub>e</sub></span
+                ><span>Ω<sub>0</sub></span></span
+              >
+              =
+              <span class="fraction"
+                ><span>60<i>P</i><sub>e</sub></span
+                ><span>2π<i>n</i><sub>0</sub></span></span
+              >
+              =
+              <span class="fraction"
+                ><span><i>pP</i><sub>e</sub></span
+                ><span>2π<i>f</i><sub>1</sub></span></span
+              >
+            </span>
+          </div>
+        </li>
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>展开气隙电磁功率</h2>
+            <p><i>E</i><sub>2</sub> 为按定子频率表示的转子每相感应电动势。</p>
+          </div>
+          <div class="step-math equation" hidden>
+            <span
+              ><i>P</i><sub>e</sub> = <i>m</i><sub>2</sub><i>E</i><sub>2</sub
+              ><i>I</i><sub>2</sub> cos <i>φ</i><sub>2</sub></span
+            >
+            <span
+              ><i>E</i><sub>2</sub> = 4.44<i>f</i><sub>1</sub><i>k</i
+              ><sub>w2</sub><i>N</i><sub>2</sub>Φ<sub>m</sub></span
+            >
+          </div>
+        </li>
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>代入并约去频率因子</h2>
+            <p>
+              将 <i>P</i><sub>e</sub> 和 <i>E</i
+              ><sub>2</sub> 依次代入，约去上下的 <i>f</i><sub>1</sub>。
+            </p>
+          </div>
+          <div class="step-math equation" hidden>
+            <span>
+              <i>T</i> =
+              <span class="fraction">
+                <span
+                  ><i>pm</i><sub>2</sub><i>E</i><sub>2</sub><i>I</i
+                  ><sub>2</sub> cos <i>φ</i><sub>2</sub></span
+                >
+                <span>2π<i>f</i><sub>1</sub></span>
+              </span>
+              =
+              <span class="fraction">
+                <span
+                  >4.44<i>pm</i><sub>2</sub
+                  ><span class="cancel-factor"><i>f</i><sub>1</sub></span
+                  ><i>k</i><sub>w2</sub><i>N</i><sub>2</sub>Φ<sub>m</sub><i>I</i
+                  ><sub>2</sub> cos <i>φ</i><sub>2</sub></span
+                >
+                <span
+                  >2π<span class="cancel-factor"
+                    ><i>f</i><sub>1</sub></span
+                  ></span
+                >
+              </span>
+            </span>
+          </div>
+        </li>
+        <li class="torque-step">
+          <div class="step-description">
+            <h2>合并为转矩常数</h2>
+            <p>转矩由每极主磁通和转子电流有功分量决定。</p>
+          </div>
+          <div class="step-math equation" hidden>
+            <span>
+              <i>C</i><sub>T</sub> =
+              <span class="fraction">
+                <span
+                  >4.44<i>pm</i><sub>2</sub><i>k</i><sub>w2</sub><i>N</i
+                  ><sub>2</sub></span
+                >
+                <span>2π</span>
+              </span>
+            </span>
+            <strong class="torque-result"
+              ><i>T</i> = <i>C</i><sub>T</sub>Φ<sub>m</sub><i>I</i
+              ><sub>2</sub> cos <i>φ</i><sub>2</sub></strong
+            >
+          </div>
+        </li>
+      </ol>
+
+      <footer class="torque-controls" aria-label="推导演示控制">
+        <span id="step-count" role="status">第 1 步 / 共 6 步</span>
+        <button id="previous-step" type="button" disabled>← 上一步</button>
+        <button id="next-step" type="button">下一步 →</button>
+      </footer>
+    </main>
+  </body>
+</html>

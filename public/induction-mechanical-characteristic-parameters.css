@@ -1,0 +1,261 @@
+.characteristic-page {
+  --peak-color: #9a4d1b;
+  --rated-color: #187263;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 18px;
+}
+
+.characteristic-page .page-head p {
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+.characteristic-page math {
+  font-family: 'Cambria Math', math;
+}
+
+.characteristic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.characteristic-plot {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 16px 18px 14px;
+}
+
+.characteristic-plot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-inline: 10px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.plot-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #456961;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.plot-legend-reference {
+  margin-left: auto;
+}
+
+.plot-legend::before {
+  width: 25px;
+  border-top: 3px solid #275953;
+  content: '';
+}
+
+.plot-legend-reference::before {
+  border-top: 3px dashed #77928a;
+}
+
+.characteristic-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #173b3b;
+  fill: currentColor;
+}
+
+.plot-axes,
+.plot-guide,
+.plot-curve {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plot-axes {
+  stroke: #496965;
+  stroke-width: 2.5;
+}
+
+.plot-guide {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-dasharray: 6 6;
+  opacity: 0.72;
+}
+
+.plot-curve {
+  stroke: #275953;
+  stroke-width: 5;
+}
+
+.plot-reference {
+  stroke: #77928a;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+
+.plot-reference-peak {
+  fill: #fff;
+  stroke: #77928a;
+  stroke-width: 2.5;
+}
+
+.plot-peak-tangent,
+.plot-peak-fraction {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.plot-peak-tangent {
+  stroke-width: 3;
+}
+
+.plot-peak-note {
+  fill: #fffaf2;
+  stroke: #e4c6a8;
+}
+
+.plot-peak-fraction {
+  stroke-width: 1.6;
+}
+
+.plot-point {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.plot-peak,
+.peak-parameter {
+  color: var(--peak-color);
+}
+
+.plot-rated,
+.rated-parameter {
+  color: var(--rated-color);
+}
+
+.plot-locked {
+  color: #607a74;
+}
+
+.plot-labels,
+.plot-ticks {
+  font-weight: 700;
+  fill: currentColor;
+}
+
+.plot-labels {
+  font-size: 22px;
+}
+
+.plot-labels text,
+.plot-ticks text {
+  fill: currentColor;
+}
+
+.plot-rated-label {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.plot-ticks {
+  font-size: 24px;
+}
+
+.plot-variable {
+  font-family: 'Cambria Math', Cambria, serif;
+  font-style: italic;
+}
+
+.plot-endpoints {
+  fill: #55736d;
+  font-size: 18px;
+}
+
+.parameter-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.parameter-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid #d4e4dd;
+  border-radius: 10px;
+  background: #f3f8f4;
+  font-size: 19px;
+}
+
+.parameter-control label,
+.parameter-control output {
+  color: #275953;
+  font-weight: 700;
+}
+
+.parameter-control output {
+  font-variant-numeric: tabular-nums;
+}
+
+.parameter-control input,
+.parameter-control p {
+  grid-column: 1 / -1;
+}
+
+.parameter-control input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: #187263;
+  cursor: pointer;
+}
+
+.parameter-control strong {
+  color: var(--peak-color);
+}
+
+.characteristic-parameters {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.characteristic-parameters .part-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 16px 24px;
+}
+
+.characteristic-parameters h2 {
+  font-size: 24px;
+}
+
+.characteristic-parameters math {
+  font-size: 32px;
+  math-style: normal;
+}
+
+.characteristic-parameters p {
+  grid-column: 1 / -1;
+  color: #3e605a;
+  font-size: 20px;
+  line-height: 1.48;
+}
+
+.characteristic-parameters strong {
+  display: inline;
+  color: var(--peak-color);
+  font-size: inherit;
+}

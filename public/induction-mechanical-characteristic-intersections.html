@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机机械特性：两个自由度</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-intersections.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      src="/induction-mechanical-characteristic-intersections.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <main class="lesson intersections-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机机械特性：两个自由度</h1>
+        <p>
+          最大转矩决定峰高，临界转差率决定峰位。给定这两个量，整条实用机械特性曲线就确定了。
+        </p>
+      </header>
+
+      <div class="intersections-layout">
+        <figure class="panel intersections-plot">
+          <figcaption>
+            <span>恒转矩负载的交点</span>
+            <span class="plot-legend">机械特性</span>
+            <span class="plot-legend load-legend">恒转矩负载</span>
+          </figcaption>
+          <svg
+            viewBox="0 0 860 450"
+            role="img"
+            aria-labelledby="plot-title plot-description"
+          >
+            <title id="plot-title">电磁转矩曲线与恒转矩负载</title>
+            <desc id="plot-description">
+              横轴为转差率 s，纵轴为电磁转矩与额定电磁转矩的比值。
+            </desc>
+            <rect
+              class="plot-beyond-stall"
+              x="748"
+              y="50"
+              width="67"
+              height="345"
+            />
+            <path
+              class="plot-grid"
+              d="M78 50H815 M78 165H815 M78 280H815 M748 50V395"
+            />
+            <path
+              class="plot-axes"
+              d="M78 46V395H831 M72 56l6-10 6 10 M821 389l10 6-10 6 M212 395v6 M346 395v6 M480 395v6 M614 395v6 M748 395v6 M815 395v6"
+            />
+            <g class="plot-ticks" text-anchor="middle">
+              <text x="78" y="422">0</text>
+              <text x="212" y="422">0.2</text>
+              <text x="346" y="422">0.4</text>
+              <text x="480" y="422">0.6</text>
+              <text x="614" y="422">0.8</text>
+              <text x="748" y="422">1（堵转）</text>
+              <text x="815" y="422">1.1</text>
+            </g>
+            <g class="plot-ticks" text-anchor="end">
+              <text x="65" y="285">1</text>
+              <text x="65" y="170">2</text>
+              <text x="65" y="55">3</text>
+            </g>
+            <g class="plot-axis-labels">
+              <text x="28" y="30">
+                电磁转矩
+                <tspan class="variable">
+                  T/T
+                  <tspan baseline-shift="sub" font-size="70%">N</tspan>
+                </tspan>
+              </text>
+              <text x="815" y="443" text-anchor="end">
+                转差率
+                <tspan class="variable">s</tspan>
+              </text>
+            </g>
+            <path id="peak-guides" class="peak-guides" />
+            <path id="torque-curve" class="torque-curve" />
+            <path id="load-line" class="load-line" />
+            <g id="peak" class="peak">
+              <circle r="7" />
+              <text y="-16" text-anchor="middle">
+                峰值
+                <tspan class="variable">
+                  (s
+                  <tspan baseline-shift="sub" font-size="70%">M</tspan>
+                  , T
+                  <tspan baseline-shift="sub" font-size="70%">M</tspan>
+                  )
+                </tspan>
+              </text>
+            </g>
+            <g id="minus-root" class="root">
+              <line />
+              <circle r="8" />
+              <foreignObject width="330" height="48">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="root-equation">
+                  <math>
+                    <msub><mi>s</mi><mo>−</mo></msub
+                    ><mo>=</mo> <msub><mi>s</mi><mi>M</mi></msub
+                    ><mo>[</mo>
+                    <mfrac
+                      ><msub><mi>T</mi><mi>M</mi></msub
+                      ><msub><mi>T</mi><mi>L</mi></msub></mfrac
+                    >
+                    <mo>−</mo>
+                    <msqrt>
+                      <msup
+                        ><mrow
+                          ><mo>(</mo><msub><mi>T</mi><mi>M</mi></msub
+                          ><mo lspace="0em" rspace="0em">/</mo
+                          ><msub><mi>T</mi><mi>L</mi></msub
+                          ><mo>)</mo></mrow
+                        ><mn>2</mn></msup
+                      >
+                      <mo>−</mo><mn>1</mn> </msqrt
+                    ><mo>]</mo>
+                  </math>
+                  <strong></strong>
+                </div>
+              </foreignObject>
+            </g>
+            <g id="plus-root" class="root">
+              <line />
+              <circle r="8" />
+              <foreignObject width="330" height="48">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="root-equation">
+                  <math>
+                    <msub><mi>s</mi><mo>+</mo></msub
+                    ><mo>=</mo> <msub><mi>s</mi><mi>M</mi></msub
+                    ><mo>[</mo>
+                    <mfrac
+                      ><msub><mi>T</mi><mi>M</mi></msub
+                      ><msub><mi>T</mi><mi>L</mi></msub></mfrac
+                    >
+                    <mo>+</mo>
+                    <msqrt>
+                      <msup
+                        ><mrow
+                          ><mo>(</mo><msub><mi>T</mi><mi>M</mi></msub
+                          ><mo lspace="0em" rspace="0em">/</mo
+                          ><msub><mi>T</mi><mi>L</mi></msub
+                          ><mo>)</mo></mrow
+                        ><mn>2</mn></msup
+                      >
+                      <mo>−</mo><mn>1</mn> </msqrt
+                    ><mo>]</mo>
+                  </math>
+                  <strong></strong>
+                </div>
+              </foreignObject>
+            </g>
+            <g id="tangent-root" class="root" hidden>
+              <line x1="0" y1="0" x2="68" y2="-14" />
+              <circle r="8" />
+              <text x="74" y="-10">
+                重根
+                <tspan class="variable">
+                  s = s
+                  <tspan baseline-shift="sub" font-size="70%">M</tspan>
+                </tspan>
+                =
+                <tspan id="tangent-value">0.16</tspan>
+              </text>
+            </g>
+          </svg>
+
+          <div class="peak-controls">
+            <div class="peak-control">
+              <label for="peak-torque">最大转矩 <i>T</i><sub>M</sub></label>
+              <output for="peak-torque"
+                ><span id="peak-torque-value">2.2</span> <i>T</i
+                ><sub>N</sub></output
+              >
+              <input
+                id="peak-torque"
+                type="range"
+                min="1.4"
+                max="2.8"
+                step="0.1"
+                value="2.2"
+              />
+            </div>
+            <div class="peak-control">
+              <label for="peak-slip">临界转差率 <i>s</i><sub>M</sub></label>
+              <output id="peak-slip-value" for="peak-slip">0.16</output>
+              <input
+                id="peak-slip"
+                type="range"
+                min="0.10"
+                max="0.18"
+                step="0.01"
+                value="0.16"
+              />
+            </div>
+          </div>
+        </figure>
+
+        <div class="intersections-explanation">
+          <section class="panel formula-card">
+            <h2>机械特性实用公式</h2>
+            <math class="torque-formula" display="block">
+              <mi>T</mi><mo>=</mo>
+              <mfrac>
+                <mrow
+                  ><mn>2</mn><msub><mi>T</mi><mi>M</mi></msub></mrow
+                >
+                <mrow>
+                  <mfrac
+                    ><mi>s</mi><msub><mi>s</mi><mi>M</mi></msub></mfrac
+                  >
+                  <mo>+</mo>
+                  <mfrac
+                    ><msub><mi>s</mi><mi>M</mi></msub
+                    ><mi>s</mi></mfrac
+                  >
+                </mrow>
+              </mfrac>
+            </math>
+          </section>
+
+          <section class="panel formula-card">
+            <div class="peak-control load-control">
+              <label for="load-torque">恒定负载转矩 <i>T</i><sub>L</sub></label>
+              <output for="load-torque"
+                ><span id="load-torque-value">1.00</span> <i>T</i
+                ><sub>N</sub></output
+              >
+              <input
+                id="load-torque"
+                type="range"
+                min="0.90"
+                max="3.00"
+                step="0.01"
+                value="1.00"
+              />
+            </div>
+            <div role="status">
+              <p id="two-roots-note">
+                交点处 <i>T</i> = <i>T</i><sub>L</sub>，左支取负号，右支取正号。
+              </p>
+              <p id="tangent-note" hidden>
+                <i>T</i><sub>L</sub> = <i>T</i
+                ><sub>M</sub>，负载线与曲线在峰值处相切，两根合并。
+              </p>
+              <p id="above-peak-note" hidden>
+                <i>T</i><sub>L</sub> &gt; <i>T</i
+                ><sub>M</sub>，负载线与曲线无交点。
+              </p>
+            </div>
+          </section>
+
+          <section id="rated-formula" class="panel formula-card rated-card">
+            <h2>当 <i>T</i> = <i>T</i><sub>N</sub> 时</h2>
+            <math display="block">
+              <mfrac
+                ><mi>s</mi><msub><mi>s</mi><mi>M</mi></msub></mfrac
+              >
+              <mo>=</mo><mo>(</mo> <msub><mi>α</mi><mi>MT</mi></msub
+              ><mo>±</mo>
+              <msqrt
+                ><msubsup><mi>α</mi><mi>MT</mi><mn>2</mn></msubsup
+                ><mo>−</mo><mn>1</mn></msqrt
+              >
+              <mo>)</mo>
+            </math>
+            <p>
+              最大转矩倍数 <i>α</i><sub>MT</sub> = <i>T</i><sub>M</sub>/<i>T</i
+              ><sub>N</sub> = <strong id="overload-factor">2.2</strong>
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

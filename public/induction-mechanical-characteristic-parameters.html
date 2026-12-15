@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电动机机械特性的三个参数</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-parameters.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      src="/induction-mechanical-characteristic-parameters.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <main class="lesson characteristic-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>异步电动机机械特性的三个参数</h1>
+        <p>
+          沿用忽略定子阻抗压降的转矩公式，固定电源频率与转子漏抗，每个滑块以基准值为
+          100%。
+        </p>
+      </header>
+
+      <div class="characteristic-layout">
+        <figure class="panel characteristic-plot">
+          <figcaption>
+            <span>电动运行区间的 <i>T</i>–<i>s</i> 曲线</span>
+            <span class="plot-legend plot-legend-reference">基准</span>
+            <span class="plot-legend plot-legend-current">当前</span>
+          </figcaption>
+          <svg
+            viewBox="0 0 820 370"
+            role="img"
+            aria-labelledby="plot-title plot-description"
+          >
+            <title id="plot-title">电磁转矩随转差率的变化</title>
+            <desc id="plot-description">
+              横轴为转差率 s，纵轴为电磁转矩
+              T。虚线是基准曲线，实线是当前曲线。额定点（s_N，T_N）以基准曲线为参照。当前曲线在临界转差率
+              s_M 处达到最大转矩 T_M，峰值处的水平切线表示 dT/ds = 0。
+            </desc>
+
+            <path
+              class="plot-axes"
+              d="M90 46V310H786 M84 57l6-11 6 11 M775 304l11 6-11 6"
+            />
+            <path id="peak-guides" class="plot-guide plot-peak" />
+            <path id="rated-guides" class="plot-guide plot-rated" />
+            <path id="locked-guide" class="plot-guide plot-locked" />
+            <path id="reference-curve" class="plot-curve plot-reference" />
+            <circle id="reference-peak" class="plot-reference-peak" r="6" />
+            <path id="current-curve" class="plot-curve" />
+            <g id="peak-annotation" class="plot-peak plot-labels">
+              <path class="plot-peak-tangent" d="M-45 0h90" />
+              <rect
+                class="plot-peak-note"
+                x="-32"
+                y="-70"
+                width="166"
+                height="54"
+                rx="9"
+              />
+              <text x="44" y="-36" text-anchor="end">峰值点</text>
+              <text x="67" y="-51" text-anchor="middle">
+                d
+                <tspan class="plot-variable">T</tspan>
+              </text>
+              <path class="plot-peak-fraction" d="M51 -44h32" />
+              <text x="67" y="-22" text-anchor="middle">
+                d
+                <tspan class="plot-variable">s</tspan>
+              </text>
+              <text x="90" y="-36">= 0</text>
+              <circle class="plot-point plot-peak" r="9" />
+            </g>
+            <circle id="rated-point" class="plot-point plot-rated" r="8" />
+            <circle
+              id="locked-point"
+              class="plot-point plot-locked"
+              cx="730"
+              r="6"
+            />
+
+            <g class="plot-labels">
+              <text x="24" y="33">
+                电磁转矩
+                <tspan class="plot-variable">T</tspan>
+              </text>
+              <text x="707" y="349" text-anchor="end">
+                转差率
+                <tspan class="plot-variable">s</tspan>
+              </text>
+              <text
+                id="rated-label"
+                class="plot-rated plot-rated-label"
+                x="140"
+              >
+                基准额定点
+              </text>
+            </g>
+            <g class="plot-ticks">
+              <text
+                id="peak-torque-label"
+                class="plot-peak plot-variable"
+                x="72"
+                text-anchor="end"
+              >
+                T
+                <tspan baseline-shift="sub" font-size="70%">M</tspan>
+              </text>
+              <text
+                id="rated-torque-label"
+                class="plot-rated plot-variable"
+                x="72"
+                text-anchor="end"
+              >
+                T
+                <tspan baseline-shift="sub" font-size="70%">N</tspan>
+              </text>
+              <text x="83" y="338">0</text>
+              <text class="plot-rated plot-variable" x="125" y="338">
+                s
+                <tspan baseline-shift="sub" font-size="70%">N</tspan>
+              </text>
+              <text
+                id="peak-slip-label"
+                class="plot-peak plot-variable"
+                y="338"
+                text-anchor="middle"
+              >
+                s
+                <tspan baseline-shift="sub" font-size="70%">M</tspan>
+              </text>
+              <text x="730" y="338" text-anchor="middle">1</text>
+            </g>
+            <g class="plot-endpoints" text-anchor="middle">
+              <text x="90" y="362">同步转速</text>
+              <text x="730" y="362">堵转</text>
+            </g>
+          </svg>
+          <div class="parameter-controls" aria-label="机械特性曲线调节">
+            <div class="parameter-control">
+              <label for="stator-voltage"
+                >定子相电压 <i>U</i><sub>1</sub></label
+              >
+              <output id="voltage-value" for="stator-voltage">100%</output>
+              <input
+                id="stator-voltage"
+                type="range"
+                min="80"
+                max="120"
+                step="5"
+                value="100"
+                aria-describedby="voltage-effect"
+              />
+              <p id="voltage-effect">
+                <strong
+                  ><i>T</i><sub>M</sub> ∝ <i>U</i><sub>1</sub
+                  ><sup>2</sup></strong
+                >，<i>s</i><sub>M</sub> 与 <i>U</i><sub>1</sub> 无关
+              </p>
+            </div>
+            <div class="parameter-control">
+              <label for="rotor-resistance"
+                >转子电阻 <i>R</i><sub>2</sub></label
+              >
+              <output id="resistance-value" for="rotor-resistance">100%</output>
+              <input
+                id="rotor-resistance"
+                type="range"
+                min="60"
+                max="160"
+                step="10"
+                value="100"
+                aria-describedby="resistance-effect"
+              />
+              <p id="resistance-effect">
+                <strong><i>s</i><sub>M</sub> ∝ <i>R</i><sub>2</sub></strong
+                >，<i>T</i><sub>M</sub> 与 <i>R</i><sub>2</sub> 无关
+              </p>
+            </div>
+          </div>
+        </figure>
+
+        <div class="characteristic-parameters">
+          <section class="part-card peak-parameter">
+            <h2>临界转差率</h2>
+            <math display="block">
+              <msub><mi>s</mi><mi mathvariant="normal">M</mi></msub
+              ><mo>=</mo>
+              <mfrac
+                ><msub><mi>R</mi><mn>2</mn></msub
+                ><msub><mi>X</mi><mn>2</mn></msub></mfrac
+              >
+            </math>
+            <p>
+              峰值点的横坐标。<i>X</i><sub>2</sub> 为转子静止时的漏抗。<br />
+              当前 <i>s</i><sub>M</sub> =
+              <strong id="peak-slip-value">0.250</strong>，基准为 0.250。
+            </p>
+          </section>
+
+          <section class="part-card peak-parameter">
+            <h2>最大（临界）转矩</h2>
+            <math display="block">
+              <msub><mi>T</mi><mi mathvariant="normal">M</mi></msub
+              ><mo>=</mo>
+              <msub><mi>K</mi><mi mathvariant="normal">T</mi></msub>
+              <mfrac>
+                <mrow
+                  ><mi>p</mi
+                  ><msubsup><mi>U</mi><mn>1</mn><mn>2</mn></msubsup></mrow
+                >
+                <mrow
+                  ><mn>2</mn><msub><mi>f</mi><mn>1</mn></msub
+                  ><msub><mi>X</mi><mn>2</mn></msub></mrow
+                >
+              </mfrac>
+            </math>
+            <p>
+              峰值点的纵坐标。<br />
+              当前为基准峰值的 <strong id="peak-torque-value">100%</strong>。
+            </p>
+          </section>
+
+          <section class="part-card overload-parameter">
+            <h2>最大转矩倍数</h2>
+            <math display="block">
+              <msub><mi>α</mi><mi mathvariant="normal">MT</mi></msub
+              ><mo>=</mo>
+              <mfrac>
+                <msub class="peak-parameter"
+                  ><mi>T</mi><mi mathvariant="normal">M</mi></msub
+                >
+                <msub class="rated-parameter"
+                  ><mi>T</mi><mi mathvariant="normal">N</mi></msub
+                >
+              </mfrac>
+            </math>
+            <p>
+              比较峰值与额定点的转矩，衡量短时过载能力。<i>T</i
+              ><sub>N</sub> 为额定电磁转矩。
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.1.2：异步电动机的带载能力判断</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-load-example.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page load-torque-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 机械特性</div>
+        <h1>例 4.1.2 · 异步电动机的带载能力判断</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">一台 Y225M-2 型三相异步电动机</h2>
+          <dl class="given-grid">
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = <b>200</b> N·m</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>判断能否带此负载</strong>
+            <ol>
+              <li>长期运行</li>
+              <li>短时运行</li>
+              <li>直接起动（设 <i>I</i><sub>s</sub> 在允许范围内）</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="load-torque-solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="load-torque-solution"
+          aria-label="例 4.1.2 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <p class="handbook-data">
+            电工手册数据<br />
+            <span><i>P</i><sub>N</sub> = 45 kW</span>
+            <span><i>n</i><sub>N</sub> = 2970 r/min</span>
+            <span><i>α</i><sub>MT</sub> = 2.2</span>
+            <span><i>α</i><sub>ST</sub> = 2.0</span>
+          </p>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>长期运行 · 额定转矩</h2>
+                <math display="block">
+                  <msub><mi>T</mi><mtext>N</mtext></msub
+                  ><mo>=</mo>
+                  <mfrac
+                    ><mn>60</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+                  >
+                  <mfrac>
+                    <msub><mi>P</mi><mtext>N</mtext></msub>
+                    <msub><mi>n</mi><mtext>N</mtext></msub>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac
+                    ><mn>60</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac
+                  >
+                  <mo>×</mo>
+                  <mfrac>
+                    <mrow
+                      ><mn>45</mn><mo>×</mo
+                      ><msup><mn>10</mn><mn>3</mn></msup></mrow
+                    >
+                    <mn>2970</mn>
+                  </mfrac>
+                  <mo>≈</mo><mn>145</mn><mtext>&nbsp;N·m</mtext>
+                </math>
+                <p class="torque-verdict">
+                  <i>T</i><sub>N</sub> &lt; <i>T</i
+                  ><sub>L</sub>，<strong>不能带此负载长期运行</strong>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>短时运行 · 最大转矩</h2>
+                <math display="block">
+                  <msub><mi>T</mi><mtext>M</mtext></msub
+                  ><mo>=</mo>
+                  <msub><mi>α</mi><mtext>MT</mtext></msub>
+                  <msub><mi>T</mi><mtext>N</mtext></msub
+                  ><mo>≈</mo> <mn>2.2</mn><mo>×</mo><mn>145</mn><mo>=</mo>
+                  <mn>319</mn><mtext>&nbsp;N·m</mtext>
+                </math>
+                <p class="torque-verdict">
+                  <i>T</i><sub>M</sub> &gt; <i>T</i
+                  ><sub>L</sub>，<strong>可以带此负载短时运行</strong>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>直接起动 · 起动转矩</h2>
+                <math display="block">
+                  <msub><mi>T</mi><mtext>ST</mtext></msub
+                  ><mo>=</mo>
+                  <msub><mi>α</mi><mtext>ST</mtext></msub>
+                  <msub><mi>T</mi><mtext>N</mtext></msub
+                  ><mo>≈</mo> <mn>2.0</mn><mo>×</mo><mn>145</mn><mo>=</mo>
+                  <mn>290</mn><mtext>&nbsp;N·m</mtext>
+                </math>
+                <p class="torque-verdict">
+                  <i>T</i><sub>ST</sub> &gt; 1.1<i>T</i><sub>L</sub> = 220
+                  N·m，<strong>可以带此负载直接起动</strong>。
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
