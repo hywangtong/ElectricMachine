@@ -1979,13 +1979,6 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-simplified-circuit-power-example.html',
         },
-        {
-          id: 'induction-machines-reduced-voltage-starting',
-          kind: 'embed',
-          title: '定子串阻抗减压启动',
-          chapterId: chapter.id,
-          embedUrl: '/induction-reduced-voltage-starting.html',
-        },
       );
     }
 
@@ -2140,6 +2133,20 @@ export const slides: Slide[] = [
           title: '三相异步电动机的启动',
           chapterId: chapter.id,
           embedUrl: '/induction-motor-starting.html',
+        },
+        {
+          id: 'induction-machines-reduced-voltage-starting',
+          kind: 'embed',
+          title: '定子串阻抗减压启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-reduced-voltage-starting.html',
+        },
+        {
+          id: 'induction-drives-star-delta-starting',
+          kind: 'embed',
+          title: '星—三角（Y—Δ）减压启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-star-delta-starting.html',
         },
       );
     }

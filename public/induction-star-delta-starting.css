@@ -1,0 +1,452 @@
+.star-delta {
+  --ink: #173b3b;
+  --muted: #4b6b66;
+  --border: #c5d8d2;
+  --star: #087565;
+  --open: #985610;
+  --delta: #225697;
+  grid-template-rows: 78px 54px minmax(0, 1fr) 106px;
+  gap: 10px;
+  background: #f2f7f3;
+}
+
+.star-delta .page-head h1 {
+  font-size: 36px;
+}
+
+.star-delta .workspace,
+.star-delta .toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.stages,
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-delta button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.star-delta button:hover,
+.star-delta button:focus-visible,
+.star-delta input:focus-visible {
+  outline: 2px solid #45796e;
+  outline-offset: 2px;
+}
+
+.stages button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--stage);
+}
+
+.stages button[data-stage='star'] {
+  --stage: var(--star);
+}
+.stages button[data-stage='open'] {
+  --stage: var(--open);
+}
+.stages button[data-stage='delta'] {
+  --stage: var(--delta);
+}
+
+.stages button span {
+  font-size: 22px;
+}
+
+.stages button[aria-pressed='true'] {
+  background: var(--stage);
+  border-color: var(--stage);
+  color: white;
+}
+
+#play {
+  color: white;
+  background: #194e45;
+  border-color: #194e45;
+  min-width: 106px;
+}
+
+#progress {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  accent-color: #194e45;
+  cursor: pointer;
+}
+
+.star-delta .panel {
+  min-height: 0;
+  padding: 11px 14px;
+}
+
+.panel-head {
+  min-height: 29px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-head h2 {
+  font-size: 20px;
+}
+.panel-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.circuit {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 42px;
+}
+
+#circuit {
+  width: 100%;
+  height: 100%;
+  color: #355d58;
+}
+
+#circuit text {
+  fill: currentColor;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#circuit .legend-text {
+  font-weight: 500;
+}
+#circuit .terminal-label {
+  font-size: 18px;
+}
+#circuit .star-label {
+  color: var(--star);
+}
+#circuit .delta-label {
+  color: var(--delta);
+}
+
+.wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.flow {
+  visibility: hidden;
+  fill: none;
+  stroke: #d3f8ea;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 12;
+  pointer-events: none;
+}
+
+.contact-dot {
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.contact .closed {
+  display: none;
+}
+.winding {
+  color: #476861;
+}
+.feed {
+  color: #607979;
+}
+.star-link {
+  color: #73958e;
+}
+.delta-link {
+  color: #8298b0;
+}
+
+.star-delta[data-phase='star'] {
+  --accent: var(--star);
+}
+.star-delta[data-phase='open'] {
+  --accent: var(--open);
+}
+.star-delta[data-phase='delta'] {
+  --accent: var(--delta);
+}
+
+.star-delta:not([data-phase='idle']) .feed {
+  color: #385c6b;
+}
+.star-delta[data-phase='star'] :is(.feed, .winding, .star-link),
+.star-delta[data-phase='delta'] :is(.feed, .winding, .delta-link) {
+  color: var(--accent);
+}
+
+.star-delta:not([data-phase='idle']) .feed .open,
+.star-delta[data-phase='star'] .star-link .open,
+.star-delta[data-phase='delta'] .delta-link .open {
+  display: none;
+}
+
+.star-delta:not([data-phase='idle']) .feed .closed,
+.star-delta[data-phase='star'] .star-link .closed,
+.star-delta[data-phase='delta'] .delta-link .closed {
+  display: inline;
+}
+
+.star-delta[data-phase='star'] :is(.feed, .winding, .star-link) .flow,
+.star-delta[data-phase='delta'] :is(.feed, .winding, .delta-link) .flow {
+  visibility: visible;
+}
+
+.motor {
+  color: #415e5b;
+}
+.motor .stator {
+  fill: #e8f1ed;
+  stroke: #688983;
+  stroke-width: 7;
+}
+.motor .air-gap {
+  fill: white;
+  stroke: #a5bdb7;
+  stroke-width: 2;
+}
+.motor .rotor-disc {
+  fill: #c0d3cf;
+  stroke: #415e5b;
+  stroke-width: 2;
+}
+.motor path {
+  stroke: #718c87;
+  stroke-width: 4;
+}
+.motor .shaft {
+  fill: #415e5b;
+}
+
+.stage-description {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  background: #edf4f0;
+  border-left: 4px solid var(--accent, #698b81);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stage-description b {
+  color: var(--accent, var(--ink));
+  white-space: nowrap;
+}
+
+.response {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 21px;
+}
+
+.trends {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) 19px;
+}
+
+.trend {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 23px minmax(0, 1fr);
+}
+
+.trend > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.trend h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.trend strong {
+  color: var(--line);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.trend svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.trend text {
+  fill: #4b6b66;
+  font-size: 13px;
+  text-anchor: end;
+}
+.current {
+  --line: #a04712;
+}
+.emf {
+  --line: #67479c;
+}
+.speed {
+  --line: #087565;
+}
+.band-star {
+  fill: #ecf6f2;
+}
+.band-open {
+  fill: #f9ecd7;
+}
+.band-delta {
+  fill: #edf2fa;
+}
+.gridline {
+  stroke: #b7cac4;
+  stroke-width: 1;
+}
+.trace {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.trace-preview {
+  opacity: 0.33;
+}
+.cursor {
+  stroke: #334e52;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.sample {
+  fill: white;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: 5fr 1fr 3fr;
+  padding: 0 2% 0 8%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.model-note {
+  color: var(--muted);
+  font-size: 13px;
+  align-self: end;
+}
+
+.ratios {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: white;
+}
+
+.ratio-note,
+.ratio-card {
+  min-width: 0;
+  padding: 9px 10px;
+}
+.ratio-note {
+  background: #e6f1e9;
+  border-radius: 12px 0 0 12px;
+}
+.ratio-note h2,
+.ratio-card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.ratio-note > p:not(.formula) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ratio-card {
+  text-align: center;
+  border-left: 1px solid #ddba72;
+  background: #fff0cc;
+  box-shadow: inset 0 3px #c47b19;
+}
+.ratio-card:last-child {
+  border-radius: 0 12px 12px 0;
+}
+.ratio-card h3 {
+  color: #75400e;
+}
+
+.formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 53px;
+  font:
+    italic 23px/1.02 'Cambria Math',
+    Georgia,
+    serif;
+  white-space: nowrap;
+}
+
+.ratio-note .formula {
+  justify-content: flex-start;
+  min-height: 43px;
+  font-size: 20px;
+}
+.ratio-card .formula strong {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #f7d58e;
+  color: #633107;
+  font:
+    700 24px/1 'Cambria Math',
+    Georgia,
+    serif;
+}
+.formula sub {
+  font-size: 64%;
+}
+.frac {
+  display: inline-grid;
+  text-align: center;
+  vertical-align: middle;
+}
+.frac > span {
+  padding: 1px 2px 2px;
+}
+.frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+}
+.squared {
+  display: inline-flex;
+  align-items: center;
+}
+.squared sup {
+  align-self: flex-start;
+  font-size: 65%;
+}

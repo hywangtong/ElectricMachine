@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星—三角（Y—Δ）减压启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-star-delta-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-star-delta-starting.js"></script>
+  </head>
+  <body>
+    <main class="lesson star-delta" data-phase="idle">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 减压启动</div>
+        <h1>星—三角（Y—Δ）减压启动</h1>
+        <p>
+          先以 Y 接降低绕组相电压，加速后先断 Y，再合
+          Δ。适用于六端子引出、额定运行接 Δ 的电机。
+        </p>
+      </header>
+
+      <div class="toolbar">
+        <div class="stages" role="group" aria-label="直接查看启动阶段">
+          <button type="button" data-stage="star" aria-pressed="false">
+            <span>Y</span>星形启动
+          </button>
+          <button type="button" data-stage="open" aria-pressed="false">
+            <span>○</span>断开切换
+          </button>
+          <button type="button" data-stage="delta" aria-pressed="false">
+            <span>Δ</span>三角形运行
+          </button>
+        </div>
+        <div class="playback">
+          <button type="button" id="play">启动演示</button>
+          <button type="button" id="reset">复位</button>
+          <input
+            type="range"
+            id="progress"
+            min="0"
+            max="9"
+            step="0.01"
+            value="0"
+            aria-label="启动演示进度"
+          />
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel circuit" aria-labelledby="circuit-title">
+          <div class="panel-head">
+            <h2 id="circuit-title">三相定子绕组与切换触点</h2>
+            <p>三相 380 V · 50 Hz · 4 极</p>
+          </div>
+          <svg
+            id="circuit"
+            viewBox="0 0 770 325"
+            role="img"
+            aria-labelledby="diagram-title"
+          >
+            <title id="diagram-title">
+              三相电源、六端子定子绕组及星形和三角形触点
+            </title>
+            <g id="wiring"></g>
+            <g class="motor" transform="translate(661 94)">
+              <circle r="57" class="stator" />
+              <circle r="45" class="air-gap" />
+              <g id="rotor">
+                <circle r="34" class="rotor-disc" />
+                <path d="M0 -30V30M-30 0H30M-21 -21L21 21M-21 21L21 -21" />
+                <circle r="10" class="shaft" />
+              </g>
+              <text y="82" text-anchor="middle">转子（慢放）</text>
+            </g>
+          </svg>
+          <div class="stage-description" role="status">
+            <b id="stage-title">待启动</b>
+            <span id="stage-detail">Q₁ 断开。选取阶段可单步观察绕组接线。</span>
+          </div>
+        </section>
+
+        <section class="panel response" aria-labelledby="response-title">
+          <div class="panel-head">
+            <h2 id="response-title">启动过程中的电气量与转速</h2>
+            <p>准稳态示意</p>
+          </div>
+          <div class="trends">
+            <div class="trend current" data-channel="lineCurrent">
+              <div>
+                <h3>定子线电流 <i>I</i><sub>1L</sub></h3>
+                <strong><span>0.0</span> A</strong>
+              </div>
+              <svg
+                viewBox="0 0 490 83"
+                role="img"
+                aria-label="定子线电流趋势"
+              ></svg>
+            </div>
+            <div class="trend emf" data-channel="emf">
+              <div>
+                <h3>定子反电势 <i>E</i><sub>1</sub></h3>
+                <strong><span>0.0</span> V</strong>
+              </div>
+              <svg
+                viewBox="0 0 490 83"
+                role="img"
+                aria-label="定子绕组每相反电势趋势"
+              ></svg>
+            </div>
+            <div class="trend speed" data-channel="speed">
+              <div>
+                <h3>转速 <i>n</i></h3>
+                <strong><span>0</span> r/min</strong>
+              </div>
+              <svg viewBox="0 0 490 83" role="img" aria-label="转速趋势"></svg>
+            </div>
+            <div class="timeline" aria-hidden="true">
+              <span>Y 接</span><span>断开</span><span>Δ 接</span>
+            </div>
+          </div>
+          <p class="model-note">
+            E₁ 为每相气隙感应电势。断开段放大显示，曲线省略合闸瞬态峰值。
+          </p>
+        </section>
+      </div>
+
+      <section class="ratios" aria-labelledby="ratio-title">
+        <div class="ratio-note">
+          <h2 id="ratio-title">Y 接 vs. 直接 Δ 启动</h2>
+          <p>同一电机、同一线电压，取静止时 <i>s</i> = 1。</p>
+          <p
+            class="formula"
+            aria-label="s 等于一时，启动转矩等于 K T 乘以 p R 2 U 1 相的平方，除以 f 1 乘以 R 2 平方与 X 2 平方之和"
+          >
+            <span>T<sub>ST</sub> = K<sub>T</sub></span>
+            <span class="frac"
+              ><span>pR<sub>2</sub>U<sub>1φ</sub>²</span
+              ><span>f<sub>1</sub>(R<sub>2</sub>² + X<sub>2</sub>²)</span></span
+            >
+          </p>
+        </div>
+        <div class="ratio-card">
+          <h3>定子相电压比</h3>
+          <p
+            class="formula"
+            aria-label="Y 接相电压除以 Δ 接相电压等于一除以根号三"
+          >
+            <span class="frac"
+              ><span>U<sub>1φY</sub></span
+              ><span>U<sub>1φΔ</sub></span></span
+            >
+            =
+            <span class="frac"
+              ><span>U<sub>N</sub>/√3</span><span>U<sub>N</sub></span></span
+            >
+            = <strong>1/√3</strong>
+          </p>
+        </div>
+        <div class="ratio-card">
+          <h3>定子相电流比</h3>
+          <p
+            class="formula"
+            aria-label="Y 接相电流除以 Δ 接相电流等于一除以根号三"
+          >
+            <span class="frac"
+              ><span>I<sub>1φY</sub></span
+              ><span>I<sub>1φΔ</sub></span></span
+            >
+            =
+            <span class="frac"
+              ><span>U<sub>1φY</sub></span
+              ><span>U<sub>1φΔ</sub></span></span
+            >
+            = <strong>1/√3</strong>
+          </p>
+        </div>
+        <div class="ratio-card">
+          <h3>启动线电流比</h3>
+          <p
+            class="formula"
+            aria-label="Y 接启动线电流除以 Δ 接启动线电流等于三分之一"
+          >
+            <span class="frac"
+              ><span>I<sub>STY</sub></span
+              ><span>I<sub>STΔ</sub></span></span
+            >
+            =
+            <span class="frac"
+              ><span>I<sub>1φY</sub></span
+              ><span>√3 I<sub>1φΔ</sub></span></span
+            >
+            = <strong>1/3</strong>
+          </p>
+        </div>
+        <div class="ratio-card">
+          <h3>启动转矩比</h3>
+          <p
+            class="formula"
+            aria-label="Y 接启动转矩除以 Δ 接启动转矩等于相电压比的平方，即三分之一"
+          >
+            <span class="frac"
+              ><span>T<sub>STY</sub></span
+              ><span>T<sub>STΔ</sub></span></span
+            >
+            =
+            <span class="squared"
+              >(<span class="frac"
+                ><span>U<sub>1φY</sub></span
+                ><span>U<sub>1φΔ</sub></span></span
+              >)<sup>2</sup></span
+            >
+            = <strong>1/3</strong>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
