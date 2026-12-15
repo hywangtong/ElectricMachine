@@ -2169,6 +2169,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-starting-method-example.html',
         },
+        {
+          id: 'induction-drives-starting-resistance-example',
+          kind: 'embed',
+          title: '例 4.3.2：绕线型异步电动机的起动电阻计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-starting-resistance-example.html',
+        },
       );
     }
 
