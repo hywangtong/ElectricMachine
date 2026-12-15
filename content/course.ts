@@ -2162,6 +2162,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-rotor-resistance-starting.html',
         },
+        {
+          id: 'induction-drives-starting-method-example',
+          kind: 'embed',
+          title: '例 4.3.1：异步电动机启动方式的选择',
+          chapterId: chapter.id,
+          embedUrl: '/induction-starting-method-example.html',
+        },
       );
     }
 

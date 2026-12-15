@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.3.1：异步电动机启动方式的选择</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.3.1 · 异步电动机启动方式的选择</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">Y250M-6 型三相笼型异步电动机</h2>
+          <dl
+            class="given-grid given-grid-dense"
+            style="grid-template-columns: repeat(3, minmax(0, 1fr))"
+          >
+            <div>
+              <dt>额定电压与接法</dt>
+              <dd><i>U</i><sub>N</sub> = <b>380</b> V（Δ）</dd>
+            </div>
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>37</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>985</b> r/min</dd>
+            </div>
+            <div>
+              <dt>额定电流</dt>
+              <dd><i>I</i><sub>N</sub> = <b>72</b> A</dd>
+            </div>
+            <div>
+              <dt>启动转矩倍数</dt>
+              <dd><i>α</i><sub>ST</sub> = <b>1.8</b></dd>
+            </div>
+            <div>
+              <dt>启动电流倍数</dt>
+              <dd><i>α</i><sub>SC</sub> = <b>6.5</b></dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>启动转矩 &gt; 250 N·m，电源线电流 &lt; 360 A</strong>
+            <ol>
+              <li>能否直接启动？</li>
+              <li>能否采用星—三角（Y—Δ）启动？</li>
+              <li>能否采用 <i>K</i><sub>A</sub> = 0.8 的自耦变压器启动？</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.3.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>直接启动（Δ 接）</h2>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) = (60 × 37 × 10<sup>3</sup>)/(2π × 985) N·m ≈
+                  359 N·m
+                </p>
+                <p>
+                  <i>T</i><sub>ST</sub> = <i>α</i><sub>ST</sub><i>T</i
+                  ><sub>N</sub> ≈ 1.8 × 359 N·m ≈ 646 N·m
+                </p>
+                <p>
+                  <i>I</i><sub>ST</sub> = <i>α</i><sub>SC</sub><i>I</i
+                  ><sub>N</sub> = 6.5 × 72 A = 468 A
+                </p>
+                <p class="step-context">
+                  转矩达标，电源线电流超过 360 A，<b>不能直接启动</b>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>星—三角（Y—Δ）启动</h2>
+                <p>
+                  <i>T</i><sub>STY</sub> = <i>T</i><sub>ST</sub>/3 ≈ 646/3 N·m ≈
+                  215 N·m
+                </p>
+                <p>
+                  <i>I</i><sub>STY</sub> = <i>I</i><sub>ST</sub>/3 = 468/3 A =
+                  156 A
+                </p>
+                <p class="step-context">
+                  电源线电流达标，转矩低于 250 N·m，<b>不能采用 Y—Δ 启动</b>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>自耦变压器启动（<i>K</i><sub>A</sub> = 0.8）</h2>
+                <p>
+                  <i>T</i><sub>STa</sub> = <i>K</i><sub>A</sub><sup>2</sup
+                  ><i>T</i><sub>ST</sub> ≈ 0.8<sup>2</sup> × 646 N·m ≈ 413 N·m
+                </p>
+                <p>
+                  <i>I</i><sub>STa</sub> = <i>K</i><sub>A</sub><sup>2</sup
+                  ><i>I</i><sub>ST</sub> = 0.8<sup>2</sup> × 468 A ≈ 300 A
+                </p>
+                <p class="step-context">
+                  转矩和电源线电流均达标，<b>可以采用该抽头启动</b>。
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
