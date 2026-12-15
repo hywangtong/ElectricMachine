@@ -1,0 +1,390 @@
+.rotor-starting {
+  --green: #18745f;
+  --amber: #a25414;
+  --indigo: #4c479a;
+  grid-template-rows: 76px minmax(0, 1fr) 62px 58px;
+}
+
+.diagrams {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 486px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.diagram-panel {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 12px 14px 8px;
+  border: 1px solid #c8d9d4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 3px 9px;
+  border-bottom: 1px solid #e2ece8;
+}
+
+.panel-heading h2 {
+  font-size: 20px;
+}
+
+.panel-heading span {
+  color: #55736d;
+  font-size: 14px;
+}
+
+.diagram-panel svg {
+  display: block;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.symbol {
+  font:
+    italic 700 22px Georgia,
+    'Times New Roman',
+    serif;
+}
+
+.circuit-label {
+  fill: #55736d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.diagram-panel text {
+  text-rendering: geometricPrecision;
+}
+
+.motor circle {
+  fill: #f3f8f6;
+  stroke: #264744;
+  stroke-width: 2.7;
+}
+
+.motor text,
+.symbol {
+  fill: #264744;
+}
+
+.wire,
+.contact,
+.linkage,
+.annotation-line {
+  fill: none;
+  stroke: #627773;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.linkage,
+.annotation-line {
+  stroke: #869693;
+  stroke-width: 1.25;
+}
+
+.linkage {
+  stroke-dasharray: 4 4;
+}
+
+.terminal,
+.junction {
+  fill: white;
+  stroke: #627773;
+  stroke-width: 1.8;
+}
+
+.contact {
+  stroke-width: 3.5;
+}
+
+.closed {
+  display: none;
+}
+
+.resistor rect {
+  fill: #fff4e4;
+  stroke: #a9543b;
+  stroke-width: 2.4;
+}
+
+.resistor.symbol {
+  fill: #8f422e;
+}
+
+.rotor-starting:not([data-curve='idle'])
+  :is(.stator .wire, .stator .contact, .wire.rotor),
+[data-curve='b'] .q2 :is(.wire, .contact),
+[data-curve='c'] .bypass :is(.wire, .contact) {
+  stroke: var(--green);
+  stroke-width: 3.3;
+}
+
+:is([data-curve='a'] .resistor, [data-curve='b'] .r1) .wire {
+  stroke: #a9543b;
+  stroke-width: 3.3;
+}
+
+.rotor-starting:not([data-curve='idle']) .stator .open,
+[data-curve='b'] .q2 .open,
+[data-curve='c'] .bypass .open {
+  display: none;
+}
+
+.rotor-starting:not([data-curve='idle']) .stator .closed,
+[data-curve='b'] .q2 .closed,
+[data-curve='c'] .bypass .closed {
+  display: block;
+}
+
+[data-curve='b'] .q2.symbol,
+[data-curve='c'] .bypass.symbol {
+  fill: var(--green);
+}
+
+[data-curve='b'] .r2,
+[data-curve='c'] .resistor {
+  opacity: 0.38;
+}
+
+.axis,
+.torque-guide,
+.sync-guide,
+.jump,
+.curve,
+.trace {
+  fill: none;
+}
+
+.axis {
+  stroke: #264744;
+  stroke-width: 1.8;
+}
+
+.sync-guide,
+.torque-guide.limit {
+  stroke: #a9b9b5;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.torque-guide.load {
+  stroke: #546285;
+  stroke-width: 2;
+}
+
+.guide-label.load {
+  fill: #434f77;
+}
+
+.curve-a {
+  --curve-color: var(--green);
+}
+
+.curve-b {
+  --curve-color: var(--amber);
+}
+
+.curve-c {
+  --curve-color: var(--indigo);
+}
+
+.curve,
+.trace {
+  stroke: var(--curve-color);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curve {
+  stroke-width: 3;
+  opacity: 0.47;
+}
+
+.trace {
+  stroke-width: 5.2;
+}
+
+.curve-label,
+.waypoint text {
+  fill: var(--curve-color);
+}
+
+.curve-label,
+.guide-label,
+.waypoint text {
+  paint-order: stroke;
+  stroke: white;
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.waypoint circle {
+  fill: white;
+  stroke: var(--curve-color);
+  stroke-width: 1.6;
+}
+
+.waypoint {
+  opacity: 0.62;
+}
+
+.waypoint.visited {
+  opacity: 1;
+}
+
+.jump {
+  stroke: #546285;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  visibility: hidden;
+}
+
+.jump.visited {
+  visibility: visible;
+}
+
+.point-halo {
+  fill: white;
+  fill-opacity: 0.82;
+  stroke: #264744;
+  stroke-width: 1.15;
+}
+
+.point-core {
+  fill: #264744;
+}
+
+.state-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px 130px 140px;
+  align-items: stretch;
+  border: 1px solid #c8d9d4;
+  border-radius: 12px;
+  background: #eff6f1;
+}
+
+.state-strip > div {
+  align-content: center;
+  padding-inline: 14px;
+}
+
+.state-strip > div + div {
+  border-left: 1px solid #d5e3dd;
+}
+
+.stage-info strong {
+  font-size: 17px;
+}
+
+.stage-info p,
+.resistance-info span,
+.readout span {
+  color: #486762;
+  font-size: 14px;
+}
+
+.resistance-info span,
+.readout span {
+  display: block;
+}
+
+.resistance-info strong,
+.readout strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.controls,
+.stage-controls {
+  display: grid;
+  grid-template-columns: 119px 72px minmax(0, 1fr);
+  gap: 9px;
+}
+
+.stage-controls {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-left: 5px;
+}
+
+.controls button {
+  border: 1px solid #c4d7d0;
+  border-radius: 10px;
+  background: white;
+  color: #173b3b;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.controls button:hover:not(:disabled),
+.stage-controls button[aria-current='step'] {
+  border-color: #5b8e80;
+  background: #e8f3ed;
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #a25414;
+  outline-offset: 2px;
+}
+
+.controls button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#play {
+  border-color: #236553;
+  background: #236553;
+  color: white;
+}
+
+#play:hover {
+  background: #164b3c;
+}
+
+.stage-controls button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 12px;
+  text-align: left;
+}
+
+.stage-controls strong,
+.stage-controls small {
+  display: block;
+  line-height: 1.22;
+}
+
+.stage-controls small {
+  color: #486762;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.curve-key {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--curve-color);
+  font:
+    italic 700 23px Georgia,
+    'Times New Roman',
+    serif;
+}

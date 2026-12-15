@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>绕线式异步电机转子串电阻有级启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-stepped-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-rotor-stepped-starting.js"></script>
+  </head>
+  <body>
+    <main class="lesson rotor-starting">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动方法</div>
+        <h1>绕线式异步电机转子串电阻有级启动</h1>
+        <p>
+          两段电阻全部串入后合上 Q。升速过程中，每当电磁转矩降到
+          T₂，就短接一段电阻。
+        </p>
+      </header>
+
+      <div class="diagrams">
+        <section class="diagram-panel" aria-labelledby="circuit-heading">
+          <div class="panel-heading">
+            <h2 id="circuit-heading">三相转子启动电路</h2>
+            <span id="switch-status">Q、Q₁、Q₂ 均断开</span>
+          </div>
+          <svg viewBox="0 0 474 430" role="img" aria-labelledby="circuit-title">
+            <title id="circuit-title">
+              定子由总开关 Q 供电。转子三相经滑环接入两段电阻，Q₂、Q₁
+              依次旁路第二、第一段。
+            </title>
+            <text class="circuit-label" x="145" y="34" text-anchor="end">
+              三相电源
+            </text>
+            <text class="symbol" x="116" y="84">Q</text>
+            <path class="linkage" d="M162 68H370" />
+            <g id="stator-lines"></g>
+            <g class="motor">
+              <circle cx="266" cy="154" r="53" />
+              <circle cx="266" cy="154" r="41" />
+              <text class="symbol" x="266" y="155" text-anchor="middle">M</text>
+              <text class="circuit-label" x="266" y="177" text-anchor="middle">
+                3～
+              </text>
+            </g>
+            <text class="circuit-label" x="111" y="221">滑环</text>
+            <path class="annotation-line" d="M125 217H155" />
+            <g id="rotor-lines"></g>
+            <text class="symbol resistor r1" x="111" y="290">
+              R
+              <tspan baseline-shift="sub" font-size="12">ST1</tspan>
+            </text>
+            <text class="symbol resistor r2" x="111" y="377">
+              R
+              <tspan baseline-shift="sub" font-size="12">ST2</tspan>
+            </text>
+            <text class="symbol bypass q1" x="445" y="291">Q₁</text>
+            <text class="symbol bypass q2" x="445" y="378">Q₂</text>
+          </svg>
+        </section>
+
+        <section class="diagram-panel" aria-labelledby="graph-heading">
+          <div class="panel-heading">
+            <h2 id="graph-heading">机械特性与工作点轨迹</h2>
+            <span>恒转矩负载 · 归一化示意</span>
+          </div>
+          <svg viewBox="0 0 828 430" role="img" aria-labelledby="graph-title">
+            <title id="graph-title">
+              横轴为电磁转矩 T，纵轴为转速 n。工作点沿 a、b、c
+              三条特性升速，两次在同一转速切换，最后到达恒转矩负载交点 p。
+            </title>
+            <defs>
+              <marker
+                id="axis-tip"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="#264744" />
+              </marker>
+              <marker
+                id="jump-tip"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="#546285" />
+              </marker>
+            </defs>
+            <path class="sync-guide" d="M72 38H722" />
+            <g id="torque-guides"></g>
+            <path class="axis" d="M72 325V12" marker-end="url(#axis-tip)" />
+            <path class="axis" d="M72 325H795" marker-end="url(#axis-tip)" />
+            <text class="symbol axis-label" x="58" y="22" text-anchor="end">
+              n
+            </text>
+            <text class="symbol axis-label" x="58" y="44" text-anchor="end">
+              n₀
+            </text>
+            <text class="symbol axis-label" x="57" y="347" text-anchor="end">
+              O
+            </text>
+            <text class="symbol axis-label" x="781" y="350">T</text>
+            <g id="curves"></g>
+            <g id="jumps"></g>
+            <g id="waypoints"></g>
+            <g id="work-point" visibility="hidden">
+              <circle r="12" class="point-halo" />
+              <circle r="6" class="point-core" />
+            </g>
+          </svg>
+        </section>
+      </div>
+
+      <div class="state-strip">
+        <div class="stage-info" role="status">
+          <strong id="stage-title">准备启动</strong>
+          <p id="stage-description">定子尚未通电，转子每相接入两段启动电阻。</p>
+        </div>
+        <div class="resistance-info">
+          <span>转子每相总电阻</span>
+          <strong id="total-resistance"
+            >R₂₂ = R₂ + R<sub>ST1</sub> + R<sub>ST2</sub></strong
+          >
+        </div>
+        <div class="readout">
+          <span>转速 n / n₀</span><strong id="speed-value">0%</strong>
+        </div>
+        <div class="readout">
+          <span>转矩 T / T<sub>max</sub></span
+          ><strong id="torque-value">0%</strong>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="play">播放启动</button>
+        <button type="button" id="reset">复位</button>
+        <div class="stage-controls" role="group" aria-label="分步演示">
+          <button type="button" data-stage="0">
+            <span class="curve-key curve-a">a</span>
+            <span><strong>串入两段电阻</strong><small>a₁ → a₂</small></span>
+          </button>
+          <button type="button" data-stage="1">
+            <span class="curve-key curve-b">b</span>
+            <span
+              ><strong>Q₂ 短接 R<sub>ST2</sub></strong
+              ><small>a₂ → b₁ → b₂</small></span
+            >
+          </button>
+          <button type="button" data-stage="2">
+            <span class="curve-key curve-c">c</span>
+            <span
+              ><strong>Q₁ 短接 R<sub>ST1</sub></strong
+              ><small>b₂ → c₁ → p</small></span
+            >
+          </button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
