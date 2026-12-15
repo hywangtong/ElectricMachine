@@ -2148,6 +2148,13 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-star-delta-starting.html',
         },
+        {
+          id: 'induction-drives-autotransformer-starting',
+          kind: 'embed',
+          title: '异步电机自耦变压器降压启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-autotransformer-starting.html',
+        },
       );
     }
 

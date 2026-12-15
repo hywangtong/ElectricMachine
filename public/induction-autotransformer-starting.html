@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步电机自耦变压器降压启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-autotransformer-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-autotransformer-starting.js"></script>
+  </head>
+  <body>
+    <main class="lesson autotransformer-page" data-stage="idle">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动方法</div>
+        <h1>异步电机自耦变压器降压启动</h1>
+        <p>启动时由抽头给电机供电，升速后切除自耦变压器，电机改接三相全压。</p>
+      </header>
+
+      <div class="starter-layout">
+        <section
+          class="starter-panel circuit-panel"
+          aria-labelledby="circuit-title"
+        >
+          <div class="panel-heading">
+            <h2 id="circuit-title">三相主电路</h2>
+            <span id="switch-state">Q₁ 断开 · Q₂ 中位</span>
+          </div>
+          <svg
+            id="starter-circuit"
+            viewBox="0 0 826 410"
+            role="img"
+            aria-labelledby="schematic-title schematic-description"
+          >
+            <title id="schematic-title">自耦变压器降压启动电路</title>
+            <desc id="schematic-description">
+              三相电源经过总开关 Q₁ 与熔断器 FU，由联动双投开关 Q₂
+              选择通过自耦变压器 TA 的抽头供电，或直接向电机 M 供电。
+            </desc>
+          </svg>
+          <div class="sequence-controls">
+            <button id="play-sequence" type="button">播放过程</button>
+            <div class="stage-buttons" role="group" aria-label="查看电路阶段">
+              <button type="button" data-show="idle" aria-pressed="true">
+                待机
+              </button>
+              <button type="button" data-show="starting" aria-pressed="false">
+                降压启动
+              </button>
+              <button type="button" data-show="transfer" aria-pressed="false">
+                开路切换
+              </button>
+              <button type="button" data-show="running" aria-pressed="false">
+                全压运行
+              </button>
+            </div>
+          </div>
+          <p id="stage-description" role="status">
+            选择抽头后播放过程，或点选阶段观察各组触点。
+          </p>
+        </section>
+
+        <section
+          class="starter-panel ratio-panel"
+          aria-labelledby="ratio-title"
+        >
+          <div class="panel-heading">
+            <h2 id="ratio-title">抽头与启动性能</h2>
+            <span>直接启动 = 100%</span>
+          </div>
+          <div class="tap-controls">
+            <div class="tap-label">
+              <strong>抽头电压比 K<sub>A</sub></strong>
+              <span>更换抽头时复位</span>
+            </div>
+            <div class="tap-buttons" role="group" aria-label="选择抽头电压比">
+              <button type="button" data-tap="0.5" aria-pressed="false">
+                50%
+              </button>
+              <button type="button" data-tap="0.65" aria-pressed="true">
+                65%
+              </button>
+              <button type="button" data-tap="0.8" aria-pressed="false">
+                80%
+              </button>
+            </div>
+          </div>
+          <table class="ratio-table">
+            <caption>
+              静止起动（s = 1） · a 为自耦降压，b 为直接启动
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">比较量</th>
+                <th scope="col">a / b</th>
+                <th scope="col">占直接启动</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">定子线电压</th>
+                <td>
+                  <i>U</i><sub>1La</sub> / <i>U</i><sub>1Lb</sub> = <i>K</i
+                  ><sub>A</sub>
+                </td>
+                <td data-ratio="linear">
+                  <span class="ratio-bar"></span><strong>65%</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">定子相电压</th>
+                <td>
+                  <i>U</i><sub>1Pa</sub> / <i>U</i><sub>1Pb</sub> = <i>K</i
+                  ><sub>A</sub>
+                </td>
+                <td data-ratio="linear">
+                  <span class="ratio-bar"></span><strong>65%</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">定子相电流</th>
+                <td>
+                  <i>I</i><sub>1Pa</sub> / <i>I</i><sub>1Pb</sub> ≈ <i>K</i
+                  ><sub>A</sub>
+                </td>
+                <td data-ratio="linear">
+                  <span class="ratio-bar"></span><strong>65%</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">电机启动线电流</th>
+                <td>
+                  <i>I</i><sub>STa</sub> / <i>I</i><sub>STb</sub> ≈ <i>K</i
+                  ><sub>A</sub>
+                </td>
+                <td data-ratio="linear">
+                  <span class="ratio-bar"></span><strong>65%</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">电源启动线电流</th>
+                <td>
+                  <i>I</i><sub>a</sub> / <i>I</i><sub>b</sub> ≈ <i>K</i
+                  ><sub>A</sub><sup>2</sup>
+                </td>
+                <td data-ratio="square">
+                  <span class="ratio-bar"></span><strong>42.25%</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">启动转矩</th>
+                <td>
+                  <i>T</i><sub>STa</sub> / <i>T</i><sub>STb</sub> ≈ <i>K</i
+                  ><sub>A</sub><sup>2</sup>
+                </td>
+                <td data-ratio="square">
+                  <span class="ratio-bar"></span><strong>42.25%</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ratio-explanation">
+            <p>
+              <b>电源电流</b>　折算到电源侧时再乘一次 <i>K</i><sub>A</sub>，即
+              <i>I</i><sub>a</sub> ≈ <i>K</i><sub>A</sub><i>I</i
+              ><sub>STa</sub>。
+            </p>
+            <p>
+              <b>启动转矩</b
+              >　与定子相电压的平方近似成正比，选抽头时须校核能否带动负载。
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="starter-note">
+        比值采用同一定子接法，忽略自耦变压器励磁电流与压降。动画放慢开路切换过程，活动虚线表示供电路径。
+      </footer>
+    </main>
+  </body>
+</html>
