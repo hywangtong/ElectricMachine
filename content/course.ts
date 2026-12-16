@@ -2156,13 +2156,6 @@ export const slides: Slide[] = [
           embedUrl: '/induction-autotransformer-starting.html',
         },
         {
-          id: 'induction-drives-rotor-resistance-starting',
-          kind: 'embed',
-          title: '绕线式异步电动机：转子串电阻无级启动',
-          chapterId: chapter.id,
-          embedUrl: '/induction-rotor-resistance-starting.html',
-        },
-        {
           id: 'induction-drives-starting-method-example',
           kind: 'embed',
           title: '例 4.3.1：异步电动机启动方式的选择',
@@ -2170,11 +2163,18 @@ export const slides: Slide[] = [
           embedUrl: '/induction-starting-method-example.html',
         },
         {
-          id: 'induction-drives-starting-resistance-example',
+          id: 'induction-drives-rotor-resistance-starting',
           kind: 'embed',
-          title: '例 4.3.2：绕线型异步电动机的起动电阻计算',
+          title: '绕线式异步电动机：转子串电阻无级启动',
           chapterId: chapter.id,
-          embedUrl: '/induction-starting-resistance-example.html',
+          embedUrl: '/induction-rotor-resistance-starting.html',
+        },
+        {
+          id: 'induction-drives-rotor-stepped-starting',
+          kind: 'embed',
+          title: '绕线式异步电机转子串电阻有级启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-stepped-starting.html',
         },
         {
           id: 'induction-drives-rotor-resistance-starting-calculation',
@@ -2184,11 +2184,11 @@ export const slides: Slide[] = [
           embedUrl: '/induction-rotor-resistance-starting-calculation.html',
         },
         {
-          id: 'induction-drives-rotor-stepped-starting',
+          id: 'induction-drives-starting-resistance-example',
           kind: 'embed',
-          title: '绕线式异步电机转子串电阻有级启动',
+          title: '例 4.3.2：绕线型异步电动机的起动电阻计算',
           chapterId: chapter.id,
-          embedUrl: '/induction-rotor-stepped-starting.html',
+          embedUrl: '/induction-starting-resistance-example.html',
         },
       );
     }
