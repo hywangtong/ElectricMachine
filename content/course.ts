@@ -2190,6 +2190,20 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-starting-resistance-example.html',
         },
+        {
+          id: 'induction-drives-rotor-starting-frequency-sensitive',
+          kind: 'embed',
+          title: '绕线式异步电机串频敏变阻器启动',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-starting-frequency-sensitive.html',
+        },
+        {
+          id: 'induction-drives-rotor-starting-cage-design',
+          kind: 'embed',
+          title: '鼠笼异步电机的深槽与双鼠笼启动设计',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-starting-cage-design.html',
+        },
       );
     }
 

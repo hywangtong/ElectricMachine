@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>绕线式异步电机串频敏变阻器启动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-rotor-starting-animation.js"></script>
+  </head>
+  <body>
+    <main class="lesson rotor-starting-design" data-starting-mode="wound">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动方法</div>
+        <h1>绕线式异步电机串频敏变阻器启动</h1>
+        <p>
+          以 50 Hz 电源为例。静止时 f₂ = f₁，加速后转子频率 f₂ = s f₁ 随转差率 s
+          下降。
+        </p>
+      </header>
+
+      <div class="starting-design-grid wound-rotor-grid">
+        <section class="panel starting-design-card">
+          <header class="animation-card-heading">
+            <h2>转子三相接线</h2>
+            <span data-contactor>旁路断开</span>
+          </header>
+          <svg viewBox="0 0 720 247" role="img" aria-labelledby="circuit-title">
+            <title id="circuit-title">接触器切换前后转子三相电流的通路</title>
+            <defs>
+              <g
+                id="rotor-phase"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3"
+              >
+                <path
+                  d="M34 0h46m76 0h42m22 0h145m100 0h213"
+                  stroke="#375955"
+                />
+                <path
+                  d="M80 0a9.5 12 0 0 1 19 0a9.5 12 0 0 1 19 0a9.5 12 0 0 1 19 0a9.5 12 0 0 1 19 0"
+                  stroke="#375955"
+                />
+                <circle cx="204" r="6" fill="#fff" stroke="#375955" />
+                <path d="M210 0h10" stroke="#375955" stroke-width="6" />
+                <path
+                  class="series-current"
+                  d="M281 0h84a10 13 0 0 1 20 0a10 13 0 0 1 20 0a10 13 0 0 1 20 0a10 13 0 0 1 20 0a10 13 0 0 1 20 0h79"
+                />
+                <path class="bypass-current" d="M281 0v-34h102m62 0h99V0" />
+                <path class="open-contact" d="M383-34l45-14" />
+                <path class="closed-contact" d="M383-34h62" />
+                <circle cx="383" cy="-34" r="4" fill="#fff" stroke="#965023" />
+                <circle cx="445" cy="-34" r="4" fill="#fff" stroke="#965023" />
+                <circle cx="281" r="4" fill="#375955" />
+                <circle cx="544" r="4" fill="#375955" />
+              </g>
+            </defs>
+            <rect
+              x="341"
+              y="39"
+              width="148"
+              height="197"
+              rx="11"
+              fill="#e6f3eb"
+              stroke="#b4d3c5"
+            />
+            <path
+              d="M34 79v146m644-146v146"
+              fill="none"
+              stroke="#375955"
+              stroke-width="3"
+            />
+            <use href="#rotor-phase" y="79" />
+            <use href="#rotor-phase" y="152" />
+            <use href="#rotor-phase" y="225" />
+            <g class="starting-diagram-label" text-anchor="middle">
+              <text x="110" y="25">转子绕组</text>
+              <text x="220" y="25">滑环与电刷</text>
+              <text x="415" y="25">频敏变阻器</text>
+              <text x="600" y="32" class="warm-label">旁路触点</text>
+            </g>
+            <path
+              d="M555 30l-25 15h-53"
+              fill="none"
+              stroke="#a65c24"
+              stroke-width="1.5"
+            />
+          </svg>
+          <p class="mechanism-note" data-circuit-note>
+            三相转子电流流过频敏变阻器。对照下方曲线，观察加速期间的连续减阻。
+          </p>
+        </section>
+
+        <section class="panel starting-design-card">
+          <header class="animation-card-heading">
+            <h2>厚钢片中的集肤效应</h2>
+            <span>蓝线为磁感线 · 换向慢放</span>
+          </header>
+          <svg viewBox="0 0 560 240" role="img" aria-labelledby="eddy-title">
+            <title id="eddy-title">
+              厚钢片的厚度剖面。橙色符号显示涡流密度和方向，蓝色箭头显示平行于板面的磁场。
+            </title>
+            <text
+              x="151"
+              y="22"
+              text-anchor="middle"
+              class="starting-diagram-label warm-label"
+            >
+              涡流密度
+            </text>
+            <text
+              x="414"
+              y="22"
+              text-anchor="middle"
+              class="starting-diagram-label flux-label"
+            >
+              磁场沿厚度的分布
+            </text>
+            <rect
+              x="41"
+              y="36"
+              width="220"
+              height="166"
+              rx="4"
+              class="steel-section"
+            />
+            <rect
+              x="305"
+              y="36"
+              width="218"
+              height="166"
+              rx="4"
+              class="steel-section"
+            />
+            <path d="M41 119H261M305 119H523" class="density-guide" />
+            <path d="M28 36V202M23 36h10m-10 166h10" class="diagram-guide" />
+            <text
+              x="16"
+              y="120"
+              text-anchor="middle"
+              transform="rotate(-90 16 120)"
+              class="starting-diagram-label slot-note"
+            >
+              钢片厚度
+            </text>
+            <g data-steel-current class="eddy-current"></g>
+            <g data-steel-flux class="magnetic-field"></g>
+            <text
+              x="151"
+              y="226"
+              text-anchor="middle"
+              class="starting-diagram-label warm-label"
+            >
+              ⊙ 出纸面　⊗ 入纸面
+            </text>
+            <text
+              x="414"
+              y="226"
+              text-anchor="middle"
+              class="starting-diagram-label flux-label"
+              data-steel-penetration
+            >
+              中心 / 表面磁场
+            </text>
+          </svg>
+          <p class="mechanism-note">
+            高频涡流集中于表层。降频后磁场穿透更深，涡流减弱，等效电阻下降。
+          </p>
+        </section>
+      </div>
+
+      <section
+        class="panel starting-history"
+        aria-labelledby="resistance-heading"
+      >
+        <div class="history-copy">
+          <h2 id="resistance-heading">每相外串等效电阻</h2>
+          <p>启动值为 1，旁路闭合后为零（示意）。</p>
+          <div class="chart-legend">
+            <span
+              ><i></i>R<sub>外串</sub>
+              <strong data-wound-resistance>1.00</strong></span
+            >
+          </div>
+        </div>
+        <svg
+          class="resistance-chart"
+          viewBox="0 0 930 120"
+          role="img"
+          aria-label="每相外串等效电阻随时间变化曲线，背景浅绿色区表示稳定运行"
+        ></svg>
+      </section>
+
+      <div class="panel starting-controls">
+        <button type="button" class="starting-play" data-play>开始演示</button>
+        <button type="button" class="starting-reset" data-reset>复位</button>
+        <label class="starting-timeline">
+          <span
+            >演示时间
+            <output data-time aria-live="off">0.00 s / 12 s</output></span
+          >
+          <input
+            aria-label="演示时间"
+            type="range"
+            min="0"
+            max="12"
+            step="0.01"
+            value="0"
+          />
+        </label>
+        <div class="starting-readouts">
+          <div><span>转速 n / n₀</span><strong data-speed>0.0%</strong></div>
+          <div>
+            <span>转子频率 f₂</span><strong data-frequency>50.00 Hz</strong>
+          </div>
+          <div><span>当前阶段</span><strong data-stage>刚启动</strong></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

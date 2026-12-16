@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鼠笼异步电机的深槽与双鼠笼启动设计</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/induction-rotor-starting.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/induction-rotor-starting-animation.js"></script>
+  </head>
+  <body>
+    <main class="lesson rotor-starting-design" data-starting-mode="cage">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.3 · 启动方法</div>
+        <h1>鼠笼异步电机的深槽与双鼠笼启动设计</h1>
+        <p>
+          符号疏密表示电流幅值分布。⊙ 出纸面，⊗ 入纸面，蓝线为槽漏磁的磁感线。
+        </p>
+      </header>
+
+      <div class="starting-design-grid">
+        <section class="panel starting-design-card">
+          <header class="animation-card-heading">
+            <h2>深槽式</h2>
+            <span>典型槽深宽比 h / b ≈ 8～12</span>
+          </header>
+          <svg
+            viewBox="0 0 555 245"
+            role="img"
+            aria-labelledby="deep-bar-title"
+          >
+            <title id="deep-bar-title">
+              深槽导条的轴向电流密度与槽漏磁分布。圆点表示出纸面，叉号表示入纸面。
+            </title>
+            <rect
+              x="43"
+              y="42"
+              width="241"
+              height="180"
+              rx="2"
+              fill="#e5ede8"
+            />
+            <path d="M123 42h88v151h-88Z" class="conductor-section" />
+            <path d="M43 42h80m88 0h73" class="rotor-surface" />
+            <g class="magnetic-field">
+              <path
+                data-deep-flux="2"
+                d="M117 54H65Q53 54 53 66V206Q53 218 65 218H263Q275 218 275 206V66Q275 54 263 54H117"
+              />
+              <path
+                data-deep-flux="6"
+                d="M117 89H85Q74 89 74 100V199Q74 210 85 210H243Q254 210 254 199V100Q254 89 243 89H117"
+              />
+              <path
+                data-deep-flux="11"
+                d="M117 126H103Q93 126 93 136V193Q93 203 103 203H225Q235 203 235 193V136Q235 126 225 126H117"
+              />
+              <path
+                data-deep-flux="15"
+                d="M117 158H114Q106 158 106 166V187Q106 195 114 195H214Q222 195 222 187V166Q222 158 214 158H117"
+              />
+            </g>
+            <g data-deep-current class="eddy-current"></g>
+            <path d="M168 25v14m151 12v137h181" class="diagram-guide" />
+            <text
+              x="168"
+              y="20"
+              text-anchor="middle"
+              class="starting-diagram-label"
+            >
+              槽口 · 靠近气隙
+            </text>
+            <text
+              x="168"
+              y="240"
+              text-anchor="middle"
+              class="starting-diagram-label"
+            >
+              槽底
+            </text>
+            <path d="M319 56H498m-179 65h179" class="density-guide" />
+            <path data-density-curve class="density-curve" />
+            <text
+              x="408"
+              y="22"
+              text-anchor="middle"
+              class="starting-diagram-label"
+            >
+              相对电流密度
+            </text>
+            <text x="319" y="208" class="starting-diagram-label slot-note">
+              0
+            </text>
+            <text
+              x="499"
+              y="208"
+              text-anchor="end"
+              class="starting-diagram-label slot-note"
+            >
+              槽口值
+            </text>
+            <text
+              x="410"
+              y="239"
+              text-anchor="middle"
+              class="starting-diagram-label warm-label"
+              data-density-ratio
+            >
+              槽口 / 槽底
+            </text>
+          </svg>
+          <p class="mechanism-note">
+            高频时槽底漏抗大，电流挤向槽口。频率下降，电流铺满导条，等效电阻降低。
+          </p>
+        </section>
+
+        <section class="panel starting-design-card">
+          <header class="animation-card-heading">
+            <h2>双鼠笼式</h2>
+            <span>条长表示电流幅值占比</span>
+          </header>
+          <svg
+            viewBox="0 0 555 245"
+            role="img"
+            aria-labelledby="double-cage-title"
+          >
+            <title id="double-cage-title">
+              内外笼的轴向电流和槽漏磁。蓝线分别环绕内外笼及内笼。
+            </title>
+            <rect
+              x="43"
+              y="39"
+              width="225"
+              height="187"
+              rx="2"
+              fill="#e5ede8"
+            />
+            <path
+              d="M152 39v8c-30 5-33 45 0 54v22c-48 9-53 82 6 82s54-73 6-82v-22c33-9 30-49 0-54v-8Z"
+              class="conductor-section"
+            />
+            <path d="M43 39h109m12 0h104" class="rotor-surface" />
+            <circle
+              cx="158"
+              cy="75"
+              r="22"
+              fill="#fff3e5"
+              stroke="#a65c24"
+              stroke-width="2"
+            />
+            <circle
+              cx="158"
+              cy="161"
+              r="34"
+              fill="#eff8f1"
+              stroke="#287f70"
+              stroke-width="2"
+            />
+            <g class="magnetic-field">
+              <path
+                data-double-flux="common"
+                d="M133 43H72Q60 43 60 55V207Q60 219 72 219H243Q255 219 255 207V55Q255 43 243 43H133"
+              />
+              <path
+                data-double-flux="inner"
+                d="M133 111H94Q82 111 82 123V198Q82 210 94 210H222Q234 210 234 198V123Q234 111 222 111H133"
+              />
+              <path
+                data-double-flux="inner"
+                d="M133 123H112Q101 123 101 134V190Q101 201 112 201H204Q215 201 215 190V134Q215 123 204 123H133"
+              />
+            </g>
+            <g data-outer-current class="eddy-current"></g>
+            <g data-inner-current class="inner-current"></g>
+            <path d="M181 77h49l46-13m-83 98h37l46-9" class="diagram-guide" />
+            <g class="starting-diagram-label">
+              <text x="283" y="55">外笼 · 高电阻、低漏抗</text>
+              <text x="283" y="144">内笼 · 低电阻、高漏抗</text>
+              <text x="512" y="99" text-anchor="end" data-outer-share></text>
+              <text x="512" y="188" text-anchor="end" data-inner-share></text>
+            </g>
+            <rect
+              x="283"
+              y="77"
+              width="172"
+              height="24"
+              rx="4"
+              fill="#f4e6d5"
+            />
+            <rect
+              x="283"
+              y="166"
+              width="172"
+              height="24"
+              rx="4"
+              fill="#e5f1eb"
+            />
+            <rect
+              x="283"
+              y="77"
+              height="24"
+              rx="4"
+              fill="#c46e32"
+              data-outer-bar
+            />
+            <rect
+              x="283"
+              y="166"
+              height="24"
+              rx="4"
+              fill="#287f70"
+              data-inner-bar
+            />
+            <text x="283" y="225" class="starting-diagram-label slot-note">
+              每笼 |I| /（|Iₒ| + |Iᵢ|）
+            </text>
+          </svg>
+          <p class="mechanism-note">
+            高频时内笼漏抗限制电流，外笼主导。低频时漏抗减小，低电阻的内笼主导。
+          </p>
+        </section>
+      </div>
+
+      <section
+        class="panel starting-history"
+        aria-labelledby="resistance-heading"
+      >
+        <div class="history-copy">
+          <h2 id="resistance-heading">等效转子电阻</h2>
+          <p>
+            示意曲线，各以本结构的直流电阻为 1。稳定运行时，电阻维持在低值。
+          </p>
+          <div class="chart-legend">
+            <span><i></i>深槽 <strong data-deep-resistance></strong></span>
+            <span><i></i>双鼠笼 <strong data-double-resistance></strong></span>
+          </div>
+        </div>
+        <svg
+          class="resistance-chart"
+          viewBox="0 0 930 120"
+          role="img"
+          aria-label="等效转子电阻随时间变化曲线，背景浅绿色区表示稳定运行"
+        ></svg>
+      </section>
+
+      <div class="panel starting-controls">
+        <button type="button" class="starting-play" data-play>开始演示</button>
+        <button type="button" class="starting-reset" data-reset>复位</button>
+        <label class="starting-timeline">
+          <span
+            >演示时间
+            <output data-time aria-live="off">0.00 s / 12 s</output></span
+          >
+          <input
+            aria-label="演示时间"
+            type="range"
+            min="0"
+            max="12"
+            step="0.01"
+            value="0"
+          />
+        </label>
+        <div class="starting-readouts">
+          <div><span>转速 n / n₀</span><strong data-speed>0.0%</strong></div>
+          <div>
+            <span>转子频率 f₂</span><strong data-frequency>50.00 Hz</strong>
+          </div>
+          <div><span>当前阶段</span><strong data-stage>刚启动</strong></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
