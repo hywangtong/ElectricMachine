@@ -368,6 +368,7 @@ export type Slide =
       kind:
         | 'speed-control-summary'
         | 'voltage-speed-control-summary'
+        | 'induction-speed-control-summary'
         | 'field-speed-control-summary';
       title: string;
       chapterId: string;
@@ -2203,6 +2204,54 @@ export const slides: Slide[] = [
           title: '鼠笼异步电机的深槽与双鼠笼启动设计',
           chapterId: chapter.id,
           embedUrl: '/induction-rotor-starting-cage-design.html',
+        },
+        {
+          id: 'induction-drives-speed-control',
+          kind: 'induction-speed-control-summary',
+          title: '三相异步电动机的调速',
+          chapterId: chapter.id,
+        },
+        {
+          id: 'induction-drives-variable-frequency',
+          kind: 'embed',
+          title: '笼型异步电动机的变频调速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-variable-frequency.html',
+        },
+        {
+          id: 'induction-drives-variable-frequency-example',
+          kind: 'embed',
+          title: '例 4.4.1：笼型异步电动机变频调速时的转速计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-variable-frequency-example.html',
+        },
+        {
+          id: 'induction-drives-pole-speed-control',
+          kind: 'embed',
+          title: '笼型异步电动机的变极调速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-pole-speed.html',
+        },
+        {
+          id: 'induction-drives-pole-speed-example',
+          kind: 'embed',
+          title: '例 4.4.2：三相多速电动机变极调速时的转速计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-pole-speed-example.html',
+        },
+        {
+          id: 'induction-drives-voltage-speed-control',
+          kind: 'embed',
+          title: '笼型异步电动机的变压调速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-voltage-speed.html',
+        },
+        {
+          id: 'induction-drives-voltage-speed-example',
+          kind: 'embed',
+          title: '例 4.4.3：笼型异步电动机变压调速时的转速计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-voltage-speed-example.html',
         },
       );
     }

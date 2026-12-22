@@ -1,0 +1,98 @@
+.frequency-page .page-head,
+.drive,
+dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drive {
+  position: relative;
+  gap: 10px;
+  font-size: 21px;
+  padding-bottom: 16px;
+}
+.drive b {
+  position: relative;
+  background: #dcefe7;
+  padding: 7px 14px;
+  border-radius: 6px;
+}
+.drive strong {
+  border: 2px solid;
+  border-radius: 50%;
+  width: 62px;
+  text-align: center;
+  line-height: 28px;
+}
+.drive small {
+  position: absolute;
+  right: 50%;
+  top: 100%;
+  white-space: nowrap;
+  color: var(--curve);
+  font-weight: bold;
+}
+.frequency-layout {
+  grid-template-columns: 1.23fr 1fr;
+  min-height: 0;
+}
+.frequency-plot,
+.frequency-controls {
+  min-height: 0;
+  padding: 15px 18px;
+}
+.frequency-controls {
+  align-content: space-between;
+}
+.frequency-setting-wrap p {
+  text-align: center;
+  font-size: 20px;
+  margin-top: 5px;
+}
+.values,
+.formula {
+  font:
+    italic 23px Cambria,
+    serif;
+}
+.values {
+  font-style: normal;
+  background: #f5f7f1;
+  padding: 12px;
+  text-align: center;
+}
+.values b,
+output,
+#load-speed {
+  color: var(--curve);
+  font-weight: bold;
+}
+h2 {
+  font-size: 25px;
+}
+h2 small {
+  font-weight: 400;
+  color: #486961;
+  font-size: 18px;
+  margin-left: 12px;
+}
+.frequency-cases button {
+  font-size: 19px;
+  padding: 14px 10px;
+  gap: 11px;
+}
+dl,
+dd {
+  margin: 0;
+}
+dl div {
+  justify-content: flex-start;
+  border-top: 1px solid #dbe6df;
+  font-size: 20px;
+  padding: 8px 0;
+}
+dt {
+  width: 130px;
+  color: #39796f;
+  font-weight: bold;
+}

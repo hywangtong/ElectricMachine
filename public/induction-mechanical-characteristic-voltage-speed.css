@@ -1,0 +1,93 @@
+.lesson {
+  grid-template-columns: 774px 1fr;
+  grid-template-rows: 90px 1fr;
+  gap: 14px;
+}
+header {
+  grid-column: 1/-1;
+}
+.panel {
+  padding: 18px 21px;
+  font-size: 21px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.controls,
+.reading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+button {
+  cursor: pointer;
+  background: #eff5f2;
+  color: #245750;
+  border: 1px solid #bed5cc;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 20px;
+}
+button[aria-pressed='true'],
+#play {
+  background: #096b60;
+  color: white;
+}
+strong,
+#note {
+  margin-left: auto;
+  color: #425bb3;
+}
+input {
+  flex: 1;
+  accent-color: #00836c;
+  height: 32px;
+  touch-action: none;
+}
+output {
+  width: 76px;
+  font-weight: bold;
+  color: #00836c;
+}
+.reading,
+footer {
+  background: #ebf6f0;
+  padding: 13px 16px;
+  border-radius: 10px;
+}
+.reading {
+  font-size: 19px;
+}
+#speed {
+  color: #007461;
+  font-variant-numeric: tabular-nums;
+}
+h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  margin: 0;
+  line-height: 1.45;
+}
+dt,
+dd {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid #dce6e1;
+}
+dt {
+  font-weight: 700;
+  color: #087366;
+}
+footer {
+  line-height: 1.48;
+  margin-top: 6px;
+  color: #11554d;
+}

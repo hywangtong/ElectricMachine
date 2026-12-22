@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.4.1：笼型异步电动机变频调速时的转速计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page drive-review-example variable-frequency-example"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.4.1 · 笼型异步电动机变频调速时的转速计算</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">
+            三相笼型异步电动机采用 Δ 形联结，拖动恒转矩负载运行。
+          </h2>
+          <dl class="given-grid given-grid-dense">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>15</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定电压</dt>
+              <dd><i>U</i><sub>N</sub> = <b>380</b> V</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>2930</b> r/min</dd>
+            </div>
+            <div>
+              <dt>额定频率</dt>
+              <dd><i>f</i><sub>N</sub> = <b>50</b> Hz</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.2</b></dd>
+            </div>
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i> = <b>40</b> N·m</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求下列三种工况的转速</strong>
+            <ol>
+              <li>
+                <i>f</i><sub>1</sub> = 50 Hz，<i>U</i><sub>1</sub> = <i>U</i
+                ><sub>N</sub>
+              </li>
+              <li>
+                <i>f</i><sub>1</sub> = 40 Hz，<i>U</i><sub>1</sub> = 0.8<i>U</i
+                ><sub>N</sub>
+              </li>
+              <li>
+                <i>f</i><sub>1</sub> = 60 Hz，<i>U</i><sub>1</sub> = <i>U</i
+                ><sub>N</sub>
+              </li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.4.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>由额定数据求最大转矩和临界转差率</h2>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) ≈ 48.91 N·m（π 取 3.14），<i>T</i
+                  ><sub>M</sub> = <i>α</i><sub>MT</sub><i>T</i><sub>N</sub> ≈
+                  107.61 N·m
+                </p>
+                <p>
+                  <i>p</i> = 1，<i>n</i><sub>0</sub> = 60<i>f</i><sub>N</sub>/<i
+                    >p</i
+                  >
+                  = 3000 r/min，<i>s</i><sub>N</sub> = (3000 − 2930)/3000 ≈
+                  0.0233
+                </p>
+                <p>
+                  <i>s</i><sub>M</sub> = <i>s</i><sub>N</sub> / [<i>α</i
+                  ><sub>MT</sub> − √(<i>α</i><sub>MT</sub>² − 1)] ≈ 0.0969
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>取机械特性稳定段的解</h2>
+                <p>
+                  令 <i>k</i> = <i>T</i><sub>M</sub>/<i>T</i>，则 <i>s</i> =
+                  <i>s</i><sub>M</sub>[<i>k</i> − √(<i>k</i>² − 1)]，<i>n</i> =
+                  (1 − <i>s</i>)<i>n</i><sub>0</sub>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>（1）50 Hz，额定电压</h2>
+                <p>
+                  <i>k</i> = 107.61/40，<i>s</i> = 0.0969[<i>k</i> − √(<i>k</i>²
+                  − 1)] ≈ 0.0187
+                </p>
+                <p><i>n</i> = (1 − 0.0187) × 3000 ≈ <b>2944 r/min</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>（2）40 Hz，电压与频率同比降低</h2>
+                <p>
+                  <i>T</i><sub>M</sub> 不变，<i>s</i><sub>M</sub> = 0.0969 ×
+                  50/40 ≈ 0.121，<i>s</i> ≈ 0.0233
+                </p>
+                <p><i>n</i> = (1 − 0.0233) × 2400 ≈ <b>2344 r/min</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">5</span>
+              <div>
+                <h2>（3）60 Hz，电压保持额定值</h2>
+                <p>
+                  <i>T</i><sub>M</sub> = 107.61 × (50/60)² ≈ 74.73 N·m，<i>s</i
+                  ><sub>M</sub> = 0.0969 × 50/60 = 0.08075
+                </p>
+                <p>
+                  <i>k</i> = 74.73/40，<i>s</i> ≈ 0.0234，<i>n</i> = (1 −
+                  0.0234) × 3600 ≈ <b>3516 r/min</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

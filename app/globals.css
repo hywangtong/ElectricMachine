@@ -2092,6 +2092,28 @@ a:focus-visible {
 .voltage-summary-body .speed-summary-footer {
   margin-top: 20px;
 }
+.induction-speed .speed-equation-band {
+  font-size: 22px;
+  color: #355c43;
+}
+.induction-speed .voltage-summary-grid {
+  gap: 14px;
+  margin-top: 16px;
+}
+.induction-speed .speed-summary-card {
+  min-height: 0;
+  padding: 14px 20px;
+}
+.induction-speed .speed-summary-footer {
+  justify-content: space-between;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #405e50;
+}
+.induction-speed svg {
+  fill: currentColor;
+  font-family: 'Cambria Math', serif;
+}
 .field-current-status {
   margin-top: 7px;
   color: #52785c;

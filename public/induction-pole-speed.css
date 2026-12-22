@@ -1,0 +1,135 @@
+.pole-changing-page {
+  grid-template-rows: 110px 342px 228px;
+  gap: 12px;
+}
+.page-head {
+  position: relative;
+}
+.pole-panel-heading {
+  position: absolute;
+  right: 0;
+  top: 24px;
+}
+.plots,
+.details {
+  grid-template-rows: minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: 380px 1fr 1fr;
+  gap: 14px;
+}
+.details {
+  grid-template-columns: 380px 1fr;
+}
+.panel {
+  padding: 12px 18px;
+  font-size: 20px;
+}
+.plots .panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.plots .field {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  text-align: center;
+  line-height: 1.35;
+}
+h2 {
+  font-size: 24px;
+}
+h2 span {
+  float: right;
+  color: #08776b;
+}
+b,
+.formula {
+  color: #08776b;
+}
+.performance {
+  line-height: 1.52;
+}
+.performance h2 {
+  margin-bottom: 5px;
+}
+.formula {
+  text-align: center;
+  font:
+    italic 24px/1.25 'Times New Roman',
+    serif;
+}
+.load p {
+  margin: 8px 0 10px;
+  color: #55736d;
+}
+.load span,
+td {
+  font:
+    bold 24px 'Times New Roman',
+    serif;
+}
+sub {
+  font-size: 65%;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+tr {
+  height: 43px;
+  border-top: 1px solid #dce9e1;
+}
+thead {
+  background: #f2f6f4;
+}
+.plots section:not(.field) svg text {
+  font:
+    bold italic 24px 'Times New Roman',
+    serif;
+}
+.high {
+  color: #982f45;
+}
+.low {
+  color: #365ca0;
+}
+:is(.high, .low) path {
+  stroke: currentColor;
+  stroke-width: 5;
+  fill: none;
+}
+:is(.high, .low) text {
+  fill: currentColor;
+}
+:is(.high, .low) circle {
+  fill: #c93139;
+  stroke: white;
+  stroke-width: 2;
+  transition: r 0.35s;
+  r: var(--radius);
+}
+.panel,
+.high,
+.low,
+tr {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s;
+}
+.high,
+.low {
+  opacity: 0.65;
+  --radius: 6px;
+}
+main:has([value='y']:checked) .y,
+main:has([value='delta']:checked) .delta {
+  border-color: #08776b;
+  background-color: #eef9f4;
+}
+main:has([value='y']:checked) .y .low,
+main:has([value='delta']:checked) .delta .low,
+main:has([value='yy']:checked) .high {
+  opacity: 1;
+  --radius: 10px;
+}

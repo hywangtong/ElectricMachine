@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.4.2：三相多速电动机变极调速时的转速计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example pole-speed-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.4.2 · 三相多速电动机变极调速时的转速计算</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">
+            某三相多速电动机拖动恒转矩负载，低速档和高速档的额定数据如下。
+          </h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>2.2 / 3.8</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>1440 / 2880</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.0 / 2.0</b></dd>
+            </div>
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = <b>10</b> N·m</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>电源频率为 50 Hz，求两档的运行转速</strong>
+            <ol>
+              <li>低速档（<i>p</i> = 2）</li>
+              <li>高速档（<i>p</i> = 1）</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.4.2 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>求两档的额定转差率和临界转差率</h2>
+                <p>
+                  <i>n</i><sub>0</sub> = 60<i>f</i>/<i>p</i>，两档同步转速分别为
+                  1500 和 3000 r/min。
+                </p>
+                <p>
+                  <i>s</i><sub>N</sub> = (<i>n</i><sub>0</sub> − <i>n</i
+                  ><sub>N</sub>)/<i>n</i><sub>0</sub> = (1500 − 1440)/1500 =
+                  (3000 − 2880)/3000 = 0.04
+                </p>
+                <p>
+                  <i>s</i><sub>M</sub> = <i>s</i><sub>N</sub> / [<i>α</i
+                  ><sub>MT</sub> − √(<i>α</i><sub>MT</sub>² − 1)] = 0.04 / [2 −
+                  √(2² − 1)] ≈ 0.149
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>由负载转矩求稳定运行时的转差率</h2>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>)（功率用 W，π 取 3.14），<i>T</i><sub>M</sub> =
+                  <i>α</i><sub>MT</sub> <i>T</i><sub>N</sub>。
+                </p>
+                <p>
+                  令 <i>k</i> = <i>T</i><sub>M</sub>/<i>T</i
+                  ><sub>L</sub>，取稳定段的解 <i>s</i> = <i>s</i><sub>M</sub>[<i
+                    >k</i
+                  >
+                  − √(<i>k</i>² − 1)]，<i>n</i> = (1 − <i>s</i>)<i>n</i
+                  ><sub>0</sub>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>低速档（<i>p</i> = 2）</h2>
+                <p>
+                  <i>T</i><sub>N</sub> ≈ 60 × 2.2 × 10³ / (2 × 3.14 × 1440) ≈
+                  14.6 N·m，<i>T</i><sub>M</sub> ≈ 2 × 14.6 = 29.2 N·m
+                </p>
+                <p>
+                  <i>k</i> = 29.2/10 = 2.92，<i>s</i> ≈ 0.149[2.92 − √(2.92² −
+                  1)] ≈ 0.0263
+                </p>
+                <p><i>n</i> ≈ (1 − 0.0263) × 1500 = <b>1460.55 r/min</b></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>高速档（<i>p</i> = 1）</h2>
+                <p>
+                  <i>T</i><sub>N</sub> ≈ 60 × 3.8 × 10³ / (2 × 3.14 × 2880) ≈
+                  12.61 N·m，<i>T</i><sub>M</sub> ≈ 2 × 12.61 = 25.22 N·m
+                </p>
+                <p>
+                  <i>k</i> = 25.22/10 = 2.522，<i>s</i> ≈ 0.149[2.522 − √(2.522²
+                  − 1)] ≈ 0.0308
+                </p>
+                <p><i>n</i> ≈ (1 − 0.0308) × 3000 = <b>2907.6 r/min</b></p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

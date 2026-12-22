@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>笼型异步电动机的变压调速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-voltage-speed.css"
+    />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-voltage-speed.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.4 调速方法</div>
+        <h1>笼型异步电动机的变压调速</h1>
+        <p>
+          频率和极对数不变，降低定子电压。同步转速不变，工作点沿负载曲线向低速移动。
+        </p>
+      </header>
+      <section class="panel">
+        <div class="controls">
+          <button aria-pressed="true">恒转矩负载</button>
+          <button aria-pressed="false">通风机类负载</button>
+          <strong id="law"></strong>
+        </div>
+        <svg
+          viewBox="0 0 730 390"
+          role="img"
+          aria-label="转速与转矩机械特性，圆点表示负载与电机的稳定工作点"
+        >
+          <defs>
+            <marker
+              id="arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="7"
+              refY="4"
+              orient="auto"
+            >
+              <path fill="#345552" d="M0 0L8 4L0 8Z" />
+            </marker>
+          </defs>
+          <path
+            stroke="#345552"
+            stroke-width="2"
+            fill="none"
+            marker-end="url(#arrow)"
+            d="M65 358V12"
+          />
+          <path
+            stroke="#345552"
+            stroke-width="2"
+            marker-end="url(#arrow)"
+            d="M65 358H710"
+          />
+          <path
+            stroke="#90aaa7"
+            stroke-dasharray="7 6"
+            stroke-width="2"
+            d="M65 160H625"
+          />
+          <g
+            font-family="Cambria, serif"
+            font-size="25"
+            font-style="italic"
+            fill="#183c3b"
+          >
+            <text x="82" y="25">n</text>
+            <text x="26" y="65">n₀</text>
+            <text x="17" y="167">
+              n
+              <tspan baseline-shift="sub" font-size="17">M</tspan>
+            </text>
+            <text x="35" y="383">O</text>
+            <text x="690" y="385">T</text>
+          </g>
+          <g stroke-width="5" fill="none" stroke-linejoin="round">
+            <path id="rated" stroke="#bb4140" />
+            <path id="current" stroke="#00836c" />
+            <path id="load" stroke="#425bb3" stroke-width="4" />
+          </g>
+          <g stroke-width="4" fill="white">
+            <circle id="before" r="8" stroke="#bb4140" />
+            <circle id="after" r="6" stroke="#00836c" />
+          </g>
+          <g font-size="19" font-weight="600" transform="translate(570 270)">
+            <text fill="#bb4140">
+              ━　额定电压 U
+              <tspan baseline-shift="sub" font-size="14">N</tspan>
+            </text>
+            <text fill="#00836c" y="33">━　当前电压 U₁</text>
+            <text fill="#425bb3" y="66">
+              ━　负载转矩 T
+              <tspan baseline-shift="sub" font-size="14">L</tspan>
+            </text>
+          </g>
+        </svg>
+        <div class="controls">
+          <label for="voltage">U₁ / U<sub>N</sub></label>
+          <input
+            id="voltage"
+            type="range"
+            step="0.1"
+            min="65"
+            max="100"
+            value="65"
+          />
+          <output for="voltage"></output>
+          <button id="play">演示降压</button>
+        </div>
+        <p class="reading">
+          稳态转速 n / n₀ <b id="speed"></b><span id="note"></span>
+        </p>
+      </section>
+      <article class="panel">
+        <h2>变压调速的六项指标</h2>
+        <dl>
+          <dt>调速方向</dt>
+          <dd>从额定电压向下降压，转差率增大，转速降低。</dd>
+          <dt>调速范围</dt>
+          <dd>调速范围 D 较小，恒转矩负载下尤其明显。</dd>
+          <dt>平滑性</dt>
+          <dd>连续调节定子电压 U₁，可实现无级调速。</dd>
+          <dt>稳定性</dt>
+          <dd>
+            开环调速时稳定性较差。降压后，负载转矩的变化更容易引起转速波动。
+          </dd>
+          <dt>经济性</dt>
+          <dd>
+            经济性较差。需要可调交流电源，功率因数 cos φ₁ 和效率 η 均较低。
+          </dd>
+          <dt>允许负载</dt>
+          <dd>既非恒转矩调速，也非恒功率调速。</dd>
+        </dl>
+        <footer>
+          同一转速下，电磁转矩 T ∝ U<sub>1P</sub>²。<br /><b
+            >定子相电压降低，允许转矩减小，转速也降低，<br />因此允许输出功率 P₂
+            下降得更快。</b
+          >
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

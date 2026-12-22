@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>笼型异步电动机的变极调速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-pole-changing.css"
+    />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-pole-changing.js"
+    ></script>
+    <link rel="stylesheet" href="/induction-pole-speed.css" />
+  </head>
+  <body>
+    <main class="lesson pole-changing-page">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.4 调速方法</div>
+        <h1>笼型异步电动机的变极调速</h1>
+        <p>
+          频率不变时，极对数减半，同步转速加倍。Y（或 Δ）换成 YY
+          升速，反向换接降速。
+        </p>
+        <div class="pole-panel-heading">
+          <label for="winding-connection">绕组联结</label>
+          <select id="winding-connection">
+            <option value="y">Y · 串联星形</option>
+            <option value="delta">Δ · 串联三角形</option>
+            <option value="yy">YY · 双星形</option>
+          </select>
+        </div>
+      </header>
+      <div class="plots">
+        <section class="panel field">
+          <h2>U 相瞬时磁场 · 50 Hz</h2>
+          <svg id="pole-stator" viewBox="-285 -215 570 430" role="img">
+            <defs>
+              <marker
+                id="flux-arrow"
+                markerWidth="4.5"
+                markerHeight="4.5"
+                refX="5"
+                refY="5"
+                viewBox="0 0 10 10"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10Z" fill="#527b82" />
+              </marker>
+              <g id="quadrant-flux">
+                <path d="M-76 -106Q-38 -71 0 -67Q38 -71 76 -106" />
+                <path d="M-99 -84Q-44 -44 0 -40Q44 -44 99 -84" />
+              </g>
+            </defs>
+
+            <circle class="stator-iron" r="177" />
+            <circle class="stator-lamination" r="170" />
+            <circle class="stator-lamination" r="162" />
+            <circle class="stator-bore" r="131" />
+
+            <g id="four-pole-flux" class="stator-flux">
+              <use href="#quadrant-flux" />
+              <use href="#quadrant-flux" transform="rotate(180)" />
+              <use href="#quadrant-flux" transform="rotate(90) scale(-1 1)" />
+              <use href="#quadrant-flux" transform="rotate(-90) scale(-1 1)" />
+            </g>
+            <g id="two-pole-flux" class="stator-flux" transform="rotate(-45)">
+              <path d="M-120 -46Q-61 -63 0 -63Q61 -63 120 -46" />
+              <path d="M-128 0H0H128" />
+              <path d="M-120 46Q-61 63 0 63Q61 63 120 46" />
+            </g>
+            <g id="stator-winding-sides"></g>
+            <g id="stator-poles"></g>
+          </svg>
+          <div aria-live="polite">
+            <span id="winding-directions"></span><br />
+            <b id="winding-pole-pairs"></b> · <b id="winding-sync-speed"></b>
+          </div>
+        </section>
+
+        <section class="panel y">
+          <h2>YY ↔ Y <span>恒转矩调速</span></h2>
+          <svg
+            viewBox="0 0 460 285"
+            role="img"
+            aria-label="同一负载转矩下，YY 高速与 Y 低速的工作点"
+          >
+            <path
+              d="M20 253H444M76 277V9"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M432 248L448 253L432 258 M71 21L76 5L81 21"
+              fill="currentColor"
+            />
+            <text x="88" y="23">n</text>
+            <text x="427" y="242">T</text>
+            <text x="51" y="276">O</text>
+            <path
+              d="M128 22V253"
+              stroke="#08776b"
+              stroke-width="3"
+              stroke-dasharray="7 4"
+            />
+            <text x="114" y="279" fill="#08776b">
+              T
+              <tspan baseline-shift="sub" font-size="16">L</tspan>
+            </text>
+            <g class="high">
+              <path
+                d="M76 43 Q128 47 180 55 C265 68 341 84 304 139 S253 191 235 253"
+              />
+              <text x="42" y="47">n₀</text>
+              <text x="264" y="63">YY</text>
+              <circle cx="128" cy="48" r="7" />
+            </g>
+            <g class="low">
+              <path d="M76 148 Q128 162 180 164 C248 172 181 201 159 253" />
+              <text x="9" y="152">0.5n₀</text>
+              <text x="202" y="150">Y</text>
+              <circle cx="128" cy="159" r="7" />
+            </g>
+          </svg>
+        </section>
+        <section class="panel delta">
+          <h2>YY ↔ Δ <span>近似恒功率调速</span></h2>
+          <svg
+            viewBox="0 0 460 285"
+            role="img"
+            aria-label="同一负载转矩下，YY 高速与 Δ 低速的工作点"
+          >
+            <path
+              d="M20 253H444M76 277V9"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M432 248L448 253L432 258 M71 21L76 5L81 21"
+              fill="currentColor"
+            />
+            <text x="88" y="23">n</text>
+            <text x="427" y="242">T</text>
+            <text x="51" y="276">O</text>
+            <path
+              d="M128 22V253"
+              stroke="#08776b"
+              stroke-width="3"
+              stroke-dasharray="7 4"
+            />
+            <text x="114" y="279" fill="#08776b">
+              T
+              <tspan baseline-shift="sub" font-size="16">L</tspan>
+            </text>
+            <g class="high">
+              <path
+                d="M76 43 Q128 47 180 55 C265 68 341 84 304 139 S253 191 235 253"
+              />
+              <text x="42" y="47">n₀</text>
+              <text x="264" y="63">YY</text>
+              <circle cx="128" cy="48" r="7" />
+            </g>
+            <g class="low">
+              <path d="M76 148 Q128 155 180 158 C540 170 303 193 266 253" />
+              <text x="9" y="152">0.5n₀</text>
+              <text x="382" y="150">Δ</text>
+              <circle cx="128" cy="154" r="7" />
+            </g>
+          </svg>
+        </section>
+      </div>
+      <div class="details">
+        <section class="panel performance">
+          <h2>调速性能</h2>
+          <p>调速范围 <b>D = 2～4</b>，有级调速</p>
+          <p>平滑性差，稳定性好，经济性好。</p>
+          <p>各档的静差率基本不变</p>
+          <div class="formula">δ = (n₀ − n) / n₀ × 100%</div>
+          <div class="formula">= Δn / n₀ × 100%</div>
+        </section>
+        <section class="panel load">
+          <h2>
+            满载时的允许负载
+            <span
+              >P₂ = √3 U<sub>N</sub> I<sub>N</sub> cos φ₁ η　 T₂ = P₂ / Ω</span
+            >
+          </h2>
+          <p>
+            设线电压、功率因数和效率不变。下表以高速 YY
+            为基准，各列均为低速值与高速值之比。
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>低速 / 高速</th>
+                <th>额定线电流 I<sub>N</sub></th>
+                <th>角速度 Ω</th>
+                <th>输出功率 P₂</th>
+                <th>输出转矩 T₂</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="y">
+                <th>Y / YY</th>
+                <td>½</td>
+                <td>½</td>
+                <td>½</td>
+                <td>½ ÷ ½ = 1</td>
+              </tr>
+              <tr class="delta">
+                <th>Δ / YY</th>
+                <td>√3 I<sub>PN</sub> / (2 I<sub>PN</sub>) = √3 / 2</td>
+                <td>½</td>
+                <td>√3 / 2 ≈ 0.866</td>
+                <td>√3 / 2 × 2 ≈ 1.732</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

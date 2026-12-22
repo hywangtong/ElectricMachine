@@ -195,16 +195,18 @@ function render() {
   const rpm = synchronousMotion(polePairs, 50).rpm;
   const windingDirection = isDoubleStar ? 'U₁ 流入、U₃ 流出' : 'U₁、U₃ 均流入';
 
-  wiring.innerHTML =
-    mode === 'delta'
-      ? deltaWiring(bDirection)
-      : starWiring(isDoubleStar, bDirection);
-  diagram.setAttribute(
-    'aria-label',
-    `${selector.selectedOptions[0].text}。各相绕组端按 1 至 4 编号，1、3 号为同名端。${note}`,
-  );
-  tapKey.hidden = isDoubleStar;
-  connectionNote.textContent = note;
+  if (diagram) {
+    wiring.innerHTML =
+      mode === 'delta'
+        ? deltaWiring(bDirection)
+        : starWiring(isDoubleStar, bDirection);
+    diagram.setAttribute(
+      'aria-label',
+      `${selector.selectedOptions[0].text}。各相绕组端按 1 至 4 编号，1、3 号为同名端。${note}`,
+    );
+    tapKey.hidden = isDoubleStar;
+    connectionNote.textContent = note;
+  }
 
   slots.innerHTML = windingSides(bDirection);
   poles.innerHTML = statorPoles(isDoubleStar);

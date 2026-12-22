@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.4.3：笼型异步电动机变压调速时的转速计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main
+      class="lesson exercise-page drive-review-example voltage-speed-example"
+    >
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.4.3 · 笼型异步电动机变压调速时的转速计算</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">
+            三相笼型异步电动机在频率不变时调节定子电压。
+          </h2>
+          <dl class="given-grid">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>15</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定电压</dt>
+              <dd><i>U</i><sub>N</sub> = <b>380</b> V</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd><i>n</i><sub>N</sub> = <b>960</b> r/min</dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2</b></dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求下列两种工况下的稳定转速</strong>
+            <ol>
+              <li>
+                <i>U</i><sub>1</sub> = 380 V，<i>T</i><sub>L</sub> = 120 N·m
+              </li>
+              <li>
+                <i>U</i><sub>1</sub> = 300 V，<i>T</i><sub>L</sub> = 100 N·m
+              </li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.4.3 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>
+                  取同步转速 <i>n</i><sub>0</sub> = 1000 r/min，求额定参数
+                </h2>
+                <p>
+                  <i>s</i><sub>N</sub> = (<i>n</i><sub>0</sub> − <i>n</i
+                  ><sub>N</sub>)/<i>n</i><sub>0</sub> = (1000 − 960)/1000 = 0.04
+                </p>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i>n</i
+                  ><sub>N</sub>) ≈ 149.28 N·m（π 取 3.14）
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>求额定电压下的最大转矩和临界转差率</h2>
+                <p>
+                  <i>T</i><sub>M</sub> = <i>α</i><sub>MT</sub><i>T</i
+                  ><sub>N</sub> ≈ 2 × 149.28 = 298.56 N·m
+                </p>
+                <p>
+                  <i>s</i><sub>M</sub> = <i>s</i><sub>N</sub>[<i>α</i
+                  ><sub>MT</sub> + √(<i>α</i><sub>MT</sub>² − 1)] = 0.04(2 + √3)
+                  ≈ 0.14928
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>取机械特性稳定段的解，计算时保留中间精度</h2>
+                <p>
+                  令 <i>k</i> = <i>T</i><sub>M</sub>/<i>T</i><sub>L</sub>，则
+                  <i>s</i> = <i>s</i><sub>M</sub>[<i>k</i> − √(<i>k</i>² −
+                  1)]，<i>n</i> = (1 − <i>s</i>)<i>n</i><sub>0</sub>。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>（1）380 V，负载转矩 120 N·m</h2>
+                <p>
+                  <i>k</i> ≈ 298.56/120，<i>s</i> ≈ 0.03132，<i>n</i> ≈ (1 −
+                  0.03132) × 1000 ≈ <b>969 r/min</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">5</span>
+              <div>
+                <h2>（2）300 V，负载转矩 100 N·m</h2>
+                <p>
+                  <i>s</i><sub>M</sub> 不变，<i>T</i><sub>M</sub> ∝ <i>U</i
+                  ><sub>1</sub>²，故 <i>T</i><sub>M</sub> ≈ (300/380)² × 298.56
+                  ≈ 186.08 N·m
+                </p>
+                <p>
+                  <i>k</i> ≈ 186.08/100，<i>s</i> ≈ 0.04352，<i>n</i> ≈ (1 −
+                  0.04352) × 1000 ≈ <b>956 r/min</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
