@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>三相异步电动机的能耗制动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script type="module" src="/induction-dynamic-braking.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 1fr 68px;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 10px 22px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      #play {
+        background: #176758;
+        color: white;
+        min-width: 100px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 380px 560px 1fr;
+        gap: 14px;
+      }
+      .panel {
+        padding: 16px 18px;
+        display: grid;
+        grid-template-rows: 32px 1fr 36px;
+        justify-items: center;
+        align-items: center;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      .row {
+        width: 100%;
+        font-size: 19px;
+      }
+      output {
+        font-weight: 700;
+        color: #155f54;
+      }
+      svg {
+        display: block;
+      }
+      #circuit {
+        font:
+          600 21px 'Segoe UI',
+          'Microsoft YaHei';
+        fill: #244546;
+      }
+
+      .wires {
+        stroke: #899b9a;
+        stroke-width: 3.5;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .ac .supply,
+      .ac .phase,
+      .ac .pair {
+        stroke: #198371;
+      }
+      .dc .pair,
+      .dc .source {
+        stroke: #c45123;
+      }
+      #current {
+        visibility: hidden;
+      }
+      .dc #current {
+        visibility: visible;
+      }
+      #field,
+      .blue {
+        color: #265ac2;
+      }
+      .red {
+        color: #bd422d;
+      }
+      .gold {
+        color: #935308;
+      }
+      aside {
+        display: grid;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 10px;
+      }
+      aside button {
+        text-align: left;
+        padding: 12px 18px;
+        font-size: 22px;
+      }
+      aside span {
+        display: block;
+        font-size: 19px;
+        line-height: 1.48;
+        font-weight: 400;
+        margin-top: 5px;
+      }
+      button[aria-pressed='true'] {
+        border-color: #167464;
+        background: #e4f3eb;
+        box-shadow: inset 5px 0 #167464;
+      }
+      footer {
+        border: 1px solid #e7d5ac;
+        background: #fff5dd;
+        border-radius: 14px;
+        padding: 0 22px;
+        font-size: 21px;
+      }
+      footer b {
+        font-size: 23px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 制动原理</div>
+          <h1>三相异步电动机的能耗制动</h1>
+        </div>
+        <div>
+          点击右侧步骤可定格观察　<button id="play">暂停</button>
+          <button id="reset">重播</button>
+        </div>
+      </header>
+      <section>
+        <div class="panel">
+          <div class="row">
+            <h2>定子接线</h2>
+            <output id="power"></output>
+          </div>
+          <svg
+            id="circuit"
+            width="340"
+            height="440"
+            viewBox="0 0 340 440"
+            role="img"
+            aria-label="三相交流经 Q₁ 接星形定子绕组，直流经限流电阻和 Q₂ 接入其中两相"
+          >
+            <defs>
+              <path
+                id="coil"
+                d="M0 0v15 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 v15"
+              />
+              <g id="contact">
+                <circle r="4" fill="white" />
+                <circle cy="46" r="4" fill="white" />
+                <path class="blade" d="M0 46V0" />
+              </g>
+            </defs>
+            <text x="101" y="32" text-anchor="middle">三相交流</text>
+            <text x="186" y="124">Q₁</text>
+            <text x="200" y="196">Q₂</text>
+            <text x="254" y="196">Rᵦ</text>
+            <text x="315" y="201">+</text>
+            <text x="315" y="291">−</text>
+            <text x="258" y="257">直流</text>
+            <g class="wires">
+              <g class="supply">
+                <path d="M46 54V92 M101 54V92 M156 54V92" />
+                <circle cx="46" cy="54" r="6" />
+                <circle cx="101" cy="54" r="6" />
+                <circle cx="156" cy="54" r="6" />
+                <use href="#contact" x="46" y="92" />
+                <use href="#contact" x="101" y="92" />
+                <use href="#contact" x="156" y="92" />
+                <path stroke-dasharray="5 6" stroke-width="2" id="link" />
+              </g>
+              <g class="phase">
+                <path d="M46 138V290 M46 400V416H101" />
+                <use href="#coil" x="46" y="290" />
+              </g>
+              <g class="pair">
+                <path d="M101 138V290 M156 138V290 M101 400V416H156V400" />
+                <use href="#coil" x="101" y="290" />
+                <use href="#coil" x="156" y="290" />
+              </g>
+              <g class="source">
+                <path d="M156 216H188 M234 216H249 M289 216H318 M101 270H318" />
+                <rect x="249" y="208" width="40" height="16" />
+                <circle cx="324" cy="216" r="6" />
+                <circle cx="324" cy="270" r="6" />
+                <circle cx="188" cy="216" r="4" fill="white" />
+                <circle cx="234" cy="216" r="4" fill="white" />
+                <path id="q2" d="M188 216H234" />
+              </g>
+              <path d="M156 263V277" stroke="white" stroke-width="10" />
+              <path class="pair" d="M156 254V286" />
+            </g>
+            <circle cx="156" cy="216" r="5" />
+            <circle cx="101" cy="270" r="5" />
+            <circle cx="101" cy="416" r="5" />
+            <g id="current" fill="#bc4622">
+              <path
+                d="M314 209l-17 7 17 7z M193 263l17 7-17 7z M149 234l7 16 7-16z M94 311l7-16 7 16z"
+              />
+              <text x="206" y="258">I₁</text>
+            </g>
+            <text x="10" y="356">Y</text>
+          </svg>
+          <div class="row"><b id="ac"></b><b id="dc"></b></div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>电机端面</h2>
+            <output id="field" class="blue"></output>
+          </div>
+          <div id="motor"></div>
+          <div class="row">
+            <b class="gold" id="rpm"></b><b class="red" id="moment"></b>
+          </div>
+        </div>
+        <aside>
+          <button>
+            01　电动运行<span
+              >Q₁ 合上，Q₂
+              断开。三相交流产生旋转磁场，带动转子顺时针旋转。</span
+            >
+          </button>
+          <button>
+            02　断开交流<span
+              >先断开 Q₁，保持 Q₂ 断开。转子靠惯性继续旋转。</span
+            >
+          </button>
+          <button>
+            03　接入直流<span
+              >合上 Q₂，直流经 Rᵦ
+              流过两相绕组。磁场相对定子静止，转子仍在切割磁通。</span
+            >
+          </button>
+          <button>
+            04　停转断电<span
+              >转速降为零，转子感应电流和制动转矩消失。断开
+              Q₂，避免绕组持续发热。</span
+            >
+          </button>
+        </aside>
+      </section>
+      <footer>
+        <b>制动时，转子切割静止磁场</b
+        ><span>感应电动势 E₂ → 转子电流 I₂ → 反向电磁转矩 T</span
+        ><b>动能主要转化为转子回路的热</b>
+      </footer>
+    </main>
+  </body>
+</html>

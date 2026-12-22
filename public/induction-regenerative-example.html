@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.5.1：回馈制动下放重物时的制动转矩与转速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example rotor-speed-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.5.1 · 回馈制动下放重物时的制动转矩与转速</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">
+            例 4.4.4
+            中的三相绕线型异步电动机拖动位能性负载。现将定子两相对调，转子每相串入电阻，采用回馈制动下放重物。
+          </h2>
+          <dl class="given-grid given-grid-dense">
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = <b>100</b> N·m</dd>
+            </div>
+            <div>
+              <dt>每相外接电阻</dt>
+              <dd><i>R</i><sub>b</sub> = <b>0.0159</b> Ω</dd>
+            </div>
+            <div>
+              <dt>提升转速</dt>
+              <dd><i>n</i><sub>a</sub> = <b>1442</b> r/min</dd>
+            </div>
+            <div>
+              <dt>最大转矩</dt>
+              <dd><i>T</i><sub>M</sub> = <b>309.5</b> N·m</dd>
+            </div>
+            <div>
+              <dt>固有临界转差率</dt>
+              <dd><i>s</i><sub>M</sub> = <b>0.233</b></dd>
+            </div>
+            <div>
+              <dt>每相转子电阻</dt>
+              <dd><i>R</i><sub>2</sub> = <b>0.0841</b> Ω</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>已知同步转速的大小为 1500 r/min，试求</strong>
+            <ol>
+              <li>切换瞬间（b 点）的制动转矩</li>
+              <li>匀速下放重物时（d 点）的转速</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.5.1 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>（1）取提升为正方向。定子换相后，转子转速不能突变</h2>
+                <p>
+                  <i>n</i><sub>b</sub> = <i>n</i><sub>a</sub> = 1442 r/min，<i
+                    >n</i
+                  ><sub>0</sub> = −1500 r/min
+                </p>
+                <p>
+                  <i>s</i><sub>b</sub> = (<i>n</i><sub>0</sub> − <i>n</i
+                  ><sub>b</sub>)/<i>n</i><sub>0</sub> = (−1500 − 1442)/(−1500) ≈
+                  1.96
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>转子串入电阻后，最大转矩不变，临界转差率增大</h2>
+                <p>
+                  <i>s</i><sub>Mb</sub> = <i>s</i><sub>M</sub> (<i>R</i
+                  ><sub>2</sub> + <i>R</i><sub>b</sub>)/<i>R</i><sub>2</sub> =
+                  0.233 × 0.1/0.0841 ≈ 0.277
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>b 点转矩与提升方向相反，电机处于反接制动状态</h2>
+                <p>
+                  <i>T</i><sub>b</sub> = −2<i>T</i><sub>M</sub> / (<i>s</i
+                  ><sub>b</sub>/<i>s</i><sub>Mb</sub> + <i>s</i><sub>Mb</sub>/<i
+                    >s</i
+                  ><sub>b</sub>)
+                </p>
+                <p>
+                  ≈ −2 × 309.5 / (1.96/0.277 + 0.277/1.96) ≈ <b>−85.77 N·m</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>（2）d 点匀速下放，取回馈制动稳定段的负转差率解</h2>
+                <p>
+                  <i>T</i><sub>d</sub> = <i>T</i><sub>L</sub>，<i>k</i> =
+                  <i>T</i><sub>M</sub>/<i>T</i><sub>L</sub> = 309.5/100 = 3.095
+                </p>
+                <p>
+                  <i>s</i><sub>d</sub> = −<i>s</i><sub>Mb</sub> [<i>k</i> −
+                  √(<i>k</i>² − 1)] ≈ −0.277 × [3.095 − √(3.095² − 1)] ≈ −0.046
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">5</span>
+              <div>
+                <h2>下放转速的绝对值超过同步转速的绝对值</h2>
+                <p>
+                  <i>n</i><sub>d</sub> = (1 − <i>s</i><sub>d</sub>)<i>n</i
+                  ><sub>0</sub> ≈ (1 + 0.046) × (−1500) = <b>−1569 r/min</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

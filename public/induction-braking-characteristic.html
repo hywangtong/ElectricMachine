@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>能耗制动时的机械特性</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 1fr 68px;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 10px 22px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      #play {
+        background: #176758;
+        color: white;
+        min-width: 100px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 870px 1fr;
+        gap: 16px;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+      }
+      svg {
+        display: block;
+        font-size: 21px;
+        fill: #244546;
+      }
+      .axis {
+        font: italic bold 30px Georgia;
+      }
+      #legend {
+        position: absolute;
+        left: 24px;
+        top: 18px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      #legend div:before {
+        content: '';
+        display: inline-block;
+        width: 42px;
+        border-top: 4px solid;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      #legend .ref:before {
+        border-top-style: dashed;
+      }
+      .green {
+        color: #167968;
+      }
+      .blue {
+        color: #295bc1;
+      }
+      .red {
+        color: #b84028;
+      }
+      aside {
+        display: grid;
+        gap: 10px;
+        grid-template-rows: repeat(3, 112px) 1fr;
+      }
+      aside button {
+        text-align: left;
+        font-size: 23px;
+        padding: 10px 18px;
+      }
+      aside span {
+        display: block;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.45;
+        margin-top: 4px;
+      }
+      [aria-pressed='true'] {
+        background: #e4f3eb;
+        border-color: #167464;
+        box-shadow: inset 5px 0 #167464;
+      }
+      .panel.controls {
+        padding: 18px 20px;
+        font-size: 21px;
+        line-height: 1.55;
+      }
+      input {
+        width: 100%;
+        height: 36px;
+        accent-color: #295bc1;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+      footer {
+        border: 1px solid #e7d5ac;
+        background: #fff5dd;
+        border-radius: 14px;
+        padding: 0 22px;
+        font-size: 21px;
+      }
+      footer b {
+        font-size: 23px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 制动特性</div>
+          <h1>能耗制动时的机械特性</h1>
+        </div>
+        <div>
+          点击右侧步骤可定格观察　<button id="play">暂停</button>
+          <button id="reset">重播</button>
+        </div>
+      </header>
+      <section>
+        <figure class="panel">
+          <div id="legend">
+            <div id="normal" class="green">正常机械特性</div>
+            <div id="brake" class="blue" hidden>能耗制动</div>
+            <div id="reference" class="ref red" hidden>
+              基准电流下的制动特性
+            </div>
+          </div>
+          <svg
+            width="868"
+            height="538"
+            role="img"
+            aria-label="机械特性示意图，横轴为电磁转矩，纵轴为转速"
+          >
+            <g transform="translate(434 342)">
+              <path
+                d="M-402 0H398M0 175V-318"
+                fill="none"
+                stroke="#385554"
+                stroke-width="2.5"
+              />
+              <path d="M404 0l-16 -6v12ZM0 -324l-6 16h12Z" />
+              <g class="axis">
+                <text x="379" y="-14">T</text>
+                <text x="13" y="-292">n</text>
+                <text x="-32" y="31">O</text>
+              </g>
+              <g id="guides" visibility="hidden">
+                <path
+                  d="M-360 -40H0M0 40H360"
+                  stroke="#c48322"
+                  stroke-width="2.5"
+                  stroke-dasharray="8 6"
+                />
+                <text x="-393" y="-106">Ⅱ　正转制动</text>
+                <text x="231" y="123">Ⅳ　反转制动</text>
+              </g>
+              <g fill="none" stroke-linecap="round">
+                <path
+                  id="ghost"
+                  stroke="#167968"
+                  opacity=".32"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"
+                />
+                <path
+                  id="base"
+                  stroke="#b84028"
+                  stroke-width="4"
+                  stroke-dasharray="9 7"
+                />
+                <g id="moving" stroke="#167968">
+                  <path id="curve" stroke-width="5" />
+                  <circle r="7" fill="white" stroke-width="4" />
+                </g>
+              </g>
+              <text id="speed" x="17" fill="#167968" font-weight="bold"></text>
+              <g
+                id="peaks"
+                fill="#295bc1"
+                stroke="white"
+                stroke-width="2"
+                visibility="hidden"
+              >
+                <circle cy="-40" r="7" />
+                <circle cy="40" r="7" />
+              </g>
+            </g>
+          </svg>
+        </figure>
+        <aside>
+          <button>
+            01　电动运行<span
+              >Q₁ 合上，Q₂ 断开。旋转磁场的同步转速为 n₁，曲线在 n = n₁
+              处与纵轴相交。</span
+            >
+          </button>
+          <button>
+            02　断开交流<span
+              >断开 Q₁，Q₂
+              仍断开。转子靠惯性继续旋转，虚线保留原来的机械特性。</span
+            >
+          </button>
+          <button>
+            03　接入直流<span
+              >合上 Q₂，定子磁场静止。将原曲线向下平移
+              n₁，零转矩点就落在原点。</span
+            >
+          </button>
+          <div class="panel controls">
+            <div id="hint">
+              <b>观察零转矩点</b>
+              <p>
+                沿纵轴跟踪曲线上的空心圆。接入直流后，观察它从同步转速移到哪里。
+              </p>
+            </div>
+            <div id="adjust" hidden>
+              <div class="row">
+                <label for="current"><b>直流制动电流</b></label
+                ><b class="blue" id="reading"></b>
+              </div>
+              <input
+                id="current"
+                type="range"
+                min="0.6"
+                max="1.3"
+                step="0.01"
+                value="1"
+              />
+              <p>
+                增大电流，制动转矩的绝对值增大。两侧峰值沿虚线移动，对应转速不变。
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <b id="conclusion">电动运行时，转速略低于同步转速</b
+        ><span>平移仅示意稳态特性的关系，转子转速逐渐下降。</span>
+      </footer>
+    </main>
+    <script type="module">
+      const get = (id) => document.getElementById(id);
+      const steps = document.querySelectorAll('aside button');
+      const current = get('current');
+      // 以相对磁场的转速为参数，峰值位于 ±40，基准峰值转矩为 202 个绘图单位。
+      const path = Array.from({ length: 337 }, (_, i) => {
+        const y = i - 168;
+        const u = y / 40;
+        return (i ? 'L' : 'M') + ((404 * u) / (1 + u * u)).toFixed(2) + ' ' + y;
+      }).join('');
+      for (const id of ['ghost', 'curve', 'base'])
+        get(id).setAttribute('d', path);
+      get('ghost').setAttribute('transform', 'translate(0 -144)');
+      function adjust() {
+        const ratio = Number(current.value);
+        const scale = ratio ** 2;
+        get('reading').textContent = ratio.toFixed(2) + ' × 基准电流';
+        get('curve').setAttribute('transform', 'scale(' + scale + ' 1)');
+        get('base').style.display = ratio === 1 ? 'none' : '';
+        get('reference').hidden = ratio === 1;
+        get('peaks').children[0].setAttribute('cx', -202 * scale);
+        get('peaks').children[1].setAttribute('cx', 202 * scale);
+      }
+      current.oninput = adjust;
+      const end = 8000;
+      let time = 0,
+        frame,
+        last;
+      function render() {
+        const stage = time < 3200 ? 0 : time < 4800 ? 1 : 2;
+        const done = time === end;
+        const p = Math.max(0, (time - 4800) / (end - 4800));
+        const y = -144 * (1 - p * p * (3 - 2 * p));
+        steps.forEach((button, i) =>
+          button.setAttribute('aria-pressed', String(i === stage)),
+        );
+        get('ghost').style.display = stage > 0 && !done ? '' : 'none';
+        get('moving').style.display = stage === 1 ? 'none' : '';
+        get('moving').setAttribute('transform', 'translate(0 ' + y + ')');
+        get('moving').setAttribute(
+          'stroke',
+          stage === 2 ? '#295bc1' : '#167968',
+        );
+        get('speed').setAttribute('y', y - 17);
+        get('speed').textContent = done
+          ? 'n₁ = 0'
+          : stage === 2
+            ? 'n₁ → 0'
+            : 'n₁';
+        get('speed').setAttribute('fill', stage === 2 ? '#295bc1' : '#167968');
+        get('normal').hidden = done;
+        get('normal').classList.toggle('ref', stage > 0);
+        get('brake').hidden = stage !== 2;
+        get('hint').hidden = done;
+        get('adjust').hidden = !done;
+        for (const id of ['guides', 'peaks'])
+          get(id).setAttribute('visibility', done ? 'visible' : 'hidden');
+        get('conclusion').textContent = done
+          ? '制动时 T 与 n 方向相反，n = 0 时 T = 0'
+          : [
+              '电动运行时，转速略低于同步转速',
+              '切换间隔内，转子仍在旋转',
+              '磁场静止，同步转速降为零',
+            ][stage];
+        if (done) adjust();
+        else {
+          get('curve').removeAttribute('transform');
+          get('base').style.display = 'none';
+          get('reference').hidden = true;
+        }
+      }
+      function tick(now) {
+        time = Math.min(end, time + Math.min(100, now - (last ?? now)));
+        last = now;
+        if (time === end) run(false);
+        else {
+          render();
+          frame = requestAnimationFrame(tick);
+        }
+      }
+      function run(active) {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+        last = undefined;
+        get('play').textContent = active
+          ? '暂停'
+          : time === end
+            ? '再看平移'
+            : '继续';
+        render();
+        if (active) frame = requestAnimationFrame(tick);
+      }
+      function replay() {
+        current.value = '1';
+        time = 0;
+        run(true);
+      }
+      steps.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            time = [0, 3200, end][i];
+            current.value = '1';
+            run(false);
+          }),
+      );
+      get('play').onclick = () => {
+        if (time === end) time = 3200;
+        run(frame === undefined);
+      };
+      get('reset').onclick = replay;
+      document.querySelectorAll('button,input').forEach((el) => {
+        el.onkeydown = (e) => {
+          if (
+            e.key === ' ' ||
+            (el === current && /^(Arrow|Home|End|Page)/.test(e.key))
+          )
+            e.stopPropagation();
+        };
+      });
+      for (const type of ['touchstart', 'touchend'])
+        current.addEventListener(type, (e) => e.stopPropagation());
+      run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    </script>
+  </body>
+</html>

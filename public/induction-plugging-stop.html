@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>反接制动：迅速停机</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script type="module" src="/induction-plugging-stop.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 504px 104px;
+      }
+      header,
+      footer,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 11px 19px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      button[aria-pressed='true'],
+      #play {
+        background: #176758;
+        color: white;
+      }
+      #play {
+        margin-left: 18px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 524px 466px 1fr;
+        gap: 14px;
+      }
+      .panel {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      output,
+      .row {
+        font-weight: 650;
+        font-size: 19px;
+      }
+      #plot {
+        width: 100%;
+        font: italic bold 26px Georgia;
+        fill: #193b3b;
+      }
+      #motor svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #bar rect {
+        fill: var(--copper);
+        stroke: var(--edge);
+      }
+      #bar path {
+        stroke: var(--shine);
+      }
+      .red {
+        color: #b02e38;
+      }
+      .green {
+        color: #176758;
+      }
+      aside {
+        display: grid;
+        gap: 12px;
+        grid-template-rows: 210px 1fr;
+      }
+      aside .panel {
+        background: #edf6f1;
+        padding: 20px 22px;
+      }
+      aside .panel + div {
+        background: #fff6e9;
+        border-color: #ebd7bb;
+      }
+      p {
+        font-size: 20px;
+        line-height: 1.55;
+      }
+      strong {
+        font-size: 23px;
+      }
+
+      button {
+        padding: 10px 14px;
+      }
+      footer {
+        background: #e1efea;
+        border-radius: 14px;
+        padding: 0 22px;
+        font-size: 21px;
+        font-weight: 650;
+      }
+      footer div {
+        text-align: center;
+      }
+      footer small {
+        display: block;
+        font-size: 18px;
+        margin-top: 5px;
+      }
+      #hub {
+        background: white;
+        border-radius: 12px;
+        padding: 8px 18px;
+        min-width: 260px;
+      }
+      .arrow {
+        font: bold 42px Arial;
+        color: #167968;
+      }
+      #loss {
+        font-size: 19px;
+        margin-top: 5px;
+        color: #ac2843;
+      }
+      #plot text {
+        paint-order: stroke;
+        stroke: white;
+        stroke-width: 4;
+      }
+
+      label {
+        font-size: 19px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      input {
+        width: 19px;
+        height: 19px;
+        vertical-align: middle;
+        accent-color: #176758;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 反接制动</div>
+          <h1>反接制动：迅速停机</h1>
+        </div>
+        <nav aria-label="定格观察">
+          <button>电动 a</button><button>换相 b</button
+          ><button>减速 b → c</button><button>零速 c</button
+          ><button id="finish">断电停车</button><button id="play">暂停</button
+          ><button id="reset">重播</button>
+        </nav>
+      </header>
+      <section>
+        <div class="panel">
+          <div class="row">
+            <h2>机械特性</h2>
+            <span class="green">① 正向电动</span
+            ><span class="red">② 反接后</span>
+          </div>
+          <svg
+            id="plot"
+            viewBox="0 0 488 392"
+            role="img"
+            aria-label="a 同速切换到 b，沿第二象限降至 c，未断电则进入第三象限至 d"
+          >
+            <path
+              d="M8 196H478 M244 383V9"
+              fill="none"
+              stroke="#315252"
+              stroke-width="2"
+            />
+            <path d="M482 196l-13 -5v10z M244 5l-5 13h10z" />
+            <text x="454" y="184">T</text>
+            <text x="255" y="23">n</text>
+            <text x="253" y="222">O</text>
+            <text x="204" y="36">n₀</text>
+            <text x="252" y="367">−n₀</text>
+            <g fill="none" stroke-linecap="round">
+              <path id="load" stroke="#5665ba" stroke-width="3" />
+              <path id="drive" stroke="#168168" stroke-width="5" />
+              <path
+                id="reverse"
+                stroke="#ac2843"
+                stroke-width="4"
+                stroke-dasharray="6 7"
+              />
+              <path id="brake" stroke="#ac2843" stroke-width="6" />
+              <path
+                id="jump"
+                stroke="#5260aa"
+                stroke-width="2.5"
+                stroke-dasharray="6 6"
+              />
+              <path
+                id="guide"
+                stroke="#bc5360"
+                stroke-width="2"
+                stroke-dasharray="4 6"
+              />
+            </g>
+            <g fill="#4654ad">
+              <text id="tl" y="221">Tₗ</text>
+              <text id="minus" y="185">−Tₗ</text>
+            </g>
+            <g id="points"></g>
+            <g id="point">
+              <circle r="17" fill="#f6ad24" opacity=".32" />
+              <circle r="9" fill="#ffbb26" stroke="#6f3c08" stroke-width="3" />
+            </g>
+          </svg>
+          <div class="row">
+            <output id="speedValue"></output><output id="moment"></output>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>电机剖面</h2>
+            <output id="field" class="green"></output>
+          </div>
+          <div id="motor"></div>
+          <div class="row">
+            <span id="rotation" style="color: #995605"></span
+            ><span id="direction" class="red"></span>
+          </div>
+        </div>
+        <aside>
+          <div class="panel">
+            <h2 id="phase"></h2>
+            <strong id="formula" class="green"></strong>
+            <p id="note"></p>
+          </div>
+          <div class="panel">
+            <h2>反接制动时的功率</h2>
+            <strong class="red">Pₑ > 0，Pₘ = (1 − s) Pₑ < 0</strong>
+            <strong>P<sub>Cu2</sub> = sPₑ = Pₑ + |Pₘ|</strong>
+            <p>电网供电，转子释放动能。两者都在转子绕组和外接电阻中发热。</p>
+            <label
+              ><input type="checkbox" id="cut" checked /> 零速自动断电</label
+            >
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <h2>功率流向<small>功率均为标幺值</small></h2>
+        <div id="source">三相电源</div>
+        <span class="arrow" id="supply"></span>
+        <div>定子</div>
+        <div class="green" id="electric"></div>
+        <div id="hub">
+          转子
+          <div id="loss"></div>
+        </div>
+        <div style="min-width: 175px" id="mechanical"></div>
+        <div id="shaft"></div>
+      </footer>
+    </main>
+  </body>
+</html>

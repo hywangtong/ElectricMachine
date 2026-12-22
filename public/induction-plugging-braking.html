@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>三相异步电动机的反接制动</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script type="module" src="/induction-plugging-braking.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 1fr 68px;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 10px 22px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      #play {
+        background: #176758;
+        color: white;
+        min-width: 100px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 380px 560px 1fr;
+        gap: 14px;
+      }
+      .panel {
+        padding: 13px 18px;
+        display: grid;
+        grid-template-rows: 32px 1fr 36px;
+        justify-items: center;
+        align-items: center;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      .row {
+        width: 100%;
+        font-size: 19px;
+      }
+      output {
+        font-weight: 700;
+        color: #155f54;
+      }
+      svg {
+        display: block;
+      }
+      #circuit {
+        font:
+          600 21px 'Segoe UI',
+          'Microsoft YaHei';
+        fill: #244546;
+      }
+
+      .wires {
+        stroke: #899b9a;
+        stroke-width: 3.5;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .off .lines {
+        stroke: #899b9a;
+      }
+      .lines {
+        stroke: currentColor;
+      }
+      .reverse .normal,
+      #circuit:not(.reverse) .crossed {
+        display: none;
+      }
+      g.crossed {
+        stroke: #ab392d;
+      }
+      #field,
+      .blue {
+        color: #265ac2;
+      }
+      .red {
+        color: #bd422d;
+      }
+      .gold {
+        color: #935308;
+      }
+      aside {
+        display: grid;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 10px;
+      }
+      aside button {
+        text-align: left;
+        padding: 9px 18px;
+        font-size: 22px;
+      }
+      aside span {
+        display: block;
+        font-size: 19px;
+        line-height: 1.48;
+        font-weight: 400;
+        margin-top: 5px;
+      }
+      button[aria-pressed='true'] {
+        border-color: #167464;
+        background: #e4f3eb;
+        box-shadow: inset 5px 0 #167464;
+      }
+      footer {
+        border: 1px solid #e7d5ac;
+        background: #fff5dd;
+        border-radius: 14px;
+        padding: 0 22px;
+        font-size: 21px;
+      }
+      footer b {
+        font-size: 23px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 制动原理</div>
+          <h1>三相异步电动机的反接制动</h1>
+        </div>
+        <div>
+          点击右侧步骤可定格观察　<button id="play">暂停</button>
+          <button id="reset">重播</button>
+        </div>
+      </header>
+      <section>
+        <div class="panel">
+          <div class="row">
+            <h2>绕线式电机</h2>
+            <output id="power"></output>
+          </div>
+          <svg
+            id="circuit"
+            width="340"
+            height="440"
+            viewBox="0 0 340 440"
+            role="img"
+            aria-label="定子电源 A、C 两相对调，绕线式转子三相各串入制动电阻"
+          >
+            <text x="170" y="26" text-anchor="middle">三相交流 3～</text>
+            <g text-anchor="middle">
+              <text x="92" y="58" fill="#b63939">A</text>
+              <text x="170" y="58" fill="#b66a05">B</text>
+              <text x="248" y="58" fill="#138263">C</text>
+            </g>
+            <g class="wires">
+              <g color="#b63939">
+                <circle cx="92" cy="74" r="6" stroke="currentColor" />
+                <path class="lines normal" d="M92 80V235" />
+                <path class="lines crossed" d="M92 80V104L248 174V235" />
+              </g>
+              <path
+                class="crossed"
+                stroke="white"
+                stroke-width="12"
+                d="M170 118V160"
+              />
+              <g color="#b66a05">
+                <circle cx="170" cy="74" r="6" stroke="currentColor" />
+                <path class="lines" d="M170 80V183" />
+              </g>
+              <g color="#138263">
+                <circle cx="248" cy="74" r="6" stroke="currentColor" />
+                <path class="lines normal" d="M248 80V235" />
+                <path
+                  class="crossed"
+                  stroke="white"
+                  stroke-width="12"
+                  d="M204 124L136 154"
+                />
+                <path class="lines crossed" d="M248 80V104L92 174V235" />
+              </g>
+              <path id="gap" stroke="white" stroke-width="16" d="M84 92H256" />
+              <g stroke="#344e54" fill="white">
+                <circle cx="170" cy="252" r="80" />
+                <circle cx="170" cy="252" r="61" />
+              </g>
+              <g stroke="#305ba2">
+                <path d="M126 295L92 332V418H248V332L214 295 M170 313V418" />
+                <g class="crossed" fill="#fff3ed">
+                  <rect x="81" y="351" width="22" height="46" />
+                  <rect x="159" y="351" width="22" height="46" />
+                  <rect x="237" y="351" width="22" height="46" />
+                </g>
+              </g>
+            </g>
+            <text x="170" y="250" text-anchor="middle" style="font-size: 36px">
+              M
+            </text>
+            <text x="170" y="283" text-anchor="middle">3～</text>
+            <text class="crossed" x="40" y="381" fill="#ab392d">Rᵦ</text>
+          </svg>
+          <div class="row"><b id="sequence"></b><b id="resistance"></b></div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>电机端面</h2>
+            <output id="field" class="blue"></output>
+          </div>
+          <div id="motor"></div>
+          <div class="row">
+            <b class="gold" id="rpm"></b><b class="red" id="moment"></b>
+          </div>
+        </div>
+        <aside>
+          <button>
+            01　电动运行<span
+              >定子按 A、B、C
+              相序接通电源，转子绕组短接。磁场和转子都顺时针旋转。</span
+            >
+          </button>
+          <button>
+            02　断电换相<span
+              >先断开电源，再对调定子 A、C 两相。转子回路串入制动电阻
+              Rᵦ，限制反接电流。</span
+            >
+          </button>
+          <button>
+            03　反接制动<span
+              >重新通电，磁场反转。转子仍正转，反向电磁转矩使转子迅速减速。</span
+            >
+          </button>
+          <button>
+            04　零速断电<span
+              >转速降到零时立即切断电源。若继续通电，反向转矩会使电机反向起动。</span
+            >
+          </button>
+        </aside>
+      </section>
+      <footer>
+        <b>定子任意两相对调</b
+        ><span>相序改变 → 旋转磁场反向 → 电磁转矩反向 → 转子减速</span
+        ><b class="red">零速断电，防止反转</b>
+      </footer>
+    </main>
+  </body>
+</html>

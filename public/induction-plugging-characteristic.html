@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>反接制动时的机械特性</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 1fr 68px;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 10px 22px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      #play {
+        background: #176758;
+        color: white;
+        min-width: 100px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 870px 1fr;
+        gap: 16px;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+      }
+      svg {
+        display: block;
+        font-size: 21px;
+        fill: #244546;
+      }
+      .axis {
+        font: italic bold 30px Georgia;
+      }
+      #legend {
+        position: absolute;
+        right: 24px;
+        top: 18px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      #legend div:before {
+        content: '';
+        display: inline-block;
+        width: 42px;
+        border-top: 4px solid;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      #legend .ref:before {
+        border-top-style: dashed;
+      }
+      .green {
+        color: #167968;
+      }
+      .blue {
+        color: #295bc1;
+      }
+      .red {
+        color: #b84028;
+      }
+      aside {
+        display: grid;
+        gap: 10px;
+        grid-template-rows: repeat(3, 112px) 1fr;
+      }
+      aside button {
+        text-align: left;
+        font-size: 23px;
+        padding: 10px 18px;
+      }
+      aside span {
+        display: block;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.45;
+        margin-top: 4px;
+      }
+      [aria-pressed='true'] {
+        background: #e4f3eb;
+        border-color: #167464;
+        box-shadow: inset 5px 0 #167464;
+      }
+      .panel.controls {
+        padding: 18px 20px;
+        font-size: 21px;
+        line-height: 1.55;
+      }
+      input {
+        width: 100%;
+        height: 36px;
+        accent-color: #295bc1;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+      footer {
+        border: 1px solid #e7d5ac;
+        background: #fff5dd;
+        border-radius: 14px;
+        padding: 0 22px;
+        font-size: 21px;
+      }
+      footer b {
+        font-size: 23px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 制动特性</div>
+          <h1>反接制动时的机械特性</h1>
+        </div>
+        <div>
+          点击右侧步骤可定格观察　<button id="play">暂停</button>
+          <button id="reset">重播</button>
+        </div>
+      </header>
+      <section>
+        <figure class="panel">
+          <div id="legend">
+            <div id="normal" class="green">正常机械特性</div>
+            <div id="brake" class="blue" hidden>反接制动</div>
+            <div id="reference" class="ref red" hidden>未串电阻的反接特性</div>
+          </div>
+          <svg
+            width="868"
+            height="536"
+            role="img"
+            aria-label="机械特性示意图，横轴为电磁转矩，纵轴为转速"
+          >
+            <defs>
+              <marker
+                id="arrow"
+                markerWidth="8"
+                markerHeight="8"
+                refX="7"
+                refY="4"
+                orient="auto"
+              >
+                <path d="M0 0L8 4L0 8Z" fill="#b56a0b" />
+              </marker>
+              <clipPath id="plot">
+                <rect x="-405" y="-239" width="810" height="478" />
+              </clipPath>
+            </defs>
+            <g transform="translate(434 269)">
+              <path
+                d="M-402 0H398M0 244V-240"
+                stroke="#385554"
+                stroke-width="2.5"
+              />
+              <path d="M404 0l-16 -6v12ZM0 -246l-6 16h12Z" />
+              <g class="axis">
+                <text x="379" y="-14">T</text>
+                <text x="13" y="-218">n</text>
+                <text x="10" y="31">O</text>
+              </g>
+              <g fill="none" clip-path="url(#plot)" stroke-linecap="round">
+                <path
+                  id="ghost"
+                  stroke="#167968"
+                  opacity=".55"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"
+                />
+                <path
+                  id="base"
+                  stroke="#b84028"
+                  stroke-width="3"
+                  stroke-dasharray="9 7"
+                />
+                <g id="moving" stroke="#167968">
+                  <path id="curve" stroke-width="5" />
+                  <circle id="zero" r="7" stroke-width="4" fill="white" />
+                </g>
+              </g>
+              <text
+                x="-18"
+                y="-133"
+                text-anchor="end"
+                fill="#167968"
+                font-weight="bold"
+              >
+                +n₀
+              </text>
+              <g id="initial" fill="#167968">
+                <circle r="7" stroke="white" stroke-width="2" />
+                <text class="axis" x="12" y="-7">a</text>
+              </g>
+              <g id="result">
+                <text
+                  x="-17"
+                  y="146"
+                  text-anchor="end"
+                  fill="#295bc1"
+                  font-weight="bold"
+                >
+                  −n₀
+                </text>
+                <text x="-398" y="-211" fill="#295bc1" font-weight="bold">
+                  Ⅱ
+                </text>
+                <text x="-398" y="192">Ⅲ</text>
+                <path
+                  id="jump"
+                  stroke="#b56a0b"
+                  stroke-width="3"
+                  stroke-dasharray="9 6"
+                  marker-end="url(#arrow)"
+                />
+                <path
+                  id="segment"
+                  fill="none"
+                  stroke="#295bc1"
+                  stroke-width="9"
+                />
+                <path
+                  id="direction"
+                  fill="none"
+                  stroke="#b56a0b"
+                  stroke-width="3.5"
+                  marker-end="url(#arrow)"
+                />
+                <g id="b" fill="#295bc1">
+                  <circle r="8" stroke="white" stroke-width="2" />
+                  <text class="axis" x="-32" y="7">b</text>
+                </g>
+                <g id="c" fill="#295bc1">
+                  <circle r="8" stroke="white" stroke-width="2" />
+                  <text class="axis" x="-36" y="26">c</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </figure>
+        <aside>
+          <button>
+            01　电动运行<span
+              >定子接正相序电源，磁场以 +n₀ 旋转。转子正转，工作点 a
+              在第一象限。</span
+            >
+          </button>
+          <button>
+            02　断电换相<span
+              >断电后对调定子 A、C
+              两相，并在绕线式转子回路串入制动电阻。转子仍正转。</span
+            >
+          </button>
+          <button>
+            03　反接通电<span
+              >先看换相使曲线下移 2n₀，再看串电阻使曲线展宽。工作点从 a 同速跳至
+              b。</span
+            >
+          </button>
+          <div class="panel controls">
+            <div id="hint">
+              <b>观察零转矩点</b>
+              <p>
+                换相使零转矩点从 +n₀ 移到
+                −n₀。串入电阻后，零转矩点不动，峰值点远离 −n₀。
+              </p>
+            </div>
+            <div id="adjust" hidden>
+              <div class="row">
+                <label for="resistance"><b>转子总电阻</b></label>
+                <b class="blue" id="reading"></b>
+              </div>
+              <input
+                id="resistance"
+                type="range"
+                min="1"
+                max="16"
+                step="0.1"
+                value="12"
+              />
+              <p>
+                绕线式转子串入电阻后，峰值转矩大小不变。观察 b、c
+                两点的制动转矩如何变化。
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <b id="conclusion"></b>
+        <span id="note"></span>
+      </footer>
+    </main>
+    <script type="module">
+      const get = (id) => document.getElementById(id);
+      const steps = document.querySelectorAll('aside button');
+      const resistance = get('resistance');
+      // 以 n₀ 为转速基准，屏幕纵坐标向下。简化实用公式中 sₘ 与转子总电阻成正比。
+      const sync = 108;
+      get('zero').setAttribute('cy', -sync);
+      const start = -102;
+      function torque(y, sign, ratio) {
+        const u = (sign + y / sync) / (0.24 * ratio);
+        return (600 * u) / (1 + u * u);
+      }
+      // 以同步转速为中心取样，平移全程两端均在绘图区之外。
+      const extent = sync + 240;
+      function path(
+        sign,
+        ratio,
+        from = -sign * sync - extent,
+        to = -sign * sync + extent,
+      ) {
+        let d = '';
+        for (let y = from; y <= to; y++)
+          d +=
+            (y === from ? 'M' : 'L') +
+            torque(y, sign, ratio).toFixed(2) +
+            ' ' +
+            y;
+        return d;
+      }
+      const normal = path(1, 1);
+      const a = torque(start, 1, 1);
+      get('initial').setAttribute(
+        'transform',
+        'translate(' + a + ' ' + start + ')',
+      );
+      get('ghost').setAttribute('d', normal);
+      get('base').setAttribute('d', path(-1, 1));
+      function adjust(ratio) {
+        const x = (y) => torque(y, -1, ratio);
+        get('reading').textContent = ratio.toFixed(1) + ' × 转子原电阻';
+        get('curve').setAttribute('d', path(1, ratio));
+        get('base').style.display = ratio === 1 ? 'none' : '';
+        get('reference').hidden = ratio === 1;
+        get('b').setAttribute(
+          'transform',
+          'translate(' + x(start) + ' ' + start + ')',
+        );
+        get('c').setAttribute('transform', 'translate(' + x(0) + ' 0)');
+        get('jump').setAttribute(
+          'd',
+          'M' + (a - 10) + ' ' + start + 'H' + (x(start) + 11),
+        );
+        get('segment').setAttribute('d', path(-1, ratio, start, 0));
+        get('direction').setAttribute('d', path(-1, ratio, -78, -49));
+      }
+      resistance.oninput = () => adjust(Number(resistance.value));
+      const shifted = 8000;
+      const end = 10600;
+      function progress(from, to) {
+        const p = Math.min(1, Math.max(0, (time - from) / (to - from)));
+        return p * p * (3 - 2 * p);
+      }
+      let time = 0,
+        frame,
+        last;
+      function render() {
+        const stage = time < 3200 ? 0 : time < 4800 ? 1 : 2;
+        const done = time === end;
+        const offset = 2 * sync * progress(4800, shifted);
+        const expanding = time >= shifted;
+        steps.forEach((button, i) =>
+          button.setAttribute('aria-pressed', String(i === stage)),
+        );
+        get('ghost').style.display = stage ? '' : 'none';
+        get('moving').style.display = stage === 1 ? 'none' : '';
+        get('moving').setAttribute('transform', 'translate(0 ' + offset + ')');
+        get('moving').setAttribute(
+          'stroke',
+          stage === 2 ? '#295bc1' : '#167968',
+        );
+        get('normal').classList.toggle('ref', stage > 0);
+        get('brake').hidden = stage !== 2;
+        get('hint').hidden = done;
+        get('adjust').hidden = !done;
+        get('result').style.display = done ? '' : 'none';
+        get('conclusion').textContent = done
+          ? 'b → c：正转减速，零速时仍有负转矩，须及时断电'
+          : [
+              'a 点：转速和电磁转矩均为正',
+              '换相瞬间，转子转速不能突变',
+              expanding
+                ? '串入制动电阻，峰值转矩对应的转差率增大'
+                : '相序反转，同步转速由 +n₀ 变为 −n₀',
+            ][stage];
+        get('note').textContent = done
+          ? '若不断电，负转矩足以克服负载时，电机会反转。'
+          : '动画分解换相与串电阻的作用，实际在反接前已串入电阻。';
+        if (expanding) {
+          adjust(1 + (Number(resistance.value) - 1) * progress(shifted, end));
+        } else {
+          get('curve').setAttribute('d', normal);
+          get('base').style.display = 'none';
+          get('reference').hidden = true;
+        }
+      }
+      function tick(now) {
+        time = Math.min(end, time + Math.min(100, now - (last ?? now)));
+        last = now;
+        if (time === end) run(false);
+        else {
+          render();
+          frame = requestAnimationFrame(tick);
+        }
+      }
+      function run(active) {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+        last = undefined;
+        get('play').textContent = active
+          ? '暂停'
+          : time === end
+            ? '再看变化'
+            : '继续';
+        render();
+        if (active) frame = requestAnimationFrame(tick);
+      }
+      function replay() {
+        resistance.value = resistance.defaultValue;
+        time = 0;
+        run(true);
+      }
+      steps.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            time = [0, 3200, end][i];
+            resistance.value = resistance.defaultValue;
+            run(false);
+          }),
+      );
+      get('play').onclick = () => {
+        if (time === end) {
+          time = 3200;
+          resistance.value = resistance.defaultValue;
+        }
+        run(frame === undefined);
+      };
+      get('reset').onclick = replay;
+      document.querySelectorAll('button,input').forEach((el) => {
+        el.onkeydown = (e) => {
+          if (
+            e.key === ' ' ||
+            (el === resistance && /^(Arrow|Home|End|Page)/.test(e.key))
+          )
+            e.stopPropagation();
+        };
+      });
+      for (const type of ['touchstart', 'touchend'])
+        resistance.addEventListener(type, (e) => e.stopPropagation());
+      run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    </script>
+  </body>
+</html>

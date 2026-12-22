@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>能耗制动过程：迅速停车</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script type="module" src="/induction-braking-stop.js"></script>
+    <style>
+      .lesson {
+        grid-template-rows: 72px 504px 104px;
+      }
+      header,
+      footer,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      button {
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: inherit;
+        background: white;
+        border: 1px solid #bed4cc;
+        border-radius: 12px;
+        padding: 11px 19px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #167968;
+      }
+      button[aria-pressed='true'],
+      #play {
+        background: #176758;
+        color: white;
+      }
+      #play {
+        margin-left: 18px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 524px 466px 1fr;
+        gap: 14px;
+      }
+      .panel {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      output,
+      .row {
+        font-weight: 650;
+        font-size: 19px;
+      }
+      #plot {
+        width: 100%;
+        font: italic bold 26px Georgia;
+        fill: #193b3b;
+      }
+      #motor svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #bar rect {
+        fill: var(--copper);
+        stroke: var(--edge);
+      }
+      #bar path {
+        stroke: var(--shine);
+      }
+      .red {
+        color: #b02e38;
+      }
+      .green {
+        color: #176758;
+      }
+      aside {
+        display: grid;
+        gap: 12px;
+        grid-template-rows: 210px 1fr;
+      }
+      aside .panel {
+        background: #edf6f1;
+        padding: 20px 22px;
+      }
+      aside .panel + div {
+        background: #fff6e9;
+        border-color: #ebd7bb;
+      }
+      p {
+        font-size: 20px;
+        line-height: 1.55;
+      }
+      strong {
+        font-size: 23px;
+      }
+
+      .track {
+        background: #ebddca;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      #heat {
+        height: 10px;
+        background: linear-gradient(90deg, #f09741, #d52228);
+        width: 0;
+      }
+      footer {
+        background: #e1efea;
+        border-radius: 14px;
+        padding: 0 26px;
+        justify-content: flex-start;
+        gap: 32px;
+      }
+      footer h2 {
+        border-right: 2px solid #b5d2c9;
+        padding-right: 32px;
+      }
+      footer p {
+        font-size: 21px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">异步电机的电力拖动 / 能耗制动</div>
+          <h1>能耗制动过程：迅速停车</h1>
+        </div>
+        <nav aria-label="定格观察">
+          <button>电动 a</button><button>换接 b</button
+          ><button>减速 b → O</button><button>停车 O</button
+          ><button id="play">暂停</button><button id="reset">重播</button>
+        </nav>
+      </header>
+      <section>
+        <div class="panel">
+          <div class="row">
+            <h2>机械特性</h2>
+            <span class="green">① 电动</span><span class="red">② 能耗制动</span>
+          </div>
+          <svg
+            id="plot"
+            viewBox="0 0 488 392"
+            role="img"
+            aria-label="工作点从 a 水平移至 b，沿第二象限制动曲线降到原点 O"
+          >
+            <path
+              d="M12 348H474 M244 379V12"
+              fill="none"
+              stroke="#385452"
+              stroke-width="2.5"
+            />
+            <path d="M480 348l-15 -6v12Z M244 6l-6 16h12Z" />
+            <text x="458" y="380">T</text>
+            <text x="256" y="24">n</text>
+            <text x="216" y="378">O</text>
+            <path id="load" stroke="#5665ba" stroke-width="3" />
+            <text id="tl" y="379" fill="#4654ad">
+              T
+              <tspan font-size="16" dy="5">L</tspan>
+            </text>
+            <g fill="none" stroke-width="5" stroke-linecap="round">
+              <path id="drive" stroke="#168168" />
+              <path id="brake" stroke="#ac2843" />
+              <path
+                id="jump"
+                stroke="#5260aa"
+                stroke-width="2.5"
+                stroke-dasharray="6 7"
+              />
+              <path
+                id="guide"
+                stroke="#bc5360"
+                stroke-width="2"
+                stroke-dasharray="4 6"
+              />
+            </g>
+            <g fill="#168168">
+              <text x="413" y="60">1</text>
+              <text id="a" y="45">a</text>
+            </g>
+            <g fill="#ac2843">
+              <text x="123" y="30">2</text>
+              <text id="b" y="65">b</text>
+            </g>
+            <g fill="white" stroke="#254c49" stroke-width="3">
+              <circle id="start" r="5" />
+              <circle id="switch" r="5" />
+            </g>
+            <g id="point">
+              <circle r="17" fill="#f6ad24" opacity=".32" />
+              <circle r="9" fill="#ffbb26" stroke="#6f3c08" stroke-width="3" />
+            </g>
+          </svg>
+          <div class="row">
+            <output id="speedValue"></output><output id="moment"></output>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>电机剖面</h2>
+            <output id="field" class="green"></output>
+          </div>
+          <div id="motor"></div>
+          <div class="row">
+            <span style="color: #995605">↻ 转速 n</span
+            ><span id="direction" class="red"></span>
+          </div>
+        </div>
+        <aside>
+          <div class="panel">
+            <h2 id="phase"></h2>
+            <strong id="formula" class="green"></strong>
+            <p id="note"></p>
+          </div>
+          <div class="panel">
+            <h2>制动能量去了哪里？</h2>
+            <strong class="red">动能 → 转子电能 → 热能</strong>
+            <p>
+              感应电流在导条中产生铜耗 P<sub>Cu2</sub>。导条越红，积热越多。
+            </p>
+            <div class="row">
+              <span>转子积热</span><output id="state" class="red"></output>
+            </div>
+            <div class="track"><div id="heat"></div></div>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <h2>零速时会反转吗？</h2>
+        <p>
+          直流电机反接制动停车时，须在零速切断电枢电源，以免反转。<br />异步电机能耗制动在零速时转矩为零，无需在零速瞬间断电。<b
+            >停车后应切断直流，避免定子持续发热。</b
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
