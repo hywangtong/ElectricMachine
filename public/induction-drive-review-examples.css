@@ -103,7 +103,7 @@
   font-size: 17px;
 }
 
-:is(.starting-resistance-example, .variable-frequency-example)
+:is(.starting-resistance-example, .variable-frequency-example, .rotor-speed-example)
   .given-grid-dense {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -112,7 +112,8 @@
     .starting-resistance-example,
     .variable-frequency-example,
     .pole-speed-example,
-    .voltage-speed-example
+    .voltage-speed-example,
+    .rotor-speed-example
   )
   .solution-steps {
   grid-auto-rows: minmax(max-content, auto);
@@ -122,7 +123,8 @@
     .starting-resistance-example,
     .variable-frequency-example,
     .pole-speed-example,
-    .voltage-speed-example
+    .voltage-speed-example,
+    .rotor-speed-example
   )
   .solution-steps
   li {
@@ -133,7 +135,8 @@
     .starting-resistance-example,
     .variable-frequency-example,
     .pole-speed-example,
-    .voltage-speed-example
+    .voltage-speed-example,
+    .rotor-speed-example
   )
   .solution-steps
   p {
@@ -144,7 +147,8 @@
     .starting-resistance-example,
     .variable-frequency-example,
     .pole-speed-example,
-    .voltage-speed-example
+    .voltage-speed-example,
+    .rotor-speed-example
   )
   .solution-steps
   :is(sub, sup) {

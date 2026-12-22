@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>例 4.4.4：绕线型异步电动机转子串电阻调速时的转速计算</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link rel="stylesheet" href="/dc-motor-nameplate-example.css" />
+    <link rel="stylesheet" href="/induction-drive-review-examples.css" />
+    <script src="/dc-machine-basics.js" defer></script>
+    <script type="module" src="/dc-motor-nameplate-example.js"></script>
+    <script type="module" src="/dc-generator-emf-controls.js"></script>
+  </head>
+  <body>
+    <main class="lesson exercise-page drive-review-example rotor-speed-example">
+      <header class="page-head exercise-head">
+        <div class="eyebrow">异步电机的电力拖动 / 章末例题</div>
+        <h1>例 4.4.4 · 绕线型异步电动机转子串电阻调速时的转速计算</h1>
+      </header>
+
+      <section class="exercise-layout">
+        <article class="question-card" aria-labelledby="question-title">
+          <header class="card-label"><span>题目</span></header>
+          <h2 id="question-title">
+            一台三相绕线型异步电动机拖动恒转矩负载运行。
+          </h2>
+          <dl class="given-grid given-grid-dense">
+            <div>
+              <dt>额定功率</dt>
+              <dd><i>P</i><sub>N</sub> = <b>20</b> kW</dd>
+            </div>
+            <div>
+              <dt>额定转速</dt>
+              <dd>
+                <i><i>n</i></i
+                ><sub>N</sub> = <b>1420</b> r/min
+              </dd>
+            </div>
+            <div>
+              <dt>过载倍数</dt>
+              <dd><i>α</i><sub>MT</sub> = <b>2.3</b></dd>
+            </div>
+            <div>
+              <dt>转子额定电压</dt>
+              <dd><i>U</i><sub>2N</sub> = <b>187</b> V</dd>
+            </div>
+            <div>
+              <dt>转子额定电流</dt>
+              <dd><i>I</i><sub>2N</sub> = <b>68.5</b> A</dd>
+            </div>
+            <div>
+              <dt>负载转矩</dt>
+              <dd><i>T</i><sub>L</sub> = <b>100</b> N·m</dd>
+            </div>
+          </dl>
+          <div class="question-tasks">
+            <strong>求下列两种工况下的稳定转速</strong>
+            <ol>
+              <li>转子电路未串入外接电阻</li>
+              <li>转子每相串入电阻 <i>R</i><sub>r</sub> = 0.0159 Ω</li>
+            </ol>
+          </div>
+          <button
+            class="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="solution"
+          >
+            <span class="button-label">显示计算过程与答案</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <section
+          class="solution-panel"
+          id="solution"
+          aria-label="例 4.4.4 计算过程与答案"
+          hidden
+        >
+          <header class="solution-head"><span>计算过程与答案</span></header>
+          <ol class="solution-steps">
+            <li>
+              <span class="step-index" aria-hidden="true">1</span>
+              <div>
+                <h2>
+                  取同步转速 <i><i>n</i></i
+                  ><sub>0</sub> = 1500 r/min，求额定转差率和额定转矩
+                </h2>
+                <p>
+                  <i><i>s</i></i
+                  ><sub>N</sub> = (1500 − 1420)/1500 ≈ 0.0533
+                </p>
+                <p>
+                  <i>T</i><sub>N</sub> = 60<i>P</i><sub>N</sub>/(2π<i
+                    ><i>n</i></i
+                  ><sub>N</sub>) ≈ 134.57 N·m（π 取 3.14）
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">2</span>
+              <div>
+                <h2>求最大转矩和临界转差率</h2>
+                <p>
+                  <i>T</i><sub>M</sub> = <i>α</i><sub>MT</sub> <i>T</i
+                  ><sub>N</sub> ≈ 2.3 × 134.57 ≈ 309.5 N·m
+                </p>
+                <p>
+                  <i><i>s</i></i
+                  ><sub>M</sub> = <i><i>s</i></i
+                  ><sub>N</sub>[<i>α</i><sub>MT</sub> + √(<i>α</i><sub>MT</sub>²
+                  − 1)] ≈ 0.233
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">3</span>
+              <div>
+                <h2>（1）未串电阻，取机械特性稳定段的解</h2>
+                <p>
+                  <i>k</i> = <i>T</i><sub>M</sub>/<i>T</i><sub>L</sub> ≈
+                  309.5/100 = 3.095，<i>s</i> = <i><i>s</i></i
+                  ><sub>M</sub>[<i>k</i> − √(<i>k</i>² − 1)] ≈ 0.0387
+                </p>
+                <p>
+                  <i>n</i> = (1 − <i>s</i>)<i><i>n</i></i
+                  ><sub>0</sub> ≈ (1 − 0.0387) × 1500 ≈ <b>1442 r/min</b>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">4</span>
+              <div>
+                <h2>（2）每相串入 0.0159 Ω，最大转矩不变</h2>
+                <p>
+                  <i>R</i><sub>2</sub> ≈ <i><i>s</i></i
+                  ><sub>N</sub> <i>U</i><sub>2N</sub>/(√3 <i>I</i><sub>2N</sub>)
+                  ≈ 0.0841 Ω
+                </p>
+                <p>
+                  <i><i>s′</i></i
+                  ><sub>M</sub> = <i><i>s</i></i
+                  ><sub>M</sub>(<i>R</i><sub>2</sub> + <i>R</i><sub>r</sub>)/<i
+                    >R</i
+                  ><sub>2</sub> ≈ 0.233 × 0.1/0.0841 ≈ 0.277
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-index" aria-hidden="true">5</span>
+              <div>
+                <h2>负载转矩不变，工作点转差率与转子总电阻成正比</h2>
+                <p>
+                  <i>s′</i> = <i><i>s′</i></i
+                  ><sub>M</sub>[<i>k</i> − √(<i>k</i>² − 1)] = <i>s</i>(<i>R</i
+                  ><sub>2</sub> + <i>R</i><sub>r</sub>)/<i>R</i><sub>2</sub> ≈
+                  0.0387 × 0.1/0.0841 ≈ 0.046
+                </p>
+                <p>
+                  <i>n′</i> = (1 − <i>s′</i>)<i><i>n</i></i
+                  ><sub>0</sub> ≈ (1 − 0.046) × 1500 ≈ <b>1431 r/min</b>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

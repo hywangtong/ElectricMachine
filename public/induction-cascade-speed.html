@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>绕线型异步电动机的串级调速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-rotor-speed.css"
+    />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script type="module" src="/induction-cascade-speed.js"></script>
+    <style>
+      aside.panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        line-height: 1.5;
+      }
+      aside p {
+        font-size: 19px;
+      }
+      .formula {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        background: #f4f8f6;
+        border-radius: 10px;
+        padding: 10px 0;
+        font:
+          italic 23px 'Cambria Math',
+          serif;
+      }
+      .frac {
+        display: inline-grid;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .frac span:first-child {
+        border-bottom: 1.6px solid;
+        padding: 0 5px 3px;
+      }
+      .frac span + span {
+        padding-top: 3px;
+      }
+      h2 + div {
+        line-height: 1.65;
+      }
+      .up {
+        color: #007969;
+      }
+      .down {
+        color: #b44926;
+      }
+      #amplitude {
+        min-width: 0;
+        background: linear-gradient(#526764, #526764) center / 2px 24px
+          no-repeat;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      #play:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .grid b {
+        margin-right: 12px;
+      }
+      .rule {
+        border-top: 1px solid #dbe8e4;
+        padding-top: 9px;
+      }
+      .wiring {
+        font: 600 18px 'Microsoft YaHei';
+      }
+      .legend span::before {
+        content: '';
+        display: inline-block;
+        width: 32px;
+        margin-right: 8px;
+        vertical-align: middle;
+        border-top: 4px solid;
+      }
+      .legend span:first-child {
+        color: #526764;
+      }
+      .legend span:first-child::before {
+        border-top-style: dashed;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.4 调速方法</div>
+        <h1>绕线型异步电动机的串级调速</h1>
+        <p>
+          在转子回路串入与 e₂ₛ 同频的附加电动势
+          e<sub>ad</sub>，代替外接电阻上的压降。变流器可将转差功率回馈电网，减少电阻发热损耗。
+        </p>
+      </header>
+      <section class="panel">
+        <div class="row">
+          <button id="constant" aria-pressed="true">恒转矩负载</button
+          ><button id="fan" aria-pressed="false">通风机负载</button
+          ><b id="law"></b>
+        </div>
+        <svg
+          viewBox="0 0 776 350"
+          role="img"
+          aria-label="定子接三相电网，转子三相经滑环各串入交流电压源，末端接成星形。右图为转速与转矩的关系，空心点为原稳态，实心点为当前电机工作点。"
+        >
+          <g stroke="#345552" stroke-width="3" fill="none">
+            <path d="M80 40V95M110 40V95M140 40V95" />
+            <circle cx="110" cy="127" r="64" fill="#fff2cd" />
+            <circle cx="110" cy="127" r="37" fill="white" />
+            <path d="M87 156L60 184V298H160V184L133 156M110 164V298" />
+            <g fill="white">
+              <circle cx="60" cy="194" r="5" />
+              <circle cx="110" cy="194" r="5" />
+              <circle cx="160" cy="194" r="5" />
+            </g>
+            <circle cx="110" cy="298" r="3" fill="#345552" />
+            <g id="sources" stroke="#526764">
+              <defs>
+                <g id="ac-source">
+                  <circle r="18" fill="white" />
+                  <path d="M-12 0Q-6 -14 0 0T12 0" stroke-linecap="round" />
+                </g>
+              </defs>
+              <use href="#ac-source" x="60" y="249" />
+              <use href="#ac-source" x="110" y="249" />
+              <use href="#ac-source" x="160" y="249" />
+            </g>
+          </g>
+          <g text-anchor="middle">
+            <text x="110" y="30">3～</text>
+            <text x="110" y="124" font-size="28">M</text>
+            <text x="110" y="149">3～</text>
+            <text x="199" y="254" font-size="25">
+              e
+              <tspan baseline-shift="sub" font-size="16">ad</tspan>
+            </text>
+            <g class="wiring">
+              <text id="source" x="110" y="334"></text>
+              <text x="29" y="201">滑环</text>
+            </g>
+          </g>
+          <path stroke="#d3e2de" d="M222 14V340" />
+          <path
+            stroke="#345552"
+            stroke-width="2"
+            fill="none"
+            d="M272 14V315H760M265 24L272 13L279 24M750 308L761 315L750 322"
+          />
+          <text x="288" y="23">n</text>
+          <text x="241" y="90">n₀</text>
+          <text x="249" y="335">O</text>
+          <text x="750" y="340">T</text>
+          <g fill="none" stroke-width="4.5" stroke-linecap="round">
+            <path
+              stroke="#c1cfca"
+              stroke-width="2"
+              stroke-dasharray="5 6"
+              d="M272 85H746"
+            />
+            <path
+              id="natural"
+              stroke="#526764"
+              stroke-width="3.5"
+              stroke-dasharray="9 8"
+            />
+            <path id="current" />
+            <path id="load" stroke="#505dbc" stroke-width="3.5" />
+            <path id="trail" stroke-width="2.5" stroke-dasharray="5 6" />
+            <circle
+              id="start"
+              r="7"
+              fill="white"
+              stroke="#526764"
+              stroke-width="3"
+            />
+            <circle id="point" r="9" stroke="white" stroke-width="2" />
+          </g>
+        </svg>
+        <div class="legend">
+          <span>固有特性 E<sub>ad</sub> = 0</span>
+          <span id="current-label">当前特性 sE₂ + E<sub>ad</sub></span>
+          <span>负载 T<sub>L</sub></span>
+        </div>
+        <div class="row">
+          <label for="amplitude">E<sub>ad</sub> / E₂</label>
+          <output for="amplitude" id="value"></output>
+          <strong class="down">− 反相</strong>
+          <input
+            id="amplitude"
+            type="range"
+            min="-12"
+            max="12"
+            step="0.1"
+            value="10"
+          />
+          <strong class="up">＋ 同相</strong>
+          <button id="play">重播调速过程</button>
+        </div>
+        <footer>
+          <div class="row">
+            <b id="stage"></b><strong id="speed"></strong
+            ><strong id="torque"></strong>
+          </div>
+          <div id="note"></div>
+        </footer>
+      </section>
+      <aside class="panel">
+        <h2>调速原理 · 转子相电流</h2>
+        <div class="formula">
+          <span
+            >İ<sub>2s</sub> =
+            <span class="frac"
+              ><span>sĖ₂ ± Ė<sub>ad</sub></span
+              ><span>R₂ + j sX₂</span></span
+            ></span
+          >
+          <span
+            >I<sub>2s</sub> =
+            <span class="frac"
+              ><span>| sE₂ ± E<sub>ad</sub> |</span
+              ><span>√[R₂² + (sX₂)²]</span></span
+            ></span
+          >
+        </div>
+        <p>接入瞬间，转速来不及改变，电流和转矩先变化。</p>
+        <div class="up">
+          <strong>同相（＋）</strong> I<sub>2s</sub> ↑ → T ↑ →
+          <strong>n ↑</strong> → sE₂ ↓ → I<sub>2s</sub> ↓ → T ↓
+        </div>
+        <div class="down">
+          <strong>反相（−）</strong> I<sub>2s</sub> ↓ → T ↓ →
+          <strong>n ↓</strong> → sE₂ ↑ → I<sub>2s</sub> ↑ → T ↑
+        </div>
+        <p>当 T 再次等于 T<sub>L</sub> 时，电机在新的转速下稳定运行。</p>
+        <h2 class="rule">调速性能</h2>
+        <div class="grid">
+          <span><b>方向</b>可升速、降速</span><span><b>范围</b>D 较大</span
+          ><span><b>平滑性</b>好</span><span><b>稳定性</b>好</span>
+        </div>
+        <p><b>经济性　</b>初期投资较大，运行效率较高，运行费用较低。</p>
+        <footer>
+          <b>允许负载 · 近似恒转矩调速</b>
+          <p>
+            U₁、f₁ 不变，主磁通 Φₘ 近似不变。若 cos φ₂
+            也近似不变，在额定转子电流下，允许转矩为
+          </p>
+          <strong>T ≈ C<sub>T</sub> Φₘ I<sub>2N</sub> cos φ₂ ≈ 常量</strong>
+        </footer>
+      </aside>
+    </main>
+  </body>
+</html>

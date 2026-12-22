@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>绕线型异步电动机转子串电阻调速</title>
+    <link rel="stylesheet" href="/dc-machine-basics.css" />
+    <link
+      rel="stylesheet"
+      href="/induction-mechanical-characteristic-rotor-speed.css"
+    />
+    <script defer src="/dc-machine-basics.js"></script>
+    <script
+      type="module"
+      src="/induction-mechanical-characteristic-rotor-speed.js"
+    ></script>
+  </head>
+  <body>
+    <main class="lesson">
+      <header class="page-head">
+        <div class="eyebrow">异步电机的电力拖动 / 4.4 调速方法</div>
+        <h1>绕线型异步电动机转子串电阻调速</h1>
+        <p>
+          保持定子电压和频率不变，增大转子每相外接电阻。同步转速 n₀ 和最大转矩
+          T<sub>M</sub> 不变，稳定工作点沿负载曲线下移。
+        </p>
+      </header>
+      <section class="panel">
+        <div class="row">
+          <button aria-pressed="true">恒转矩负载</button
+          ><button aria-pressed="false">通风机负载</button
+          ><b>T<sub>L</sub> <span id="law"></span></b>
+        </div>
+        <svg
+          viewBox="0 0 776 350"
+          role="img"
+          aria-label="绕线电机三相转子串阻接线及转速转矩曲线，空心点为初始工作点，实心点为当前稳定工作点"
+        >
+          <defs>
+            <g id="branch" stroke-width="3" fill="none">
+              <path d="M0 190V312H-24V296M0 219H-24V238" stroke="#345552" />
+              <rect
+                x="-7"
+                y="244"
+                width="14"
+                height="43"
+                stroke="#008372"
+                fill="#d5f2e9"
+              />
+              <path id="contact" stroke="#bd5931" d="M-24 297V238" />
+            </g>
+          </defs>
+          <g stroke="#345552" stroke-width="3" fill="none">
+            <path d="M80 40V95M110 40V95M140 40V95" />
+            <circle cx="110" cy="127" r="64" fill="#fff2cd" />
+            <circle cx="110" cy="127" r="37" fill="white" />
+            <path
+              d="M87 156L60 184V190M110 164V190M133 156L160 184V190M36 312H160"
+            />
+          </g>
+          <use href="#branch" x="60" />
+          <use href="#branch" x="110" />
+          <use href="#branch" x="160" />
+          <g text-anchor="middle">
+            <text x="110" y="30">3～</text>
+            <text x="110" y="124" font-size="28">M</text>
+            <text x="110" y="149">3～</text>
+            <text x="26" y="211">KM</text>
+            <text x="189" y="274">Rᵣ</text>
+            <text id="km" x="105" y="344"></text>
+          </g>
+          <path stroke="#d3e2de" d="M222 14V340" />
+          <path
+            stroke="#345552"
+            stroke-width="2"
+            fill="none"
+            d="M272 24V310H760M265 34L272 23L279 34M750 303L761 310L750 317"
+          />
+          <path
+            stroke="#94aca8"
+            stroke-dasharray="6 5"
+            fill="none"
+            d="M272 52H710V310"
+          />
+          <text x="287" y="29">n</text>
+          <text x="241" y="58">n₀</text>
+          <text x="249" y="329">O</text>
+          <text x="696" y="338">
+            T
+            <tspan baseline-shift="sub" font-size="16">M</tspan>
+          </text>
+          <text x="750" y="338">T</text>
+          <g fill="none" stroke-width="4.5" stroke-linecap="round">
+            <path id="natural" stroke="#c35a30" />
+            <path id="current" stroke="#008372" />
+            <path id="load" stroke="#505dbc" stroke-width="3.5" />
+            <path
+              id="guide"
+              stroke="#008372"
+              stroke-width="2"
+              stroke-dasharray="5 6"
+            />
+            <circle id="initial" r="8" fill="white" stroke="#c35a30" />
+            <circle
+              id="point"
+              r="8"
+              fill="#008372"
+              stroke="white"
+              stroke-width="2"
+            />
+          </g>
+        </svg>
+        <div class="legend">
+          <span>○ 固有特性 R₂</span><span>● 当前特性 R₂ + Rᵣ</span
+          ><span>负载转矩 T<sub>L</sub></span>
+        </div>
+        <div class="row">
+          <label for="ratio">外接电阻 Rᵣ</label
+          ><input
+            type="range"
+            id="ratio"
+            min="0"
+            max="4"
+            step="0.01"
+            value="3"
+          /><output for="ratio"></output><button id="play">重播串阻</button>
+        </div>
+        <footer>
+          <div class="row">
+            转速 <b id="speed"></b>负载转矩
+            <b><span id="torque"></span> T<sub>N</sub></b>
+          </div>
+          <p id="note"></p>
+        </footer>
+      </section>
+      <aside class="panel">
+        <div class="row">
+          <button aria-pressed="true">调速性能</button
+          ><button aria-pressed="false">恒转矩推导</button>
+        </div>
+        <dl>
+          <dt>调速方向</dt>
+          <dd>转差率 s 增大，转速 n 向下调节。</dd>
+          <dt>调速范围</dt>
+          <dd>受损耗和静差率限制，调速范围 D 较小。</dd>
+          <dt>平滑性</dt>
+          <dd>
+            取决于 Rᵣ 的调节方式。分段切换为有级调速，连续调阻可实现无级调速。
+          </dd>
+          <dt>稳定性</dt>
+          <dd>
+            Rᵣ 越大，机械特性越软，静差率 δ 越大，负载波动引起的转速变化越大。
+          </dd>
+          <dt>经济性</dt>
+          <dd>
+            初期投资不大，外接电阻消耗转差功率的一部分，低速运行效率较低。
+          </dd>
+          <dt>允许负载</dt>
+          <dd>在相同允许电流下，允许转矩近似不变，属于<b>恒转矩调速</b>。</dd>
+        </dl>
+        <article hidden>
+          <p>
+            U₁、f₁ 不变，忽略定子压降，主磁通 Φₘ 近似不变。取转子每相总电阻
+            R，令 q = R/s。
+          </p>
+          <h2>1　比较相同转子电流下的转差率</h2>
+          <math display="block"
+            ><msub><mi>I</mi><mn>2N</mn></msub
+            ><mo>=</mo
+            ><mfrac
+              ><mrow
+                ><mi>s</mi><msub><mi>E</mi><mn>2</mn></msub></mrow
+              ><msqrt
+                ><msup><mi>R</mi><mn>2</mn></msup
+                ><mo>+</mo
+                ><msup
+                  ><mrow
+                    ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                    ><mo>)</mo></mrow
+                  ><mn>2</mn></msup
+                ></msqrt
+              ></mfrac
+            ><mo>=</mo
+            ><mfrac
+              ><msub><mi>E</mi><mn>2</mn></msub
+              ><msqrt
+                ><msup><mi>q</mi><mn>2</mn></msup
+                ><mo>+</mo
+                ><msubsup><mi>X</mi><mn>2</mn><mn>2</mn></msubsup></msqrt
+              ></mfrac
+            ></math
+          >
+          <p>
+            调速前 R = R₂，s = s<sub>N</sub>。串阻后 R = R₂ +
+            Rᵣ。两次电流均为额定值，故 q 相等。
+          </p>
+          <math display="block"
+            ><mfrac
+              ><msub><mi>R</mi><mn>2</mn></msub
+              ><msub><mi>s</mi><mi>N</mi></msub></mfrac
+            ><mo>=</mo
+            ><mfrac
+              ><mrow
+                ><msub><mi>R</mi><mn>2</mn></msub
+                ><mo>+</mo><msub><mi>R</mi><mi>r</mi></msub></mrow
+              ><mi>s</mi></mfrac
+            ></math
+          >
+          <h2>2　转子功率因数也不变</h2>
+          <math display="block"
+            ><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub
+            ><mo>=</mo
+            ><mfrac
+              ><mi>R</mi
+              ><msqrt
+                ><msup><mi>R</mi><mn>2</mn></msup
+                ><mo>+</mo
+                ><msup
+                  ><mrow
+                    ><mo>(</mo><mi>s</mi><msub><mi>X</mi><mn>2</mn></msub
+                    ><mo>)</mo></mrow
+                  ><mn>2</mn></msup
+                ></msqrt
+              ></mfrac
+            ><mo>=</mo
+            ><mfrac
+              ><mi>q</mi
+              ><msqrt
+                ><msup><mi>q</mi><mn>2</mn></msup
+                ><mo>+</mo
+                ><msubsup><mi>X</mi><mn>2</mn><mn>2</mn></msubsup></msqrt
+              ></mfrac
+            ></math
+          >
+          <footer>
+            T = C<sub>T</sub> Φₘ I₂ cos
+            φ₂，故<b>允许转矩近似不变</b>。实际负载转矩仍由负载特性决定。
+          </footer>
+        </article>
+      </aside>
+    </main>
+  </body>
+</html>

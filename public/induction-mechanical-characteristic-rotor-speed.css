@@ -1,0 +1,139 @@
+.lesson {
+  grid-template-columns: 820px 1fr;
+  grid-template-rows: 88px 604px;
+  gap: 12px;
+}
+header {
+  grid-column: 1/-1;
+}
+.panel {
+  padding: 16px 21px;
+  font-size: 20px;
+}
+section,
+article:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.row,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+button {
+  background: #eff5f2;
+  border: 1px solid #bed5cc;
+  border-radius: 10px;
+  color: #245750;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button[aria-pressed='true'],
+#play {
+  background: #096b60;
+  color: white;
+}
+svg {
+  width: 100%;
+  height: 350px;
+  fill: #244946;
+  font:
+    italic 600 22px 'Times New Roman',
+    'Microsoft YaHei',
+    serif;
+}
+#km {
+  font: 18px 'Microsoft YaHei';
+}
+sub {
+  font-size: 70%;
+  line-height: 0;
+}
+.legend {
+  justify-content: space-evenly;
+  font-weight: 600;
+}
+.legend span:first-child {
+  color: #b75029;
+}
+b,
+output,
+dt,
+h2,
+.legend span:nth-child(2) {
+  color: #007367;
+}
+section > .row:first-child b,
+.legend span:last-child {
+  color: #505dbc;
+}
+section > .row:first-child b {
+  margin-left: auto;
+}
+input {
+  flex: 1;
+  accent-color: #008372;
+  touch-action: none;
+  height: 35px;
+}
+output {
+  width: 85px;
+  font-weight: 700;
+}
+footer {
+  background: #ebf6f0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  line-height: 1.5;
+}
+footer .row {
+  padding-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+  justify-content: space-between;
+}
+#note {
+  font-size: 18px;
+  color: #45665f;
+}
+dl {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  margin: 12px 0 0;
+  line-height: 1.55;
+  height: 506px;
+}
+dt,
+dd {
+  margin: 0;
+  border-bottom: 1px solid #dbe8e4;
+  align-content: center;
+}
+dt {
+  font-weight: 700;
+}
+dt:last-of-type,
+dd:last-child {
+  border: 0;
+}
+article {
+  height: 506px;
+  margin-top: 12px;
+  line-height: 1.38;
+}
+h2 {
+  font-size: 21px;
+}
+math {
+  font:
+    23px 'Cambria Math',
+    math;
+  margin: 0;
+}
+[hidden] {
+  display: none;
+}

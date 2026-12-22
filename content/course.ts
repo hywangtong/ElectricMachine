@@ -2253,6 +2253,27 @@ export const slides: Slide[] = [
           chapterId: chapter.id,
           embedUrl: '/induction-voltage-speed-example.html',
         },
+        {
+          id: 'induction-drives-rotor-speed-control',
+          kind: 'embed',
+          title: '绕线型异步电动机转子串电阻调速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-mechanical-characteristic-rotor-speed.html',
+        },
+        {
+          id: 'induction-drives-rotor-speed-example',
+          kind: 'embed',
+          title: '例 4.4.4：绕线型异步电动机转子串电阻调速时的转速计算',
+          chapterId: chapter.id,
+          embedUrl: '/induction-rotor-speed-example.html',
+        },
+        {
+          id: 'induction-drives-cascade-speed-control',
+          kind: 'embed',
+          title: '绕线型异步电动机的串级调速',
+          chapterId: chapter.id,
+          embedUrl: '/induction-cascade-speed.html',
+        },
       );
     }
 
